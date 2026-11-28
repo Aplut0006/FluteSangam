@@ -313,7 +313,7 @@ export default function Navbar({
         </a>
 
         {/* Desktop View Selector */}
-        <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 bg-bamboo-50/80 p-1 rounded-xl border border-bamboo-100/50 shrink min-w-0">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 bg-bamboo-50/80 p-1 rounded-xl border border-bamboo-100/50 shrink min-w-0">
           
           {/* 1. Community */}
           <a
@@ -348,8 +348,7 @@ export default function Navbar({
               <ChevronDown className="w-3.5 h-3.5 opacity-70" />
             </button>
             
-            {showToolsDropdown && (
-              <div className="absolute top-full mt-2 left-0 w-64 bg-white rounded-xl shadow-xl border border-bamboo-100 py-1.5 z-50 overflow-hidden">
+            <div className={`${showToolsDropdown ? 'block' : 'hidden'} absolute top-full mt-2 left-0 w-64 bg-white rounded-xl shadow-xl border border-bamboo-100 py-1.5 z-50 overflow-hidden`}>
                 <a
                   href={VIEW_URLS['note_key_converter'] || '/tools/flute-note-key-converter'}
                   onClick={(e) => {
@@ -421,7 +420,6 @@ export default function Navbar({
                   </span>
                 </a>
               </div>
-            )}
           </div>
           
           {/* 3. Learn Flute Dropdown */}
@@ -439,8 +437,7 @@ export default function Navbar({
               <ChevronDown className="w-3.5 h-3.5 opacity-70" />
             </button>
             
-            {showLearnDropdown && (
-              <div className="absolute top-full mt-2 left-0 w-60 bg-white rounded-xl shadow-xl border border-bamboo-100 py-1.5 z-50 overflow-hidden">
+            <div className={`${showLearnDropdown ? 'block' : 'hidden'} absolute top-full mt-2 left-0 w-60 bg-white rounded-xl shadow-xl border border-bamboo-100 py-1.5 z-50 overflow-hidden`}>
                 <a
                   href={VIEW_URLS['learn_dashboard'] || '/learn'}
                   onClick={(e) => {
@@ -535,7 +532,6 @@ export default function Navbar({
                   Classical Raagas
                 </a>
               </div>
-            )}
           </div>
 
           {/* 4. Flute FAQ (Top-level Button) */}
@@ -606,8 +602,7 @@ export default function Navbar({
               <ChevronDown className="w-3.5 h-3.5 opacity-70" />
             </button>
 
-            {showMoreDropdown && (
-              <div className="absolute top-full mt-2 right-0 w-48 bg-white rounded-xl shadow-xl border border-bamboo-100 py-1.5 z-50 overflow-hidden">
+            <div className={`${showMoreDropdown ? 'block' : 'hidden'} absolute top-full mt-2 right-0 w-48 bg-white rounded-xl shadow-xl border border-bamboo-100 py-1.5 z-50 overflow-hidden`}>
                 {currentUser && (
                   <a
                     href={VIEW_URLS['community_members'] || '/members'}
@@ -635,10 +630,9 @@ export default function Navbar({
                   <span>About FluteSangam</span>
                 </a>
               </div>
-            )}
           </div>
 
-        </div>
+        </nav>
 
         {/* Hamburger Menu Button (Mobile & Tablet < lg) */}
         <div className="lg:hidden">

@@ -28,26 +28,8 @@ const rankedAlankarRoutes = [
   '/learn/alankaras/advanced'
 ];
 
-const raagList = [
-  'bhoopali', 'durga', 'yaman', 'hamsadhwani', 'bilawal', 'desh', 'kafi',
-  'bageshree', 'bhimpalasi', 'brindavani-sarang', 'khamaj', 'bhairav', 'bihag',
-  'malkauns', 'marwa', 'jog', 'todi', 'multani', 'pahadi', 'miyan-ki-malhar',
-  'tilang', 'shivranjani', 'jaunpuri'
-];
-
-const raagAliasRoutes = raagList.flatMap(r => [
-  `/raag/${r}`,
-  `/raag-${r}`
-]);
-
 const extraAliases = [
-  '/privacy',
-  '/terms',
   '/search',
-  '/practice',
-  '/learn/daily-practice',
-  '/faq/music-theory-and-tuning',
-  '/faq/flute-tuning-and-pitch',
   '/members',
   '/chats',
   '/profile'
@@ -92,7 +74,6 @@ const allRoutes = Array.from(new Set([
   ...baseRoutes,
   ...faqCategoryRoutes,
   ...rankedAlankarRoutes,
-  ...raagAliasRoutes,
   ...extraAliases,
   ...publicPostRoutes
 ]));

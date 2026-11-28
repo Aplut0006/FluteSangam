@@ -104,6 +104,11 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
                 </Link>
               </li>
               <li>
+                <Link to="/notations" onClick={(e) => handleLinkClick('notation_requests', e)} className="hover:text-amber-300 transition text-amber-300 font-semibold">
+                  Song Notations Library
+                </Link>
+              </li>
+              <li>
                 <Link to="/faq" onClick={(e) => handleLinkClick('flute_faq', e)} className="hover:text-amber-300 transition text-amber-300 font-semibold">
                   Flute FAQ &amp; Help Center
                 </Link>

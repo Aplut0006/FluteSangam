@@ -5,7 +5,7 @@ import { VIEW_URLS } from '../src/routes';
 const baseUrl = 'https://flutesangam.com';
 
 const baseRoutes = Object.values(VIEW_URLS)
-  .filter(p => !p.startsWith('/post') && !p.startsWith('/profile') && !p.startsWith('/chats') && p !== '/404' && p !== '/members');
+  .filter(p => !p.startsWith('/post') && !p.startsWith('/profile') && !p.startsWith('/chats') && p !== '/404' && p !== '/members' && p !== '/community');
 
 const rankedAlankarRoutes = [
   '/learn/alankaras/beginner',

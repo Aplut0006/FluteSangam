@@ -7,8 +7,39 @@
 /learn/daily-practice           /learn/daily-practice-guide 301!
 /learn/daily-practice/          /learn/daily-practice-guide 301!
 /ragas                          /learn/raagas        301!
+/ragas/                         /learn/raagas        301!
+/privacy                        /privacy-policy      301!
+/privacy/                       /privacy-policy      301!
+/terms                          /terms-of-service    301!
+/terms/                         /terms-of-service    301!
 /notations/hothon-se-chhu-lo-tum-flute-notes /notations/hothon-se-chhoo-lo-tum-flute-notes 301!
 /notations/hothon-se-chhu-lo-tum-flute-notes/ /notations/hothon-se-chhoo-lo-tum-flute-notes 301!
+
+# Legacy Raag alias 301 redirects (prevents duplicate pages while preserving any old inbound links)
+/raag/*                         /learn/raga-:splat   301!
+/raag-bhoopali                  /learn/raga-bhoopali 301!
+/raag-durga                     /learn/raga-durga    301!
+/raag-yaman                     /learn/raga-yaman    301!
+/raag-hamsadhwani               /learn/raga-hamsadhwani 301!
+/raag-bilawal                   /learn/raga-bilawal  301!
+/raag-desh                      /learn/raga-desh     301!
+/raag-kafi                      /learn/raga-kafi     301!
+/raag-bageshree                 /learn/raga-bageshree 301!
+/raag-bhimpalasi                /learn/raga-bhimpalasi 301!
+/raag-brindavani-sarang         /learn/raga-brindavani-sarang 301!
+/raag-khamaj                    /learn/raga-khamaj   301!
+/raag-bhairav                   /learn/raga-bhairav  301!
+/raag-bihag                     /learn/raga-bihag    301!
+/raag-malkauns                  /learn/raga-malkauns 301!
+/raag-marwa                     /learn/raga-marwa    301!
+/raag-jog                       /learn/raga-jog      301!
+/raag-todi                      /learn/raga-todi     301!
+/raag-multani                   /learn/raga-multani  301!
+/raag-pahadi                    /learn/raga-pahadi   301!
+/raag-miyan-ki-malhar           /learn/raga-miyan-ki-malhar 301!
+/raag-tilang                    /learn/raga-tilang   301!
+/raag-shivranjani               /learn/raga-shivranjani 301!
+/raag-jaunpuri                  /learn/raga-jaunpuri 301!
 
 # SPA fallback rule for Cloudflare Pages and Netlify
 /*                              /index.html          200

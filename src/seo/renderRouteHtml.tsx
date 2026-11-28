@@ -1391,16 +1391,29 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
 
   // Check if path matches a Raag route
   let raagSlug = '';
+  let isRaagAlias = false;
   if (cleanPath.startsWith('/learn/raga-')) {
     raagSlug = cleanPath.replace('/learn/raga-', '');
   } else if (cleanPath.startsWith('/raag/')) {
     raagSlug = cleanPath.replace('/raag/', '');
+    isRaagAlias = true;
   } else if (cleanPath.startsWith('/raag-')) {
     raagSlug = cleanPath.replace('/raag-', '');
+    isRaagAlias = true;
   }
 
   if (raagSlug && raagMap[raagSlug]) {
     const raagInfo = raagMap[raagSlug];
+    if (isRaagAlias) {
+      return {
+        title: raagInfo.title,
+        description: raagInfo.desc,
+        canonicalUrl: `${DOMAIN}/learn/raga-${raagSlug}`,
+        redirectUrl: `${DOMAIN}/learn/raga-${raagSlug}`,
+        robots: 'noindex, follow',
+        component: raagInfo.comp
+      };
+    }
     return {
       title: raagInfo.title,
       description: raagInfo.desc,
@@ -3113,6 +3126,8 @@ export async function renderRouteHtml(path: string, templateHtml: string): Promi
     const targetUrl = meta.redirectUrl;
     let redirectHtml = templateHtml;
     redirectHtml = redirectHtml.replace(/<div id="seo-fallback-content"[\s\S]*?<\/div>\s*(?=<div id="root")/i, '');
+    redirectHtml = redirectHtml.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '');
+    redirectHtml = redirectHtml.replace(/<meta name="google-adsense-account"[^>]*\/?>/gi, '');
     redirectHtml = redirectHtml.replace(/<link rel="canonical".*?\/>/gi, '');
     redirectHtml = redirectHtml.replace(/<meta name="description".*?\/>/gi, '');
     redirectHtml = redirectHtml.replace(/<meta name="title".*?\/>/gi, '');

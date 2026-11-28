@@ -43,8 +43,25 @@ async function startServer() {
   app.get(['/practice', '/practice/', '/learn/daily-practice', '/learn/daily-practice/'], (req, res) => {
     res.redirect(301, '/learn/daily-practice-guide');
   });
-  app.get('/ragas', (req, res) => {
+  app.get(['/ragas', '/ragas/'], (req, res) => {
     res.redirect(301, '/learn/raagas');
+  });
+  app.get(['/privacy', '/privacy/'], (req, res) => {
+    res.redirect(301, '/privacy-policy');
+  });
+  app.get(['/terms', '/terms/'], (req, res) => {
+    res.redirect(301, '/terms-of-service');
+  });
+  app.get('/raag/:slug', (req, res) => {
+    const slug = String(req.params.slug || '').trim().replace(/\/+$/, '');
+    if (slug) {
+      return res.redirect(301, `/learn/raga-${slug}`);
+    }
+    res.redirect(301, '/learn/raagas');
+  });
+  app.get(/^\/raag-([a-z0-9-]+)\/?$/i, (req, res) => {
+    const slug = req.params[0];
+    res.redirect(301, `/learn/raga-${slug}`);
   });
   app.get(['/notations/hothon-se-chhu-lo-tum-flute-notes', '/notations/hothon-se-chhu-lo-tum-flute-notes/'], (req, res) => {
     res.redirect(301, '/notations/hothon-se-chhoo-lo-tum-flute-notes');
