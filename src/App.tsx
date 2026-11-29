@@ -97,6 +97,7 @@ const BombayThemeFluteNotationView = lazyWithRetry(() => import('./components/Bo
 const ZaraZaraNotationView = lazyWithRetry(() => import('./components/ZaraZaraNotationView').then(m => ({ default: m.ZaraZaraNotationView })));
 const PehlaNashaNotationView = lazyWithRetry(() => import('./components/PehlaNashaNotationView').then(m => ({ default: m.PehlaNashaNotationView })));
 const WeWishYouAMerryChristmasNotationView = lazyWithRetry(() => import('./components/WeWishYouAMerryChristmasNotationView').then(m => ({ default: m.WeWishYouAMerryChristmasNotationView })));
+const PalPalDilKePaasNotationView = lazyWithRetry(() => import('./components/PalPalDilKePaasNotationView').then(m => ({ default: m.PalPalDilKePaasNotationView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
@@ -249,6 +250,7 @@ export default function App() {
     if (cleanPath === '/notations/zara-zara-flute-notes') return 'notation_zara_zara';
     if (cleanPath === '/notations/pehla-nasha-flute-notes') return 'notation_pehla_nasha';
     if (cleanPath === '/notations/we-wish-you-a-merry-christmas-flute-notes') return 'notation_we_wish_you_a_merry_christmas';
+    if (cleanPath === '/notations/pal-pal-dil-ke-paas-flute-notes') return 'notation_pal_pal_dil_ke_paas';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
     
@@ -575,6 +577,10 @@ export default function App() {
       case 'notation_we_wish_you_a_merry_christmas':
         title = 'We Wish You a Merry Christmas Flute Notes | Sargam & Western';
         description = 'Learn We Wish You a Merry Christmas flute notes with Western letter notes and Indian Sargam notation. Play this popular Christmas carol on flute with octave markings and helpful practice tips.';
+        break;
+      case 'notation_pal_pal_dil_ke_paas':
+        title = 'Pal Pal Dil Ke Paas Flute Notes | Sargam & Western';
+        description = 'Learn Pal Pal Dil Ke Paas flute notes with Sargam and Western notation. Play Kishore Kumar\'s timeless romantic melody with octave markings and practical flute-playing tips.';
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';
@@ -1600,6 +1606,8 @@ export default function App() {
                 handleViewChange('notation_pehla_nasha');
               } else if (slug === 'we-wish-you-a-merry-christmas-flute-notes') {
                 handleViewChange('notation_we_wish_you_a_merry_christmas');
+              } else if (slug === 'pal-pal-dil-ke-paas-flute-notes') {
+                handleViewChange('notation_pal_pal_dil_ke_paas');
               }
             }}
           />
@@ -1647,6 +1655,8 @@ export default function App() {
           <PehlaNashaNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_we_wish_you_a_merry_christmas' ? (
           <WeWishYouAMerryChristmasNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_pal_pal_dil_ke_paas' ? (
+          <PalPalDilKePaasNotationView onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (
           <MembersView 
             currentUser={currentUser} 

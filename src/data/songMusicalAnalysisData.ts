@@ -295,5 +295,18 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Lively 3/4 Waltz Pulse & Pickup Beat Phrasing',
     rhythmAndBreathArchitecture:
       'We Wish You a Merry Christmas dances in an upbeat 3/4 waltz meter (ONE-two-three), opening each line on beat 3 (the pickup word "We" or "Good"). Practice with a 3/4 metronome around 110–125 BPM (or slower at 90 BPM while learning), taking quick, natural breaths right after each "Christmas" and "Year!" so the festive momentum never drags.'
+  },
+  'pal-pal-dil-ke-paas-flute-notes': {
+    slug: 'pal-pal-dil-ke-paas-flute-notes',
+    heading: 'Kishore Kumar’s Evergreen Warmth, Pure Shuddha Swaras & Bansuri Analysis: Pal Pal Dil Ke Paas',
+    ragaAndScaleTitle: 'Pure Bilawal Thaat (Major Scale) Melody Without Half-Hole Notes',
+    ragaAndScaleContext:
+      'Composed by Kalyanji–Anandji and sung with effortless tenderness by Kishore Kumar for Blackmail (1973), Pal Pal Dil Ke Paas is one of the most iconic romantic songs in Bollywood history—and one of the most rewarding melodies for bansuri beginners. Staying entirely within pure Shuddha swaras from Mandra Pa (.P) up to Madhya Dha (D), it requires zero komal or tivra half-hole fingerings while showcasing the soulful warmth of lower-octave bansuri resonance.',
+    ornamentationTitle: 'Gentle Mandra Transitions (.P, .D, .N), Soft {.N} Grace Touch & Singing Sustains',
+    ornamentationAndArticulation:
+      'What gives Pal Pal Dil Ke Paas its nostalgic charm on bamboo flute is silky legato phrasing rather than sharp staccato attacks. Let the opening .D.NS GRR— glide smoothly into the held Re, float warmly over P—DP P— on "meethi pyaas", and keep the delicate {.N} kan swara on "lehraye" feather-light. In the Antara ("Har raat yaadon ki"), focus on clean, bright jumps from Mandra Pa (.P) straight up to middle Pa (PP) without cracking the tone.',
+    rhythmAndBreathTitle: 'Swaying Evergreen Rhythm & Clean Octave Jump Breath Control',
+    rhythmAndBreathArchitecture:
+      'Pal Pal Dil Ke Paas flows on a relaxed, heartbeat-like swaying groove around 85–95 BPM. Use a slightly wider, gentler air stream for the Mandra phrases ("Pal pal dil", "Har shaam aankhon par") and tighten your focus slightly on the octave leap (.P -> PP) in "Har raat" and "Meri dil ki dhadkan bhi" so every jump sounds poised and romantic.'
   }
 };

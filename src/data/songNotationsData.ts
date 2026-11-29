@@ -5007,6 +5007,237 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
       { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
     ]
+  },
+  {
+    id: 'pal-pal-dil-ke-paas-flute-notes',
+    slug: 'pal-pal-dil-ke-paas-flute-notes',
+    title: 'Pal Pal Dil Ke Paas Flute Notes',
+    category: 'Hindi/Bollywood',
+    movie: 'Blackmail (1973)',
+    singer: 'Kishore Kumar | Kalyanji–Anandji',
+    type: 'Classic Romantic Bollywood Ballad',
+    difficulty: 'Beginner',
+    suggestedFlute: 'C Medium/Bass or G Bass bansuri',
+    startingSwar: 'Mandra Dha (.D)',
+    highestSwar: 'Madhya Dha (D)',
+    mainChallenge: 'Warm lower-octave breath control (.P, .D, .N), gentle sustains (—), and expressive grace note ({.N}) on "lehraye"',
+    practiceSpeed: '78 – 88 BPM (Warm, flowing 6/8 romantic pulse)',
+    notationFormats: 'Sargam (.P .D .N S R G M P D) & Western (.G .A .B C D E F G A)',
+    description: 'Learn Pal Pal Dil Ke Paas flute notes with Sargam and Western notation. Play Kishore Kumar\'s timeless romantic melody with octave markings and practical flute-playing tips.',
+    status: 'Song Notation',
+    publishedDate: '2026-11-29',
+    updatedDate: '2026-11-29',
+    canonicalUrl: 'https://flutesangam.com/notations/pal-pal-dil-ke-paas-flute-notes',
+    h1: 'Pal Pal Dil Ke Paas Flute Notes – Sargam & Western Notes',
+    metaTitle: 'Pal Pal Dil Ke Paas Flute Notes | Sargam & Western',
+    metaDescription: 'Learn Pal Pal Dil Ke Paas flute notes with Sargam and Western notation. Play Kishore Kumar\'s timeless romantic melody with octave markings and practical flute-playing tips.',
+    intro: 'Pal Pal Dil Ke Paas from Blackmail (1973), sung by Kishore Kumar and composed by Kalyanji–Anandji, is one of the most beloved romantic Bollywood melodies ever written for bansuri. Built entirely on pure natural notes (Shuddha swaras) from Mandra Pa (.P) up to Madhya Dha (D) with no half-hole accidentals, it is deeply rewarding for beginners and expressive for seasoned players alike. Below you will find phrase-by-phrase Sargam and Western notations with octave markings and practical flute-playing tips.',
+    quickInfo: {
+      difficulty: 'Beginner',
+      melodyType: 'Classic Romantic Bollywood Ballad',
+      suggestedFlute: 'C Medium/Bass or G Bass bansuri',
+      startingSwar: 'Mandra Dha (.D)',
+      highestSwar: 'Madhya Dha (D)',
+      mainChallenge: 'Warm Mandra Saptak stability (.P, .D, .N), smooth sustains (—), and the delicate {.N} grace note',
+      practiceSpeed: '78 – 88 BPM (Warm, flowing romantic pulse)'
+    },
+    legend: [
+      { symbol: '.P, .D, .N', meaning: 'Lower octave notes (Mandra Saptak — dot before note; Western .G, .A, .B)' },
+      { symbol: 'S R G M P D', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A)' },
+      { symbol: '—', meaning: 'Sustained note — hold the tone steadily with relaxed breath support' },
+      { symbol: '{.N}', meaning: 'Soft grace note (Kan Swar) brushing Mandra Ni into Mandra Dha (.D)' },
+      { symbol: '|', meaning: 'Phrase division for clean breathing and musical phrasing' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Pal pal dil ke paas tum rehti ho (Play 2 times)',
+        sargamNotes: '.D.NS GRR— | .D .D.N .NS S  (Play 2 times)',
+        westernNotes: '.A.BC EDD— | .A .A.B .BC C  (Play 2 times)',
+        units: [
+          { lyric: 'Pal pal dil', sargam: '.D.NS', western: '.A.BC' },
+          { lyric: 'ke paas', sargam: 'GRR—', western: 'EDD—' },
+          { lyric: 'tum', sargam: '.D', western: '.A' },
+          { lyric: 'rehti', sargam: '.D.N .NS', western: '.A.B .BC' },
+          { lyric: 'ho', sargam: 'S', western: 'C' }
+        ],
+        guidance: 'Start gently on Mandra Dha (.D) with a soft, warm breath, glide cleanly up through .N S to GRR— with a tender sustain on "paas", then drop smoothly back to .D for "tum rehti ho". Play this mukhda line twice.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Jeevan meethi pyaas yeh kehti ho',
+        sargamNotes: 'GM P—DP P— | R RG GM M',
+        westernNotes: 'EF G—AG G— | D DE EF F',
+        units: [
+          { lyric: 'Jeevan', sargam: 'GM', western: 'EF' },
+          { lyric: 'meethi', sargam: 'P—DP', western: 'G—AG' },
+          { lyric: 'pyaas', sargam: 'P—', western: 'G—' },
+          { lyric: 'yeh', sargam: 'R', western: 'D' },
+          { lyric: 'kehti', sargam: 'RG GM', western: 'DE EF' },
+          { lyric: 'ho', sargam: 'M', western: 'F' }
+        ],
+        guidance: 'Lift gracefully from Ga–Ma (GM) into a resonant Madhya Pa sustain (P—DP P—) on "meethi pyaas", then descend cleanly to R and climb step-by-step (RG GM M) without rushing.'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Pal pal dil ke paas tum rehti ho',
+        sargamNotes: '.D.NS GRR— | .D .D.N .NS S',
+        westernNotes: '.A.BC EDD— | .A .A.B .BC C',
+        units: [
+          { lyric: 'Pal pal dil', sargam: '.D.NS', western: '.A.BC' },
+          { lyric: 'ke paas', sargam: 'GRR—', western: 'EDD—' },
+          { lyric: 'tum', sargam: '.D', western: '.A' },
+          { lyric: 'rehti', sargam: '.D.N .NS', western: '.A.B .BC' },
+          { lyric: 'ho', sargam: 'S', western: 'C' }
+        ],
+        guidance: 'Return smoothly from Madhya Ma (M) down into Mandra Dha (.D.NS) to bring the mukhda home, keeping the closing middle Sa (S) warm and unhurried.'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Har shaam aankhon par, tera aanchal lehraye',
+        sargamNotes: '.P .D.D .D.D.D | .DG GRRS S.N.ND {.N}.DP',
+        westernNotes: '.G .A.A .A.A.A | .AE EDDC C.B.B.A (.B).A.G',
+        units: [
+          { lyric: 'Har', sargam: '.P', western: '.G' },
+          { lyric: 'shaam', sargam: '.D.D', western: '.A.A' },
+          { lyric: 'aankhon par,', sargam: '.D.D.D', western: '.A.A.A' },
+          { lyric: 'tera', sargam: '.DG', western: '.AE' },
+          { lyric: 'aanchal', sargam: 'GRRS', western: 'EDDC' },
+          { lyric: 'lehraye', sargam: 'S.N.ND {.N}.DP', western: 'C.B.B.A (.B).A.G' }
+        ],
+        guidance: 'Anchor the antara softly on Mandra Pa (.P) and articulate the repeated Mandra Dha notes (.D.D .D.D.D) with light tonguing. Make the upward leap .D -> G clean and finish "lehraye" with a whisper-light {.N} touch down to .P.'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Har raat yaadon ki, baarat le aaye',
+        sargamNotes: '.P PP PPDP M | MG GRR RM MG',
+        westernNotes: '.G GG GGAG F | FE EDD DF FE',
+        units: [
+          { lyric: 'Har', sargam: '.P', western: '.G' },
+          { lyric: 'raat', sargam: 'PP', western: 'GG' },
+          { lyric: 'yaadon', sargam: 'PPDP', western: 'GGAG' },
+          { lyric: 'ki,', sargam: 'M', western: 'F' },
+          { lyric: 'baarat', sargam: 'MG GRR', western: 'FE EDD' },
+          { lyric: 'le aaye', sargam: 'RM MG', western: 'DF FE' }
+        ],
+        guidance: 'Notice the dramatic octave jump from Mandra Pa (.P) directly to Madhya Pa (PP) on "Har raat". Support the airspeed cleanly on PPDP M, then let "baarat le aaye" flow downwards gently through MG GRR RM MG.'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Main saans leta hoon, teri khushboo aati hai',
+        sargamNotes: 'GR RGR RSS S.P | GR RGGR RSS S',
+        westernNotes: 'ED DED DCC C.G | ED DEED DCC C',
+        units: [
+          { lyric: 'Main', sargam: 'GR', western: 'ED' },
+          { lyric: 'saans', sargam: 'RGR', western: 'DED' },
+          { lyric: 'leta', sargam: 'RSS', western: 'DCC' },
+          { lyric: 'hoon,', sargam: 'S.P', western: 'C.G' },
+          { lyric: 'teri', sargam: 'GR', western: 'ED' },
+          { lyric: 'khushboo', sargam: 'RGGR', western: 'DEED' },
+          { lyric: 'aati', sargam: 'RSS', western: 'DCC' },
+          { lyric: 'hai', sargam: 'S', western: 'C' }
+        ],
+        guidance: 'Keep the finger motion nimble and connected around Ga–Re–Sa (GR RGR RSS). Relax your breath right on the dip to Mandra Pa (S.P) on "hoon," before answering smoothly with "teri khushboo aati hai".'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'Ek mehka mehka sa, paigaam laati hai',
+        sargamNotes: 'GR RGGR RSS S.P | GR RGR RSS S',
+        westernNotes: 'ED DEED DCC C.G | ED DED DCC C',
+        units: [
+          { lyric: 'Ek', sargam: 'GR', western: 'ED' },
+          { lyric: 'mehka', sargam: 'RGGR', western: 'DEED' },
+          { lyric: 'mehka', sargam: 'RSS', western: 'DCC' },
+          { lyric: 'sa,', sargam: 'S.P', western: 'C.G' },
+          { lyric: 'paigaam', sargam: 'GR RGR', western: 'ED DED' },
+          { lyric: 'laati', sargam: 'RSS', western: 'DCC' },
+          { lyric: 'hai', sargam: 'S', western: 'C' }
+        ],
+        guidance: 'Notice how Line 7 mirrors Line 6 with the ornament reversed (RGGR comes first on "mehka", and RGR comes on "paigaam"). Keep the rhythm buoyant and sweet.'
+      },
+      {
+        phraseNumber: 8,
+        lyric: 'Meri dil ki dhadkan bhi, tere geet gaati hai',
+        sargamNotes: '.P.P PP PPDP M | MG GRR RMMG G RS.N.D',
+        westernNotes: '.G.G GG GGAG F | FE EDD DFFE E DC.B.A',
+        units: [
+          { lyric: 'Meri', sargam: '.P.P', western: '.G.G' },
+          { lyric: 'dil ki', sargam: 'PP', western: 'GG' },
+          { lyric: 'dhadkan', sargam: 'PPDP', western: 'GGAG' },
+          { lyric: 'bhi,', sargam: 'M', western: 'F' },
+          { lyric: 'tere', sargam: 'MG', western: 'FE' },
+          { lyric: 'geet', sargam: 'GRR', western: 'EDD' },
+          { lyric: 'gaati', sargam: 'RMMG', western: 'DFFE' },
+          { lyric: 'hai', sargam: 'G RS.N.D', western: 'E DC.B.A' }
+        ],
+        guidance: 'Begin with two gentle Mandra Pa strokes (.P.P) before leaping up to Madhya Pa (PP PPDP M). Shape the closing cascade (RMMG G RS.N.D) smoothly so it leads effortlessly back into the opening mukhda.'
+      },
+      {
+        phraseNumber: 9,
+        lyric: '(Repeat from Line 1)',
+        sargamNotes: 'Repeat from Line 1 (Pal pal dil ke paas tum rehti ho)',
+        westernNotes: 'Repeat from Line 1 (Pal pal dil ke paas tum rehti ho)',
+        units: [
+          { lyric: 'Repeat from Line 1', sargam: 'Lines 1–3', western: 'Lines 1–3' }
+        ],
+        guidance: 'After landing smoothly on Mandra Dha (.D) at the end of Line 8, flow directly back into Line 1 (.D.NS GRR—) to complete the classic mukhda–antara cycle.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: '.D.NS GRR— | .D .D.N .NS S  (Play 2 times)', lyric: 'Pal pal dil ke paas tum rehti ho (Play 2 times)' },
+      { phraseNumber: 2, notes: 'GM P—DP P— | R RG GM M', lyric: 'Jeevan meethi pyaas yeh kehti ho' },
+      { phraseNumber: 3, notes: '.D.NS GRR— | .D .D.N .NS S', lyric: 'Pal pal dil ke paas tum rehti ho' },
+      { phraseNumber: 4, notes: '.P .D.D .D.D.D | .DG GRRS S.N.ND {.N}.DP', lyric: 'Har shaam aankhon par, tera aanchal lehraye' },
+      { phraseNumber: 5, notes: '.P PP PPDP M | MG GRR RM MG', lyric: 'Har raat yaadon ki, baarat le aaye' },
+      { phraseNumber: 6, notes: 'GR RGR RSS S.P | GR RGGR RSS S', lyric: 'Main saans leta hoon, teri khushboo aati hai' },
+      { phraseNumber: 7, notes: 'GR RGGR RSS S.P | GR RGR RSS S', lyric: 'Ek mehka mehka sa, paigaam laati hai' },
+      { phraseNumber: 8, notes: '.P.P PP PPDP M | MG GRR RMMG G RS.N.D', lyric: 'Meri dil ki dhadkan bhi, tere geet gaati hai' },
+      { phraseNumber: 9, notes: 'Repeat from Line 1 (Pal pal dil ke paas tum rehti ho)', lyric: '(Repeat from Line 1)' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: '.A.BC EDD— | .A .A.B .BC C  (Play 2 times)', lyric: 'Pal pal dil ke paas tum rehti ho (Play 2 times)' },
+      { phraseNumber: 2, notes: 'EF G—AG G— | D DE EF F', lyric: 'Jeevan meethi pyaas yeh kehti ho' },
+      { phraseNumber: 3, notes: '.A.BC EDD— | .A .A.B .BC C', lyric: 'Pal pal dil ke paas tum rehti ho' },
+      { phraseNumber: 4, notes: '.G .A.A .A.A.A | .AE EDDC C.B.B.A (.B).A.G', lyric: 'Har shaam aankhon par, tera aanchal lehraye' },
+      { phraseNumber: 5, notes: '.G GG GGAG F | FE EDD DF FE', lyric: 'Har raat yaadon ki, baarat le aaye' },
+      { phraseNumber: 6, notes: 'ED DED DCC C.G | ED DEED DCC C', lyric: 'Main saans leta hoon, teri khushboo aati hai' },
+      { phraseNumber: 7, notes: 'ED DEED DCC C.G | ED DED DCC C', lyric: 'Ek mehka mehka sa, paigaam laati hai' },
+      { phraseNumber: 8, notes: '.G.G GG GGAG F | FE EDD DFFE E DC.B.A', lyric: 'Meri dil ki dhadkan bhi, tere geet gaati hai' },
+      { phraseNumber: 9, notes: 'Repeat from Line 1 (Pal pal dil ke paas tum rehti ho)', lyric: '(Repeat from Line 1)' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Open gently on .D.NS, hold the warm sustain on GRR—, and resolve softly through .D .D.N .NS S (play twice).' },
+      { phraseNumber: 2, guidance: 'Climb smoothly into P—DP P— on "meethi pyaas" and return steadily via R RG GM M.' },
+      { phraseNumber: 3, guidance: 'Re-enter the mukhda cleanly from M down to .D.NS and settle comfortably on Sa (S).' },
+      { phraseNumber: 4, guidance: 'Use light tonguing on .D.D .D.D.D, nail the upward leap .DG, and add a delicate {.N} grace note on "lehraye".' },
+      { phraseNumber: 5, guidance: 'Practice the clean octave leap .P -> PP on "Har raat" before gliding down MG GRR RM MG.' },
+      { phraseNumber: 6, guidance: 'Keep GR RGR RSS fluid and relax the embouchure cleanly on the dip to S.P.' },
+      { phraseNumber: 7, guidance: 'Keep the mirrored turns RGGR and RGR crisp and lyrical without rushing the repeated S notes.' },
+      { phraseNumber: 8, guidance: 'Connect .P.P -> PP smoothly and let the closing descent RMMG G RS.N.D guide you straight back into Line 1.' },
+      { phraseNumber: 9, guidance: 'Loop smoothly back into Line 1 (.D.NS GRR—) to complete the song.' }
+    ],
+    practiceMethod: [
+      'Warm up with long tones across the pure Shuddha scale from Mandra Pa (.P) to Madhya Dha (D) alongside our Online Tanpura Drone so your lower-octave holes seal completely without air leaks.',
+      'Master the mukhda (Lines 1–3) first at a slow, singing tempo, paying special attention to the gentle sustain on "ke paas" (GRR—) and "meethi pyaas" (P—DP P—).',
+      'Isolate the two wide upward leaps in the antara: .D -> G ("tera" in Line 4) and the full octave jump .P -> P ("Har raat" in Line 5 and "Meri dil ki" in Line 8) until both land cleanly without squeaking.',
+      'Practice the delicate {.N} grace note (Kan Swar) on "lehraye" (S.N.ND {.N}.DP) slowly first, flicking Mandra Ni effortlessly before resting on .D and .P.',
+      'Connect Lines 6–8 smoothly at 80–85 BPM using our Online Flute Metronome, then flow from the ending RS.N.D right back into Line 1 to perform the complete song seamlessly.'
+    ],
+    commonMistakes: [
+      'Blowing too hard on Mandra Pa (.P) and Mandra Dha (.D) at the start of Lines 1, 4, 5, and 8, causing the notes to jump into the middle octave',
+      'Overblowing or cracking on the octave jump from Mandra Pa (.P) to Madhya Pa (PP) on "Har raat" and "Meri dil ki"',
+      'Rushing through the sustained notes (GRR—, P—DP P—) instead of letting the romantic melody breathe',
+      'Losing finger seal on the bottom three holes when dropping down to S.P in Lines 6 and 7 ("hoon," and "sa,")'
+    ],
+    usefulTools: [
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
+      { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
+    ]
   }
 ];
+
 
