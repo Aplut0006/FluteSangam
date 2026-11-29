@@ -98,6 +98,7 @@ const ZaraZaraNotationView = lazyWithRetry(() => import('./components/ZaraZaraNo
 const PehlaNashaNotationView = lazyWithRetry(() => import('./components/PehlaNashaNotationView').then(m => ({ default: m.PehlaNashaNotationView })));
 const WeWishYouAMerryChristmasNotationView = lazyWithRetry(() => import('./components/WeWishYouAMerryChristmasNotationView').then(m => ({ default: m.WeWishYouAMerryChristmasNotationView })));
 const PalPalDilKePaasNotationView = lazyWithRetry(() => import('./components/PalPalDilKePaasNotationView').then(m => ({ default: m.PalPalDilKePaasNotationView })));
+const EkPyarKaNagmaHaiNotationView = lazyWithRetry(() => import('./components/EkPyarKaNagmaHaiNotationView').then(m => ({ default: m.EkPyarKaNagmaHaiNotationView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
@@ -251,6 +252,7 @@ export default function App() {
     if (cleanPath === '/notations/pehla-nasha-flute-notes') return 'notation_pehla_nasha';
     if (cleanPath === '/notations/we-wish-you-a-merry-christmas-flute-notes') return 'notation_we_wish_you_a_merry_christmas';
     if (cleanPath === '/notations/pal-pal-dil-ke-paas-flute-notes') return 'notation_pal_pal_dil_ke_paas';
+    if (cleanPath === '/notations/ek-pyar-ka-nagma-hai-flute-notes') return 'notation_ek_pyar_ka_nagma_hai';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
     
@@ -581,6 +583,10 @@ export default function App() {
       case 'notation_pal_pal_dil_ke_paas':
         title = 'Pal Pal Dil Ke Paas Flute Notes | Sargam & Western';
         description = 'Learn Pal Pal Dil Ke Paas flute notes with Sargam and Western notation. Play Kishore Kumar\'s timeless romantic melody with octave markings and practical flute-playing tips.';
+        break;
+      case 'notation_ek_pyar_ka_nagma_hai':
+        title = 'Ek Pyar Ka Nagma Hai Flute Notes | Sargam & Western';
+        description = 'Learn Ek Pyar Ka Nagma Hai flute notes from Shor with Western letter notes and Indian Sargam notation. Play this timeless melody by Lata Mangeshkar and Mukesh with octave markings and practical flute-playing tips.';
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';
@@ -1608,6 +1614,8 @@ export default function App() {
                 handleViewChange('notation_we_wish_you_a_merry_christmas');
               } else if (slug === 'pal-pal-dil-ke-paas-flute-notes') {
                 handleViewChange('notation_pal_pal_dil_ke_paas');
+              } else if (slug === 'ek-pyar-ka-nagma-hai-flute-notes') {
+                handleViewChange('notation_ek_pyar_ka_nagma_hai');
               }
             }}
           />
@@ -1657,6 +1665,8 @@ export default function App() {
           <WeWishYouAMerryChristmasNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_pal_pal_dil_ke_paas' ? (
           <PalPalDilKePaasNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_ek_pyar_ka_nagma_hai' ? (
+          <EkPyarKaNagmaHaiNotationView onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (
           <MembersView 
             currentUser={currentUser} 

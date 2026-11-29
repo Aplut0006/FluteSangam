@@ -308,5 +308,19 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Swaying Evergreen Rhythm & Clean Octave Jump Breath Control',
     rhythmAndBreathArchitecture:
       'Pal Pal Dil Ke Paas flows on a relaxed, heartbeat-like swaying groove around 85–95 BPM. Use a slightly wider, gentler air stream for the Mandra phrases ("Pal pal dil", "Har shaam aankhon par") and tighten your focus slightly on the octave leap (.P -> PP) in "Har raat" and "Meri dil ki dhadkan bhi" so every jump sounds poised and romantic.'
+  },
+  'ek-pyar-ka-nagma-hai-flute-notes': {
+    slug: 'ek-pyar-ka-nagma-hai-flute-notes',
+    heading: 'Raga Khamaj Flavor, Expressive Komal Ni & Bansuri Analysis: Ek Pyar Ka Nagma Hai',
+    ragaAndScaleTitle: 'Soulful Khamaj Thaat Character with Both Shuddha Ni (N) and Komal Ni (n)',
+    ragaAndScaleContext:
+      'Composed by Laxmikant–Pyarelal and sung unforgettably by Lata Mangeshkar and Mukesh in Shor (1972), Ek Pyar Ka Nagma Hai carries the tender, philosophical beauty of Raga Khamaj. While its comforting mukhda ("Ek pyar ka nagma hai") uses pure Shuddha swaras and climbs expressively to Shuddha Ni (N—) on "zindagi aur", the antara ("Jeevan ka matlab to") introduces Komal Ni (n / Bb) on Pnnn DnDP, creating that unmistakable nostalgic pang on bansuri.',
+    ornamentationTitle: 'Taar Sa (S\') Bridges, Clean Half-Hole Komal Ni (n) & Singing Meend',
+    ornamentationAndArticulation:
+      'To capture the lyrical warmth of this evergreen classic, keep the opening SR GG M PMMG G phrasing silky and connected rather than choppy. In Line 2, let GMP N— bloom smoothly before floating downward through MGRP PMDP M G MGRS. In the Antara, focus your breath steadily on the leap to Taar Sa (GPS\'S\' and DS\'DS\') and practice the half-hole Komal Ni transition (Pnnn DnDP) slowly against a drone so the switch between Shuddha N and Komal n sounds effortless.',
+    rhythmAndBreathTitle: 'Flowing 6/8 Dadra Sway & Poised Breath Placement',
+    rhythmAndBreathArchitecture:
+      'Ek Pyar Ka Nagma Hai moves in a gentle, meditative 6/8 Dadra sway around 84–94 BPM. Hold the sustained emotional peaks (N— on "aur", "hai", and PG— on "jana hai") with steady diaphragm support, and take relaxed breaths at each comma so every couplet flows like sung poetry.'
   }
 };
+

@@ -81,6 +81,7 @@ import { ZaraZaraNotationView } from '../components/ZaraZaraNotationView';
 import { PehlaNashaNotationView } from '../components/PehlaNashaNotationView';
 import { WeWishYouAMerryChristmasNotationView } from '../components/WeWishYouAMerryChristmasNotationView';
 import { PalPalDilKePaasNotationView } from '../components/PalPalDilKePaasNotationView';
+import { EkPyarKaNagmaHaiNotationView } from '../components/EkPyarKaNagmaHaiNotationView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
 import NotFoundView from '../components/NotFoundView';
@@ -3024,6 +3025,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             '@type': 'Article',
             '@id': `${canonicalUrl}#article`,
             'headline': 'Pal Pal Dil Ke Paas Flute Notes – Sargam & Western Notes',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-11-29T00:00:00Z',
+            'dateModified': '2026-11-29T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/ek-pyar-ka-nagma-hai-flute-notes') {
+    const title = 'Ek Pyar Ka Nagma Hai Flute Notes | Sargam & Western';
+    const description = 'Learn Ek Pyar Ka Nagma Hai flute notes from Shor with Western letter notes and Indian Sargam notation. Play this timeless melody by Lata Mangeshkar and Mukesh with octave markings and practical flute-playing tips.';
+    const canonicalUrl = `${DOMAIN}/notations/ek-pyar-ka-nagma-hai-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: EkPyarKaNagmaHaiNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Ek Pyar Ka Nagma Hai Flute Notes',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Ek Pyar Ka Nagma Hai Flute Notes – Sargam & Western Notes',
             'description': description,
             'mainEntityOfPage': canonicalUrl,
             'author': {

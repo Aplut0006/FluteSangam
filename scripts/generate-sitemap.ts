@@ -82,6 +82,7 @@ const ROUTE_MOD_DATES: Record<string, string> = {
   '/notations/pehla-nasha-flute-notes': '2026-11-27',
   '/notations/we-wish-you-a-merry-christmas-flute-notes': '2026-11-28',
   '/notations/pal-pal-dil-ke-paas-flute-notes': '2026-11-29',
+  '/notations/ek-pyar-ka-nagma-hai-flute-notes': '2026-11-29',
   '/privacy-policy': '2026-09-18',
   '/terms-of-service': '2026-09-18',
   '/copyright-policy': '2026-10-02',

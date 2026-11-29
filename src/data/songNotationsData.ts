@@ -5237,7 +5237,223 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
       { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
     ]
+  },
+  {
+    id: 'ek-pyar-ka-nagma-hai-flute-notes',
+    slug: 'ek-pyar-ka-nagma-hai-flute-notes',
+    title: 'Ek Pyar Ka Nagma Hai Flute Notes',
+    category: 'Hindi/Bollywood',
+    movie: 'Shor (1972)',
+    singer: 'Lata Mangeshkar & Mukesh | Laxmikant–Pyarelal',
+    type: 'Timeless Evergreen Bollywood Classic',
+    difficulty: 'Intermediate',
+    suggestedFlute: 'D Natural Medium (Bass/Middle) or C#',
+    startingSwar: 'Madhya Sa (S)',
+    highestSwar: "Taar Sa (S')",
+    mainChallenge: "Expressive switch between Shuddha Ni (N) and Komal Ni (n / Bb half-hole) plus clean leaps to Taar Sa (S')",
+    practiceSpeed: '82 – 92 BPM (Flowing 6/8 Dadra sway)',
+    notationFormats: "Sargam (S R G M P D n N S') & Western (C D E F G A Bb B C')",
+    description: 'Learn Ek Pyar Ka Nagma Hai flute notes from Shor with Western letter notes and Indian Sargam notation. Play this timeless melody by Lata Mangeshkar and Mukesh with octave markings and practical flute-playing tips.',
+    status: 'Song Notation',
+    publishedDate: '2026-11-29',
+    updatedDate: '2026-11-29',
+    canonicalUrl: 'https://flutesangam.com/notations/ek-pyar-ka-nagma-hai-flute-notes',
+    h1: 'Ek Pyar Ka Nagma Hai Flute Notes – Sargam & Western Notes',
+    metaTitle: 'Ek Pyar Ka Nagma Hai Flute Notes | Sargam & Western',
+    metaDescription: 'Learn Ek Pyar Ka Nagma Hai flute notes from Shor with Western letter notes and Indian Sargam notation. Play this timeless melody by Lata Mangeshkar and Mukesh with octave markings and practical flute-playing tips.',
+    intro: 'Ek Pyar Ka Nagma Hai from Shor (1972), sung by Lata Mangeshkar and Mukesh and composed by Laxmikant–Pyarelal, is one of the most soulful and philosophically moving classics in Indian cinema. Its serene melody blends pure Shuddha swaras in the mukhda with expressive Komal Ni (n / Bb) and soaring Taar Sa (S\') phrases in the antara, making it a deeply rewarding piece on bamboo flute (bansuri) or Western flute. Below you will find phrase-by-phrase Sargam and Western notations with octave markings and practical flute-playing tips.',
+    quickInfo: {
+      difficulty: 'Intermediate',
+      melodyType: 'Timeless Evergreen Bollywood Classic',
+      suggestedFlute: 'D Natural Medium (Bass/Middle) or C#',
+      startingSwar: 'Madhya Sa (S)',
+      highestSwar: "Taar Sa (S')",
+      mainChallenge: "Clean Komal Ni (n / Bb) half-hole fingering in Line 5 and smooth jumps up to Taar Sa (S')",
+      practiceSpeed: '82 – 92 BPM (Flowing 6/8 Dadra sway)'
+    },
+    legend: [
+      { symbol: 'S R G M P D N', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A B)' },
+      { symbol: 'n', meaning: 'Komal Ni (Flat B / Bb) — played with a clean half-hole on the top finger hole' },
+      { symbol: "S'", meaning: "Higher octave Taar Sa (Taar Saptak — apostrophe after note; Western C')" },
+      { symbol: '—', meaning: 'Sustained note — hold with steady, expressive diaphragm support' },
+      { symbol: '|', meaning: 'Phrase division for clean breathing and lyrical pacing' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Ek pyar ka nagma hai, maujon ki ravani hai (Play 2 times)',
+        sargamNotes: 'SR GG M PMMG G | SR GG M PMMG G  (Play 2 times)',
+        westernNotes: 'CD EE F GFFE E | CD EE F GFFE E  (Play 2 times)',
+        units: [
+          { lyric: 'Ek', sargam: 'SR', western: 'CD' },
+          { lyric: 'pyar', sargam: 'GG', western: 'EE' },
+          { lyric: 'ka', sargam: 'M', western: 'F' },
+          { lyric: 'nagma', sargam: 'PMMG', western: 'GFFE' },
+          { lyric: 'hai,', sargam: 'G', western: 'E' },
+          { lyric: 'maujon', sargam: 'SR', western: 'CD' },
+          { lyric: 'ki', sargam: 'GG', western: 'EE' },
+          { lyric: 'ravani', sargam: 'M PMMG', western: 'F GFFE' },
+          { lyric: 'hai', sargam: 'G', western: 'E' }
+        ],
+        guidance: 'Start gently on middle Sa–Re (SR) and glide smoothly into Ga–Ma–Pa (GG M PMMG G). Both halves share the same lyrical wave—keep your air stream warm and connected, and play this line twice.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai',
+        sargamNotes: 'GMP N— DP PM MPD | MGRP PMDP M G MGRS',
+        westernNotes: 'EFG B— AG GF FGA | FEDG GFAG F E FEDC',
+        units: [
+          { lyric: 'Zindagi', sargam: 'GMP', western: 'EFG' },
+          { lyric: 'aur', sargam: 'N—', western: 'B—' },
+          { lyric: 'kuch', sargam: 'DP', western: 'AG' },
+          { lyric: 'bhi', sargam: 'PM', western: 'GF' },
+          { lyric: 'nahi,', sargam: 'MPD', western: 'FGA' },
+          { lyric: 'teri meri', sargam: 'MGRP', western: 'FEDG' },
+          { lyric: 'kahani', sargam: 'PMDP M', western: 'GFAG F' },
+          { lyric: 'hai', sargam: 'G MGRS', western: 'E FEDC' }
+        ],
+        guidance: 'Let the climb GMP N— open cleanly into a bright, held Shuddha Ni (N—) on "aur". Take a quick relaxed breath after "nahi," (MPD) before shaping the tender descending curve MGRP PMDP M G MGRS.'
+      },
+      {
+        phraseNumber: 3,
+        lyric: '(Play Line 1 and 2 again)',
+        sargamNotes: 'Play Line 1 and Line 2 again',
+        westernNotes: 'Play Line 1 and Line 2 again',
+        units: [
+          { lyric: 'Repeat Mukhda', sargam: 'Lines 1–2', western: 'Lines 1–2' }
+        ],
+        guidance: 'Return immediately to Line 1 and Line 2 to complete the opening mukhda refrain before launching into the higher-register antara.'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Kuch pakar khona hai, kuch khokar pana hai',
+        sargamNotes: "GPS'S' NRSN N— | GPS'S' NRSN N—",
+        westernNotes: "EGC'C' BDCB B— | EGC'C' BDCB B—",
+        units: [
+          { lyric: 'Kuch pakar', sargam: "GPS'S'", western: "EGC'C'" },
+          { lyric: 'khona', sargam: 'NRSN', western: 'BDCB' },
+          { lyric: 'hai,', sargam: 'N—', western: 'B—' },
+          { lyric: 'kuch khokar', sargam: "GPS'S'", western: "EGC'C'" },
+          { lyric: 'pana', sargam: 'NRSN', western: 'BDCB' },
+          { lyric: 'hai', sargam: 'N—', western: 'B—' }
+        ],
+        guidance: "Focus your embouchure slightly tighter as you leap from Pa up to Taar Sa (GPS'S') so the higher octave rings out sweet and clear without shrillness, then let N— breathe warmly at each clause ending."
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Jeevan ka matlab to ana aur jana hai',
+        sargamNotes: "Pnnn DnDP PD | DS'DS' SN DP DP PG—",
+        westernNotes: "GBbBbBb ABbAG GA | AC'AC' CB AG AG GE—",
+        units: [
+          { lyric: 'Jeevan', sargam: 'Pnnn', western: 'GBbBbBb' },
+          { lyric: 'ka matlab', sargam: 'DnDP', western: 'ABbAG' },
+          { lyric: 'to', sargam: 'PD', western: 'GA' },
+          { lyric: 'ana', sargam: "DS'DS'", western: "AC'AC'" },
+          { lyric: 'aur', sargam: 'SN', western: 'CB' },
+          { lyric: 'jana', sargam: 'DP DP', western: 'AG AG' },
+          { lyric: 'hai', sargam: 'PG—', western: 'GE—' }
+        ],
+        guidance: "Half-cover the Ni hole smoothly for Komal Ni (n / Bb) on \"Jeevan ka matlab\" (Pnnn DnDP) for that signature poignant Raga Khamaj color, then brighten back up for DS'DS' and descend gently to PG—."
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Do pal ke jeevan se ek umr churani hai',
+        sargamNotes: 'SR GG M PMMG G | SR GG M PMMG G',
+        westernNotes: 'CD EE F GFFE E | CD EE F GFFE E',
+        units: [
+          { lyric: 'Do', sargam: 'SR', western: 'CD' },
+          { lyric: 'pal', sargam: 'GG', western: 'EE' },
+          { lyric: 'ke', sargam: 'M', western: 'F' },
+          { lyric: 'jeevan', sargam: 'PMMG', western: 'GFFE' },
+          { lyric: 'se', sargam: 'G', western: 'E' },
+          { lyric: 'ek', sargam: 'SR', western: 'CD' },
+          { lyric: 'umr', sargam: 'GG', western: 'EE' },
+          { lyric: 'churani', sargam: 'M PMMG', western: 'F GFFE' },
+          { lyric: 'hai', sargam: 'G', western: 'E' }
+        ],
+        guidance: 'This line returns to the exact comforting melody of Line 1—relax your breath as you descend back into Madhya Saptak (SR GG M PMMG G).'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai',
+        sargamNotes: 'GMP N— DP PM MPD | MGRP PMDP M G MGRS',
+        westernNotes: 'EFG B— AG GF FGA | FEDG GFAG F E FEDC',
+        units: [
+          { lyric: 'Zindagi', sargam: 'GMP', western: 'EFG' },
+          { lyric: 'aur', sargam: 'N—', western: 'B—' },
+          { lyric: 'kuch', sargam: 'DP', western: 'AG' },
+          { lyric: 'bhi', sargam: 'PM', western: 'GF' },
+          { lyric: 'nahi,', sargam: 'MPD', western: 'FGA' },
+          { lyric: 'teri meri', sargam: 'MGRP', western: 'FEDG' },
+          { lyric: 'kahani', sargam: 'PMDP M', western: 'GFAG F' },
+          { lyric: 'hai', sargam: 'G MGRS', western: 'E FEDC' }
+        ],
+        guidance: 'Shape "kahani hai" (PMDP M G MGRS) with the same gentle, singing contour as Line 2, gliding smoothly down to middle Sa (S).'
+      },
+      {
+        phraseNumber: 8,
+        lyric: '(Repeat from Line 1)',
+        sargamNotes: 'Repeat from Line 1 (Ek pyar ka nagma hai)',
+        westernNotes: 'Repeat from Line 1 (Ek pyar ka nagma hai)',
+        units: [
+          { lyric: 'Repeat from Line 1', sargam: 'Lines 1–2', western: 'Lines 1–2' }
+        ],
+        guidance: 'After resolving smoothly to middle Sa (S) at the end of Line 7, loop effortlessly back into Line 1 (SR GG M PMMG G) to bring the song full circle.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: 'SR GG M PMMG G | SR GG M PMMG G  (Play 2 times)', lyric: 'Ek pyar ka nagma hai, maujon ki ravani hai (Play 2 times)' },
+      { phraseNumber: 2, notes: 'GMP N— DP PM MPD | MGRP PMDP M G MGRS', lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai' },
+      { phraseNumber: 3, notes: 'Play Line 1 and Line 2 again', lyric: '(Play Line 1 and 2 again)' },
+      { phraseNumber: 4, notes: "GPS'S' NRSN N— | GPS'S' NRSN N—", lyric: 'Kuch pakar khona hai, kuch khokar pana hai' },
+      { phraseNumber: 5, notes: "Pnnn DnDP PD | DS'DS' SN DP DP PG—", lyric: 'Jeevan ka matlab to ana aur jana hai' },
+      { phraseNumber: 6, notes: 'SR GG M PMMG G | SR GG M PMMG G', lyric: 'Do pal ke jeevan se ek umr churani hai' },
+      { phraseNumber: 7, notes: 'GMP N— DP PM MPD | MGRP PMDP M G MGRS', lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai' },
+      { phraseNumber: 8, notes: 'Repeat from Line 1 (Ek pyar ka nagma hai)', lyric: '(Repeat from Line 1)' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: 'CD EE F GFFE E | CD EE F GFFE E  (Play 2 times)', lyric: 'Ek pyar ka nagma hai, maujon ki ravani hai (Play 2 times)' },
+      { phraseNumber: 2, notes: 'EFG B— AG GF FGA | FEDG GFAG F E FEDC', lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai' },
+      { phraseNumber: 3, notes: 'Play Line 1 and Line 2 again', lyric: '(Play Line 1 and 2 again)' },
+      { phraseNumber: 4, notes: "EGC'C' BDCB B— | EGC'C' BDCB B—", lyric: 'Kuch pakar khona hai, kuch khokar pana hai' },
+      { phraseNumber: 5, notes: "GBbBbBb ABbAG GA | AC'AC' CB AG AG GE—", lyric: 'Jeevan ka matlab to ana aur jana hai' },
+      { phraseNumber: 6, notes: 'CD EE F GFFE E | CD EE F GFFE E', lyric: 'Do pal ke jeevan se ek umr churani hai' },
+      { phraseNumber: 7, notes: 'EFG B— AG GF FGA | FEDG GFAG F E FEDC', lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai' },
+      { phraseNumber: 8, notes: 'Repeat from Line 1 (Ek pyar ka nagma hai)', lyric: '(Repeat from Line 1)' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Keep SR GG M PMMG G warm and connected across both halves and repeat twice.' },
+      { phraseNumber: 2, guidance: 'Hold Shuddha Ni (N—) steadily on "aur" before flowing smoothly down MGRP PMDP M G MGRS.' },
+      { phraseNumber: 3, guidance: 'Repeat Lines 1 and 2 smoothly before moving into the antara.' },
+      { phraseNumber: 4, guidance: "Focus airspeed cleanly for Taar Sa in GPS'S' and sustain N— evenly at each phrase end." },
+      { phraseNumber: 5, guidance: "Tune the half-hole Komal Ni (n / Bb) accurately on Pnnn DnDP before brightening into DS'DS' and PG—." },
+      { phraseNumber: 6, guidance: 'Return smoothly to the calm Line 1 phrasing (SR GG M PMMG G).' },
+      { phraseNumber: 7, guidance: 'Glide cleanly through PMDP M G MGRS on "kahani hai" to resolve gently on middle Sa (S).' },
+      { phraseNumber: 8, guidance: 'Loop seamlessly back into Line 1 (SR GG M PMMG G) to complete the cycle.' }
+    ],
+    practiceMethod: [
+      'Start with long tones on Madhya S R G M P D N and Taar Sa (S\') alongside our Online Tanpura Drone so your pitch center stays steady across both octaves.',
+      'Practice the mukhda (Lines 1–2) slowly until the smooth rolling turns PMMG G and MGRP PMDP M G MGRS feel relaxed and singing.',
+      'Isolate Line 5 (Pnnn DnDP PD) using our Online Bansuri Pitch Tuner to dial in the exact half-hole finger position for Komal Ni (n / Bb) without dipping flat or sharp into Shuddha Ni (N).',
+      'Drill the upward leaps into Taar Sa (GPS\'S\' in Line 4 and DS\'DS\' in Line 5) with focused, gentle airspeed so the upper notes sound sweet rather than forced.',
+      'Set our Online Flute Metronome to a 6/8 Dadra sway at 82–88 BPM and connect Lines 1 through 7 continuously before looping back to Line 1.'
+    ],
+    commonMistakes: [
+      'Playing Shuddha Ni (N) instead of Komal Ni (n / Bb half-hole) in Line 5 ("Jeevan ka matlab" — Pnnn DnDP), which loses the poignant Raga Khamaj emotion',
+      'Overblowing or getting a sharp, shrill edge when leaping up to Taar Sa (S\') in GPS\'S\' and DS\'DS\'',
+      'Cutting short the emotional sustained notes (N— on "aur" / "hai", and PG— on "jana hai") instead of letting them resonate',
+      'Rushing through the lyrical descent MGRP PMDP M G MGRS at the end of Line 2 and Line 7'
+    ],
+    usefulTools: [
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
+      { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
+    ]
   }
 ];
+
 
 
