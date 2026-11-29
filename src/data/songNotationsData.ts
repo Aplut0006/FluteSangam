@@ -5095,15 +5095,15 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       {
         phraseNumber: 4,
         lyric: 'Har shaam aankhon par, tera aanchal lehraye',
-        sargamNotes: '.P .D.D .D.D.D | .DG GRRS S.N.ND {.N}.DP',
-        westernNotes: '.G .A.A .A.A.A | .AE EDDC C.B.B.A (.B).A.G',
+        sargamNotes: '.P .D.D .D.D.D | .DG GRRS S.N .N.D {.N}.D.P',
+        westernNotes: '.G .A.A .A.A.A | .AE EDDC C.B .B.A (.B).A.G',
         units: [
           { lyric: 'Har', sargam: '.P', western: '.G' },
           { lyric: 'shaam', sargam: '.D.D', western: '.A.A' },
           { lyric: 'aankhon par,', sargam: '.D.D.D', western: '.A.A.A' },
           { lyric: 'tera', sargam: '.DG', western: '.AE' },
           { lyric: 'aanchal', sargam: 'GRRS', western: 'EDDC' },
-          { lyric: 'lehraye', sargam: 'S.N.ND {.N}.DP', western: 'C.B.B.A (.B).A.G' }
+          { lyric: 'lehraye', sargam: 'S.N .N.D {.N}.D.P', western: 'C.B .B.A (.B).A.G' }
         ],
         guidance: 'Anchor the antara softly on Mandra Pa (.P) and articulate the repeated Mandra Dha notes (.D.D .D.D.D) with light tonguing. Make the upward leap .D -> G clean and finish "lehraye" with a whisper-light {.N} touch down to .P.'
       },
@@ -5187,7 +5187,7 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { phraseNumber: 1, notes: '.D.NS GRR— | .D .D.N .NS S  (Play 2 times)', lyric: 'Pal pal dil ke paas tum rehti ho (Play 2 times)' },
       { phraseNumber: 2, notes: 'GM P—DP P— | R RG GM M', lyric: 'Jeevan meethi pyaas yeh kehti ho' },
       { phraseNumber: 3, notes: '.D.NS GRR— | .D .D.N .NS S', lyric: 'Pal pal dil ke paas tum rehti ho' },
-      { phraseNumber: 4, notes: '.P .D.D .D.D.D | .DG GRRS S.N.ND {.N}.DP', lyric: 'Har shaam aankhon par, tera aanchal lehraye' },
+      { phraseNumber: 4, notes: '.P .D.D .D.D.D | .DG GRRS S.N .N.D {.N}.D.P', lyric: 'Har shaam aankhon par, tera aanchal lehraye' },
       { phraseNumber: 5, notes: '.P PP PPDP M | MG GRR RM MG', lyric: 'Har raat yaadon ki, baarat le aaye' },
       { phraseNumber: 6, notes: 'GR RGR RSS S.P | GR RGGR RSS S', lyric: 'Main saans leta hoon, teri khushboo aati hai' },
       { phraseNumber: 7, notes: 'GR RGGR RSS S.P | GR RGR RSS S', lyric: 'Ek mehka mehka sa, paigaam laati hai' },
@@ -5198,7 +5198,7 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { phraseNumber: 1, notes: '.A.BC EDD— | .A .A.B .BC C  (Play 2 times)', lyric: 'Pal pal dil ke paas tum rehti ho (Play 2 times)' },
       { phraseNumber: 2, notes: 'EF G—AG G— | D DE EF F', lyric: 'Jeevan meethi pyaas yeh kehti ho' },
       { phraseNumber: 3, notes: '.A.BC EDD— | .A .A.B .BC C', lyric: 'Pal pal dil ke paas tum rehti ho' },
-      { phraseNumber: 4, notes: '.G .A.A .A.A.A | .AE EDDC C.B.B.A (.B).A.G', lyric: 'Har shaam aankhon par, tera aanchal lehraye' },
+      { phraseNumber: 4, notes: '.G .A.A .A.A.A | .AE EDDC C.B .B.A (.B).A.G', lyric: 'Har shaam aankhon par, tera aanchal lehraye' },
       { phraseNumber: 5, notes: '.G GG GGAG F | FE EDD DF FE', lyric: 'Har raat yaadon ki, baarat le aaye' },
       { phraseNumber: 6, notes: 'ED DED DCC C.G | ED DEED DCC C', lyric: 'Main saans leta hoon, teri khushboo aati hai' },
       { phraseNumber: 7, notes: 'ED DEED DCC C.G | ED DED DCC C', lyric: 'Ek mehka mehka sa, paigaam laati hai' },
@@ -5220,7 +5220,7 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       'Warm up with long tones across the pure Shuddha scale from Mandra Pa (.P) to Madhya Dha (D) alongside our Online Tanpura Drone so your lower-octave holes seal completely without air leaks.',
       'Master the mukhda (Lines 1–3) first at a slow, singing tempo, paying special attention to the gentle sustain on "ke paas" (GRR—) and "meethi pyaas" (P—DP P—).',
       'Isolate the two wide upward leaps in the antara: .D -> G ("tera" in Line 4) and the full octave jump .P -> P ("Har raat" in Line 5 and "Meri dil ki" in Line 8) until both land cleanly without squeaking.',
-      'Practice the delicate {.N} grace note (Kan Swar) on "lehraye" (S.N.ND {.N}.DP) slowly first, flicking Mandra Ni effortlessly before resting on .D and .P.',
+      'Practice the delicate {.N} grace note (Kan Swar) on "lehraye" (S.N .N.D {.N}.D.P) slowly first, flicking Mandra Ni effortlessly before resting on .D and .P.',
       'Connect Lines 6–8 smoothly at 80–85 BPM using our Online Flute Metronome, then flow from the ending RS.N.D right back into Line 1 to perform the complete song seamlessly.'
     ],
     commonMistakes: [
