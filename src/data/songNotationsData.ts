@@ -5158,19 +5158,19 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       {
         phraseNumber: 8,
         lyric: 'Meri dil ki dhadkan bhi, tere geet gaati hai',
-        sargamNotes: '.P.P PP PPDP M | MG GRR RMMG G RS.N.D',
-        westernNotes: '.G.G GG GGAG F | FE EDD DFFE E DC.B.A',
+        sargamNotes: '.P.P PP PPPD PM | MG GRR RMMG G RS.N.D',
+        westernNotes: '.G.G GG GGGA GF | FE EDD DFFE E DC.B.A',
         units: [
           { lyric: 'Meri', sargam: '.P.P', western: '.G.G' },
           { lyric: 'dil ki', sargam: 'PP', western: 'GG' },
-          { lyric: 'dhadkan', sargam: 'PPDP', western: 'GGAG' },
-          { lyric: 'bhi,', sargam: 'M', western: 'F' },
+          { lyric: 'dhadkan', sargam: 'PPPD', western: 'GGGA' },
+          { lyric: 'bhi,', sargam: 'PM', western: 'GF' },
           { lyric: 'tere', sargam: 'MG', western: 'FE' },
           { lyric: 'geet', sargam: 'GRR', western: 'EDD' },
           { lyric: 'gaati', sargam: 'RMMG', western: 'DFFE' },
           { lyric: 'hai', sargam: 'G RS.N.D', western: 'E DC.B.A' }
         ],
-        guidance: 'Begin with two gentle Mandra Pa strokes (.P.P) before leaping up to Madhya Pa (PP PPDP M). Shape the closing cascade (RMMG G RS.N.D) smoothly so it leads effortlessly back into the opening mukhda.'
+        guidance: 'Begin with two gentle Mandra Pa strokes (.P.P) before leaping up to Madhya Pa (PP PPPD PM). Shape the closing cascade (RMMG G RS.N.D) smoothly so it leads effortlessly back into the opening mukhda.'
       },
       {
         phraseNumber: 9,
@@ -5191,7 +5191,7 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { phraseNumber: 5, notes: '.P PP PPDP M | MG GRR RM MG', lyric: 'Har raat yaadon ki, baarat le aaye' },
       { phraseNumber: 6, notes: 'GR RGR RSS S.P | GR RGGR RSS S', lyric: 'Main saans leta hoon, teri khushboo aati hai' },
       { phraseNumber: 7, notes: 'GR RGGR RSS S.P | GR RGR RSS S', lyric: 'Ek mehka mehka sa, paigaam laati hai' },
-      { phraseNumber: 8, notes: '.P.P PP PPDP M | MG GRR RMMG G RS.N.D', lyric: 'Meri dil ki dhadkan bhi, tere geet gaati hai' },
+      { phraseNumber: 8, notes: '.P.P PP PPPD PM | MG GRR RMMG G RS.N.D', lyric: 'Meri dil ki dhadkan bhi, tere geet gaati hai' },
       { phraseNumber: 9, notes: 'Repeat from Line 1 (Pal pal dil ke paas tum rehti ho)', lyric: '(Repeat from Line 1)' }
     ],
     westernPhrases: [
@@ -5202,7 +5202,7 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { phraseNumber: 5, notes: '.G GG GGAG F | FE EDD DF FE', lyric: 'Har raat yaadon ki, baarat le aaye' },
       { phraseNumber: 6, notes: 'ED DED DCC C.G | ED DEED DCC C', lyric: 'Main saans leta hoon, teri khushboo aati hai' },
       { phraseNumber: 7, notes: 'ED DEED DCC C.G | ED DED DCC C', lyric: 'Ek mehka mehka sa, paigaam laati hai' },
-      { phraseNumber: 8, notes: '.G.G GG GGAG F | FE EDD DFFE E DC.B.A', lyric: 'Meri dil ki dhadkan bhi, tere geet gaati hai' },
+      { phraseNumber: 8, notes: '.G.G GG GGGA GF | FE EDD DFFE E DC.B.A', lyric: 'Meri dil ki dhadkan bhi, tere geet gaati hai' },
       { phraseNumber: 9, notes: 'Repeat from Line 1 (Pal pal dil ke paas tum rehti ho)', lyric: '(Repeat from Line 1)' }
     ],
     phraseGuidance: [
