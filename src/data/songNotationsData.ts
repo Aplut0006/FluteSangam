@@ -5342,14 +5342,14 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       {
         phraseNumber: 5,
         lyric: 'Jeevan ka matlab to ana aur jana hai',
-        sargamNotes: "Pnnn DnDP PD | DS'DS' SN DP DP PG—",
-        westernNotes: "GBbBbBb ABbAG GA | AC'AC' CB AG AG GE—",
+        sargamNotes: "Pnnn DnDP PD | DS'DS' S'N DP DP PG—",
+        westernNotes: "GBbBbBb ABbAG GA | AC'AC' C'B AG AG GE—",
         units: [
           { lyric: 'Jeevan', sargam: 'Pnnn', western: 'GBbBbBb' },
           { lyric: 'ka matlab', sargam: 'DnDP', western: 'ABbAG' },
           { lyric: 'to', sargam: 'PD', western: 'GA' },
           { lyric: 'ana', sargam: "DS'DS'", western: "AC'AC'" },
-          { lyric: 'aur', sargam: 'SN', western: 'CB' },
+          { lyric: 'aur', sargam: "S'N", western: "C'B" },
           { lyric: 'jana', sargam: 'DP DP', western: 'AG AG' },
           { lyric: 'hai', sargam: 'PG—', western: 'GE—' }
         ],
@@ -5406,7 +5406,7 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { phraseNumber: 2, notes: 'GMP N— DP PM MPD | MGRP PMDP M G MGRS', lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai' },
       { phraseNumber: 3, notes: 'Play Line 1 and Line 2 again', lyric: '(Play Line 1 and 2 again)' },
       { phraseNumber: 4, notes: "GPS'S' NRSN N— | GPS'S' NRSN N—", lyric: 'Kuch pakar khona hai, kuch khokar pana hai' },
-      { phraseNumber: 5, notes: "Pnnn DnDP PD | DS'DS' SN DP DP PG—", lyric: 'Jeevan ka matlab to ana aur jana hai' },
+      { phraseNumber: 5, notes: "Pnnn DnDP PD | DS'DS' S'N DP DP PG—", lyric: 'Jeevan ka matlab to ana aur jana hai' },
       { phraseNumber: 6, notes: 'SR GG M PMMG G | SR GG M PMMG G', lyric: 'Do pal ke jeevan se ek umr churani hai' },
       { phraseNumber: 7, notes: 'GMP N— DP PM MPD | MGRP PMDP M G MGRS', lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai' },
       { phraseNumber: 8, notes: 'Repeat from Line 1 (Ek pyar ka nagma hai)', lyric: '(Repeat from Line 1)' }
@@ -5416,7 +5416,7 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { phraseNumber: 2, notes: 'EFG B— AG GF FGA | FEDG GFAG F E FEDC', lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai' },
       { phraseNumber: 3, notes: 'Play Line 1 and Line 2 again', lyric: '(Play Line 1 and 2 again)' },
       { phraseNumber: 4, notes: "EGC'C' BDCB B— | EGC'C' BDCB B—", lyric: 'Kuch pakar khona hai, kuch khokar pana hai' },
-      { phraseNumber: 5, notes: "GBbBbBb ABbAG GA | AC'AC' CB AG AG GE—", lyric: 'Jeevan ka matlab to ana aur jana hai' },
+      { phraseNumber: 5, notes: "GBbBbBb ABbAG GA | AC'AC' C'B AG AG GE—", lyric: 'Jeevan ka matlab to ana aur jana hai' },
       { phraseNumber: 6, notes: 'CD EE F GFFE E | CD EE F GFFE E', lyric: 'Do pal ke jeevan se ek umr churani hai' },
       { phraseNumber: 7, notes: 'EFG B— AG GF FGA | FEDG GFAG F E FEDC', lyric: 'Zindagi aur kuch bhi nahi, teri meri kahani hai' },
       { phraseNumber: 8, notes: 'Repeat from Line 1 (Ek pyar ka nagma hai)', lyric: '(Repeat from Line 1)' }
