@@ -82,6 +82,7 @@ import { PehlaNashaNotationView } from '../components/PehlaNashaNotationView';
 import { WeWishYouAMerryChristmasNotationView } from '../components/WeWishYouAMerryChristmasNotationView';
 import { PalPalDilKePaasNotationView } from '../components/PalPalDilKePaasNotationView';
 import { EkPyarKaNagmaHaiNotationView } from '../components/EkPyarKaNagmaHaiNotationView';
+import { KhairiyatNotationView } from '../components/KhairiyatNotationView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
 import NotFoundView from '../components/NotFoundView';
@@ -3108,6 +3109,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-11-29T00:00:00Z',
             'dateModified': '2026-11-29T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/khairiyat-flute-notes') {
+    const title = 'Khairiyat Flute Notes | Sargam & Western Notation';
+    const description = 'Learn Khairiyat flute notes from Chhichhore with Indian Sargam and Western letter notation. Play Arijit Singh\'s soulful melody with octave markings and practical flute-playing tips.';
+    const canonicalUrl = `${DOMAIN}/notations/khairiyat-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: KhairiyatNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Khairiyat Flute Notes',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Khairiyat Flute Notes – Sargam & Western Notes',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-12-01T00:00:00Z',
+            'dateModified': '2026-12-01T00:00:00Z'
           }
         ]
       }

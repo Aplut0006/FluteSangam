@@ -68,6 +68,7 @@ export const VIEW_URLS: Record<string, string> = {
   'notation_we_wish_you_a_merry_christmas': '/notations/we-wish-you-a-merry-christmas-flute-notes',
   'notation_pal_pal_dil_ke_paas': '/notations/pal-pal-dil-ke-paas-flute-notes',
   'notation_ek_pyar_ka_nagma_hai': '/notations/ek-pyar-ka-nagma-hai-flute-notes',
+  'notation_khairiyat': '/notations/khairiyat-flute-notes',
   'privacy_policy': '/privacy-policy',
   'terms_of_service': '/terms-of-service',
   'copyright_policy': '/copyright-policy',

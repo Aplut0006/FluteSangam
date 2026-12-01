@@ -99,6 +99,7 @@ const PehlaNashaNotationView = lazyWithRetry(() => import('./components/PehlaNas
 const WeWishYouAMerryChristmasNotationView = lazyWithRetry(() => import('./components/WeWishYouAMerryChristmasNotationView').then(m => ({ default: m.WeWishYouAMerryChristmasNotationView })));
 const PalPalDilKePaasNotationView = lazyWithRetry(() => import('./components/PalPalDilKePaasNotationView').then(m => ({ default: m.PalPalDilKePaasNotationView })));
 const EkPyarKaNagmaHaiNotationView = lazyWithRetry(() => import('./components/EkPyarKaNagmaHaiNotationView').then(m => ({ default: m.EkPyarKaNagmaHaiNotationView })));
+const KhairiyatNotationView = lazyWithRetry(() => import('./components/KhairiyatNotationView').then(m => ({ default: m.KhairiyatNotationView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
@@ -253,6 +254,7 @@ export default function App() {
     if (cleanPath === '/notations/we-wish-you-a-merry-christmas-flute-notes') return 'notation_we_wish_you_a_merry_christmas';
     if (cleanPath === '/notations/pal-pal-dil-ke-paas-flute-notes') return 'notation_pal_pal_dil_ke_paas';
     if (cleanPath === '/notations/ek-pyar-ka-nagma-hai-flute-notes') return 'notation_ek_pyar_ka_nagma_hai';
+    if (cleanPath === '/notations/khairiyat-flute-notes') return 'notation_khairiyat';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
     
@@ -587,6 +589,10 @@ export default function App() {
       case 'notation_ek_pyar_ka_nagma_hai':
         title = 'Ek Pyar Ka Nagma Hai Flute Notes | Sargam & Western';
         description = 'Learn Ek Pyar Ka Nagma Hai flute notes from Shor with Western letter notes and Indian Sargam notation. Play this timeless melody by Lata Mangeshkar and Mukesh with octave markings and practical flute-playing tips.';
+        break;
+      case 'notation_khairiyat':
+        title = 'Khairiyat Flute Notes | Sargam & Western Notation';
+        description = 'Learn Khairiyat flute notes from Chhichhore with Indian Sargam and Western letter notation. Play Arijit Singh\'s soulful melody with octave markings and practical flute-playing tips.';
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';
@@ -1616,6 +1622,8 @@ export default function App() {
                 handleViewChange('notation_pal_pal_dil_ke_paas');
               } else if (slug === 'ek-pyar-ka-nagma-hai-flute-notes') {
                 handleViewChange('notation_ek_pyar_ka_nagma_hai');
+              } else if (slug === 'khairiyat-flute-notes') {
+                handleViewChange('notation_khairiyat');
               }
             }}
           />
@@ -1667,6 +1675,8 @@ export default function App() {
           <PalPalDilKePaasNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_ek_pyar_ka_nagma_hai' ? (
           <EkPyarKaNagmaHaiNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_khairiyat' ? (
+          <KhairiyatNotationView onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (
           <MembersView 
             currentUser={currentUser} 

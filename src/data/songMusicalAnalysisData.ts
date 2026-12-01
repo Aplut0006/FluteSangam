@@ -321,6 +321,20 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Flowing 6/8 Dadra Sway & Poised Breath Placement',
     rhythmAndBreathArchitecture:
       'Ek Pyar Ka Nagma Hai moves in a gentle, meditative 6/8 Dadra sway around 84–94 BPM. Hold the sustained emotional peaks (N— on "aur", "hai", and PG— on "jana hai") with steady diaphragm support, and take relaxed breaths at each comma so every couplet flows like sung poetry.'
+  },
+  'khairiyat-flute-notes': {
+    slug: 'khairiyat-flute-notes',
+    heading: 'Arijit Singh’s Soulful Phrasing, Expressive Komal Inflections & Bansuri Analysis: Khairiyat',
+    ragaAndScaleTitle: 'Intimate Melody Blending Shuddha Swaras with Komal Ni (.n) & Komal Re (r)',
+    ragaAndScaleContext:
+      'Composed by Pritam and sung by Arijit Singh for Chhichhore (2019), Khairiyat is one of modern Bollywood’s most heartfelt ballads for bamboo flute. Its mukhda ("Khairiyat puchho") centers tightly around Re, Ga, and Ma (RSR MG) before dipping into Mandra Ni (.N) and Mandra Dha (.D) on "deewane ka kya haal hai". As the emotion deepens on "Sau saal hai" and "Jitni bhi ho dooriya filhaal hai", the melody introduces Mandra Komal Ni (.n / .Bb) and a poignant closing sigh on Komal Re (GRr— / ED Db—), giving the song its signature ache on bansuri.',
+    ornamentationTitle: 'Delicate {M} Kan Swara Touches & Clean Half-Hole Transitions (.n, r)',
+    ornamentationAndArticulation:
+      'To bring out Arijit Singh’s vocal warmth on flute, use a feather-light {M} grace note (kan swara) on "Tumhaare bin" (MG{M}G RS S) and "Na meri" (RG G{M}G RS). Keep your top finger agile when switching between Shuddha Mandra Ni (.NS in Line 2) and Komal Mandra Ni (.nS in Line 4 and .nSR in Line 6), and roll the Re hole gently half-closed at the very end of "filhaal hai" (RR GRr—) so the Komal Re sigh speaks with pure emotion.',
+    rhythmAndBreathTitle: 'Conversational Ballad Pulse & Sustained Emotional Peaks',
+    rhythmAndBreathArchitecture:
+      'Khairiyat unfolds at a relaxed, conversational 4/4 ballad tempo around 75–84 BPM. Let the held middle notes in Line 5 ("Anjaam hai tay mera" — RGM P— MDP, SRG M— GPM) and the opening S— on "Ye dooriya" resonate warmly with steady diaphragm breath before resolving quietly down to the lower octave.'
   }
 };
+
 

@@ -5452,8 +5452,198 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
       { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
     ]
+  },
+  {
+    id: 'khairiyat-flute-notes',
+    slug: 'khairiyat-flute-notes',
+    title: 'Khairiyat Flute Notes',
+    category: 'Hindi/Bollywood',
+    movie: 'Chhichhore (2019)',
+    singer: 'Arijit Singh | Pritam',
+    type: 'Modern Soulful Romantic Bollywood Ballad',
+    difficulty: 'Intermediate',
+    suggestedFlute: 'D Natural Medium (Bass/Middle) or C Medium bansuri',
+    startingSwar: 'Madhya Re (R)',
+    highestSwar: 'Madhya Dha (D)',
+    mainChallenge: 'Expressive half-hole Komal Ni (.n / .Bb) and Komal Re (r / Db) inflections, plus delicate {M} kan swara touches',
+    practiceSpeed: '76 – 84 BPM (Soulful, conversational 4/4 ballad pulse)',
+    notationFormats: 'Sargam (.D .n .N S r R G M P D) & Western (.A .Bb .B C Db D E F G A)',
+    description: 'Learn Khairiyat flute notes from Chhichhore with Indian Sargam and Western letter notation. Play Arijit Singh\'s soulful melody with octave markings and practical flute-playing tips.',
+    status: 'Song Notation',
+    publishedDate: '2026-12-01',
+    updatedDate: '2026-12-01',
+    canonicalUrl: 'https://flutesangam.com/notations/khairiyat-flute-notes',
+    h1: 'Khairiyat Flute Notes – Sargam & Western Notes',
+    metaTitle: 'Khairiyat Flute Notes | Sargam & Western Notation',
+    metaDescription: 'Learn Khairiyat flute notes from Chhichhore with Indian Sargam and Western letter notation. Play Arijit Singh\'s soulful melody with octave markings and practical flute-playing tips.',
+    intro: 'Khairiyat from Chhichhore (2019), sung by Arijit Singh and composed by Pritam, is one of modern Hindi cinema\'s most heartfelt and widely loved romantic melodies for bamboo flute (bansuri). Staying comfortably within the lower and middle octaves from Mandra Dha (.D) up to Madhya Dha (D), it combines tender {M} grace notes with poignant Komal Ni (.n) and Komal Re (r) half-hole touches. Below you will find phrase-by-phrase Sargam and Western notations with octave markings and practical flute-playing tips.',
+    quickInfo: {
+      difficulty: 'Intermediate',
+      melodyType: 'Modern Soulful Romantic Bollywood Ballad',
+      suggestedFlute: 'D Natural Medium (Bass/Middle) or C Medium bansuri',
+      startingSwar: 'Madhya Re (R)',
+      highestSwar: 'Madhya Dha (D)',
+      mainChallenge: 'Switching cleanly between Shuddha .N and Komal .n, plus the delicate GRr— Komal Re ending in Line 6',
+      practiceSpeed: '76 – 84 BPM (Soulful, conversational ballad tempo)'
+    },
+    legend: [
+      { symbol: '.D, .n, .N', meaning: 'Lower octave notes (Mandra Saptak — dot before note; .n is Komal Ni / .Bb, .N is Shuddha Ni / .B)' },
+      { symbol: 'S R G M P D', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A)' },
+      { symbol: 'r', meaning: 'Middle octave Komal Re (Flat D / Db) — played with a gentle half-hole on the Re finger hole' },
+      { symbol: '{M}', meaning: 'Soft grace note (Kan Swar) flicking Shuddha Ma into Ga (G)' },
+      { symbol: '—', meaning: 'Sustained note — hold smoothly with warm diaphragm support' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Khairiyat puchho, Kabhi to kaifiyat puchho',
+        sargamNotes: 'RSR MG | MG RS RSR MG',
+        westernNotes: 'DCD FE | FE DC DCD FE',
+        units: [
+          { lyric: 'Khairiyat puchho,', sargam: 'RSR MG', western: 'DCD FE' },
+          { lyric: 'Kabhi to', sargam: 'MG RS', western: 'FE DC' },
+          { lyric: 'kaifiyat puchho', sargam: 'RSR MG', western: 'DCD FE' }
+        ],
+        guidance: 'Open with a warm, intimate breath on Madhya Re (RSR MG). Keep the finger movement between Re, Sa, Ga, and Ma smooth and connected so "Kabhi to kaifiyat puchho" flows like a gentle question.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Tumhaare bin deewane ka Kya haal hai...',
+        sargamNotes: 'MG{M}G RS S | .NS MG S.NS .D',
+        westernNotes: 'FE(F)E DC C | .BC FE C.BC .A',
+        units: [
+          { lyric: 'Tumhaare bin', sargam: 'MG{M}G RS S', western: 'FE(F)E DC C' },
+          { lyric: 'deewane ka', sargam: '.NS MG', western: '.BC FE' },
+          { lyric: 'Kya haal hai...', sargam: 'S.NS .D', western: 'C.BC .A' }
+        ],
+        guidance: 'Add a quick, feather-light {M} grace touch on "Tumhaare bin" (MG{M}G RS S), dip cleanly to Mandra Shuddha Ni (.NS MG) on "deewane ka", and let "Kya haal hai..." settle warmly on Mandra Dha (.D).'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Dil mera dekho, Na meri haisiyat puchho',
+        sargamNotes: 'RSR MG | RG G{M}G RS RRSR MG',
+        westernNotes: 'DCD FE | DE E(F)E DC DDCD FE',
+        units: [
+          { lyric: 'Dil mera dekho,', sargam: 'RSR MG', western: 'DCD FE' },
+          { lyric: 'Na meri', sargam: 'RG G{M}G RS', western: 'DE E(F)E DC' },
+          { lyric: 'haisiyat puchho', sargam: 'RRSR MG', western: 'DDCD FE' }
+        ],
+        guidance: 'Mirror the opening phrase on "Dil mera dekho" (RSR MG), brush the {M} grace note delicately in RG G{M}G RS on "Na meri", and articulate the double Re cleanly in RRSR MG.'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Tere bin ek din jaise, Sau saal hai...',
+        sargamNotes: 'MGRS S.NS MG | S.nS .D',
+        westernNotes: 'FEDC C.BC FE | C.BbC .A',
+        units: [
+          { lyric: 'Tere bin', sargam: 'MGRS', western: 'FEDC' },
+          { lyric: 'ek din jaise,', sargam: 'S.NS MG', western: 'C.BC FE' },
+          { lyric: 'Sau saal hai...', sargam: 'S.nS .D', western: 'C.BbC .A' }
+        ],
+        guidance: 'Notice the expressive shift from Shuddha Mandra Ni (.NS) on "ek din jaise" to Komal Mandra Ni (.nS / C.BbC) on "Sau saal hai...". Half-cover the top hole on .n before resting on Mandra Dha (.D).'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Anjaam hai tay mera, Hona tumhe hai mera',
+        sargamNotes: 'RGM P— MDP | SRG M— GPM',
+        westernNotes: 'DEF G— FAG | CDE F— EGF',
+        units: [
+          { lyric: 'Anjaam hai', sargam: 'RGM P—', western: 'DEF G—' },
+          { lyric: 'tay mera,', sargam: 'MDP', western: 'FAG' },
+          { lyric: 'Hona tumhe', sargam: 'SRG M—', western: 'CDE F—' },
+          { lyric: 'hai mera', sargam: 'GPM', western: 'EGF' }
+        ],
+        guidance: 'Let the melody bloom upward in two balanced arches: first climbing RGM P— MDP to touch Madhya Dha, then answering one step lower with SRG M— GPM. Give both sustained notes (P— and M—) full breath support.'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Jitni bhi ho dooriya filhaal hai',
+        sargamNotes: '.nSR G— RMG | RR GRr—',
+        westernNotes: '.BbCD E— DFE | DD EDDb—',
+        units: [
+          { lyric: 'Jitni bhi ho', sargam: '.nSR G—', western: '.BbCD E—' },
+          { lyric: 'dooriya', sargam: 'RMG', western: 'DFE' },
+          { lyric: 'filhaal hai', sargam: 'RR GRr—', western: 'DD EDDb—' }
+        ],
+        guidance: 'Start from Mandra Komal Ni (.nSR G—) and hold Ga warmly. On "filhaal hai" (RR GRr—), roll the Re hole gently half-closed at the very end to produce the signature poignant Komal Re (r / Db—) sigh.'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'Ye dooriya filhaal hai...',
+        sargamNotes: 'S— .nRS | .n.n S.nD',
+        westernNotes: 'C— .BbDC | .Bb.Bb C.BbA',
+        units: [
+          { lyric: 'Ye dooriya', sargam: 'S— .nRS', western: 'C— .BbDC' },
+          { lyric: 'filhaal', sargam: '.n.n', western: '.Bb.Bb' },
+          { lyric: 'hai...', sargam: 'S.nD', western: 'C.BbA' }
+        ],
+        guidance: 'Hold the opening Sa (S—) with quiet longing, weave smoothly through Mandra Komal Ni (.nRS .n.n), and resolve the final "hai..." cleanly through S.nD.'
+      },
+      {
+        phraseNumber: 8,
+        lyric: '(Repeat from Line 1)',
+        sargamNotes: 'Repeat from Line 1 (Khairiyat puchho)',
+        westernNotes: 'Repeat from Line 1 (Khairiyat puchho)',
+        units: [
+          { lyric: 'Repeat from Line 1', sargam: 'Lines 1–4', western: 'Lines 1–4' }
+        ],
+        guidance: 'After completing Line 7, loop smoothly back into Line 1 (RSR MG) to return to the opening mukhda.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: 'RSR MG | MG RS RSR MG', lyric: 'Khairiyat puchho, Kabhi to kaifiyat puchho' },
+      { phraseNumber: 2, notes: 'MG{M}G RS S | .NS MG S.NS .D', lyric: 'Tumhaare bin deewane ka Kya haal hai...' },
+      { phraseNumber: 3, notes: 'RSR MG | RG G{M}G RS RRSR MG', lyric: 'Dil mera dekho, Na meri haisiyat puchho' },
+      { phraseNumber: 4, notes: 'MGRS S.NS MG | S.nS .D', lyric: 'Tere bin ek din jaise, Sau saal hai...' },
+      { phraseNumber: 5, notes: 'RGM P— MDP | SRG M— GPM', lyric: 'Anjaam hai tay mera, Hona tumhe hai mera' },
+      { phraseNumber: 6, notes: '.nSR G— RMG | RR GRr—', lyric: 'Jitni bhi ho dooriya filhaal hai' },
+      { phraseNumber: 7, notes: 'S— .nRS | .n.n S.nD', lyric: 'Ye dooriya filhaal hai...' },
+      { phraseNumber: 8, notes: 'Repeat from Line 1 (Khairiyat puchho)', lyric: '(Repeat from Line 1)' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: 'DCD FE | FE DC DCD FE', lyric: 'Khairiyat puchho, Kabhi to kaifiyat puchho' },
+      { phraseNumber: 2, notes: 'FE(F)E DC C | .BC FE C.BC .A', lyric: 'Tumhaare bin deewane ka Kya haal hai...' },
+      { phraseNumber: 3, notes: 'DCD FE | DE E(F)E DC DDCD FE', lyric: 'Dil mera dekho, Na meri haisiyat puchho' },
+      { phraseNumber: 4, notes: 'FEDC C.BC FE | C.BbC .A', lyric: 'Tere bin ek din jaise, Sau saal hai...' },
+      { phraseNumber: 5, notes: 'DEF G— FAG | CDE F— EGF', lyric: 'Anjaam hai tay mera, Hona tumhe hai mera' },
+      { phraseNumber: 6, notes: '.BbCD E— DFE | DD EDDb—', lyric: 'Jitni bhi ho dooriya filhaal hai' },
+      { phraseNumber: 7, notes: 'C— .BbDC | .Bb.Bb C.BbA', lyric: 'Ye dooriya filhaal hai...' },
+      { phraseNumber: 8, notes: 'Repeat from Line 1 (Khairiyat puchho)', lyric: '(Repeat from Line 1)' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Keep RSR MG and MG RS RSR MG warm, conversational, and smoothly connected.' },
+      { phraseNumber: 2, guidance: 'Flick {M} lightly in MG{M}G RS S and drop cleanly through .NS MG S.NS .D.' },
+      { phraseNumber: 3, guidance: 'Articulate RG G{M}G RS with a soft grace touch and keep RRSR MG lyrical.' },
+      { phraseNumber: 4, guidance: 'Contrast Shuddha .NS on "ek din jaise" with half-hole Komal .nS on "Sau saal hai...".' },
+      { phraseNumber: 5, guidance: 'Sustain P— and M— warmly across the twin arches RGM P— MDP and SRG M— GPM.' },
+      { phraseNumber: 6, guidance: 'Enter cleanly on .nSR G— and roll gently into half-hole Komal Re on RR GRr—.' },
+      { phraseNumber: 7, guidance: 'Hold S— with steady breath and finish softly through .nRS .n.n S.nD.' },
+      { phraseNumber: 8, guidance: 'Loop seamlessly back into Line 1 (RSR MG) to repeat the chorus.' }
+    ],
+    practiceMethod: [
+      'Warm up across Mandra Dha (.D) to Madhya Dha (D) with our Online Tanpura Drone, practicing both Shuddha Mandra Ni (.N) and half-hole Komal Mandra Ni (.n) until the pitch difference is effortless.',
+      'Practice the opening hook (Lines 1–3) slowly at first, making sure the {M} kan swara in MG{M}G RS S and RG G{M}G RS is a quick, light finger flick rather than a heavy separate note.',
+      'Isolate Line 4 ("Tere bin ek din jaise, Sau saal hai...") to master switching from Shuddha .NS in the first half to Komal .nS in the second half.',
+      'Use our Online Bansuri Pitch Tuner to check your half-hole Komal Re (r / Db) at the end of Line 6 (RR GRr—), rolling your index finger smoothly from full Re (R) to half-hole Komal Re (r—).',
+      'Set our Online Flute Metronome to 78–82 BPM and connect all seven lines with deep, unhurried breaths at the phrase bars.'
+    ],
+    commonMistakes: [
+      'Playing Shuddha Ni (.N) everywhere instead of switching to half-hole Komal Ni (.n) on "Sau saal hai" (Line 4) and "Jitni bhi ho / Ye dooriya" (Lines 6–7)',
+      'Missing or over-opening the half-hole Komal Re (r—) at the end of "filhaal hai" (RR GRr—) in Line 6',
+      'Holding the {M} grace note too long in MG{M}G RS S and RG G{M}G RS instead of brushing it lightly',
+      'Blowing too hard when dipping down to Mandra Dha (.D) at the end of Lines 2 and 4, causing the lower note to crack'
+    ],
+    usefulTools: [
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
+      { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
+    ]
   }
 ];
+
 
 
 
