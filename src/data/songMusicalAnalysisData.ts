@@ -334,7 +334,21 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Conversational Ballad Pulse & Sustained Emotional Peaks',
     rhythmAndBreathArchitecture:
       'Khairiyat unfolds at a relaxed, conversational 4/4 ballad tempo around 75–84 BPM. Let the held middle notes in Line 5 ("Anjaam hai tay mera" — RGM P— MDP, SRG M— GPM) and the opening S— on "Ye dooriya" resonate warmly with steady diaphragm breath before resolving quietly down to the lower octave.'
+  },
+  'vande-mataram-flute-notes': {
+    slug: 'vande-mataram-flute-notes',
+    heading: 'Raga Desh Majesty, Ascending Swar Transitions & Bansuri Guide: Vande Mataram',
+    ragaAndScaleTitle: 'Classical Raga Desh Foundation & Dual-Nishad Contrast (N & n)',
+    ragaAndScaleContext:
+      'India’s National Song, Vande Mataram, penned by Bankim Chandra Chatterjee in Anandamath (1882) and traditionally rendered in the soulful melody of Raga Desh, is one of the finest ceremonial pieces for bamboo flute. Its iconic ascending call ("Vande Maataram" — SR MP MP— / MP NS\'NS\'—) uses bright Shuddha Ni (N) in the upward climb, while its graceful descents ("Sujalaam Sufalaam" — S\'R\'n— DP and "Sumadhura Bhashinim" — RnDn DP— DP) immediately resolve through Komal Ni (n / Bb), capturing the unmistakable emotional character of Raga Desh.',
+    ornamentationTitle: 'Crisp Shuddha–Komal Ni Contrast, Taar Re (R\') Reach & Legato Sustains',
+    ornamentationAndArticulation:
+      'The expressive heart of Vande Mataram lies in keeping Shuddha Ni (N) bright in ascending figures (MP NS\'NS\', MP NNN, MPN) while smoothly shifting to a clean half-hole Komal Ni (n / Bb) on descending phrases (S\'R\'n— DP, PnD DP, SR\'Sn Dn DDP, RnDn). Focus your embouchure steadily when stepping up to Taar Sa (S\') and Taar Re (R\') on "Sujalaam" and "Drumadal", letting the sustained swaras ring with patriotic warmth and dignity.',
+    rhythmAndBreathTitle: 'Dignified Patriotic Cadence & Balanced Phrase Breathing',
+    rhythmAndBreathArchitecture:
+      'Perform Vande Mataram at a poised, unhurried tempo around 72–82 BPM so every sustained syllable ("Maataram", "Sujalaam", "Sufalaam", "Bhashinim") breathes with grandeur. Take quiet diaphragm inhalations between couplets—especially before the soaring Line 6 stanza ("Shubhrajyotsna Pulakit Yaaminim")—so upper-octave notes remain clear and effortless.'
   }
 };
+
 
 

@@ -69,6 +69,7 @@ export const VIEW_URLS: Record<string, string> = {
   'notation_pal_pal_dil_ke_paas': '/notations/pal-pal-dil-ke-paas-flute-notes',
   'notation_ek_pyar_ka_nagma_hai': '/notations/ek-pyar-ka-nagma-hai-flute-notes',
   'notation_khairiyat': '/notations/khairiyat-flute-notes',
+  'notation_vande_mataram': '/notations/vande-mataram-flute-notes',
   'privacy_policy': '/privacy-policy',
   'terms_of_service': '/terms-of-service',
   'copyright_policy': '/copyright-policy',

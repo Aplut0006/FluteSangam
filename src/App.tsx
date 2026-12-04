@@ -100,6 +100,7 @@ const WeWishYouAMerryChristmasNotationView = lazyWithRetry(() => import('./compo
 const PalPalDilKePaasNotationView = lazyWithRetry(() => import('./components/PalPalDilKePaasNotationView').then(m => ({ default: m.PalPalDilKePaasNotationView })));
 const EkPyarKaNagmaHaiNotationView = lazyWithRetry(() => import('./components/EkPyarKaNagmaHaiNotationView').then(m => ({ default: m.EkPyarKaNagmaHaiNotationView })));
 const KhairiyatNotationView = lazyWithRetry(() => import('./components/KhairiyatNotationView').then(m => ({ default: m.KhairiyatNotationView })));
+const VandeMataramNotationView = lazyWithRetry(() => import('./components/VandeMataramNotationView').then(m => ({ default: m.VandeMataramNotationView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
@@ -255,6 +256,7 @@ export default function App() {
     if (cleanPath === '/notations/pal-pal-dil-ke-paas-flute-notes') return 'notation_pal_pal_dil_ke_paas';
     if (cleanPath === '/notations/ek-pyar-ka-nagma-hai-flute-notes') return 'notation_ek_pyar_ka_nagma_hai';
     if (cleanPath === '/notations/khairiyat-flute-notes') return 'notation_khairiyat';
+    if (cleanPath === '/notations/vande-mataram-flute-notes') return 'notation_vande_mataram';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
     
@@ -593,6 +595,10 @@ export default function App() {
       case 'notation_khairiyat':
         title = 'Khairiyat Flute Notes | Sargam & Western Notation';
         description = 'Learn Khairiyat flute notes from Chhichhore with Indian Sargam and Western letter notation. Play Arijit Singh\'s soulful melody with octave markings and practical flute-playing tips.';
+        break;
+      case 'notation_vande_mataram':
+        title = 'Vande Mataram Flute Notes | Sargam & Western';
+        description = 'Learn Vande Mataram flute notes with Indian Sargam and Western letter notation. Play India\'s National Song on flute with octave markings and practical flute-playing tips.';
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';
@@ -1624,6 +1630,8 @@ export default function App() {
                 handleViewChange('notation_ek_pyar_ka_nagma_hai');
               } else if (slug === 'khairiyat-flute-notes') {
                 handleViewChange('notation_khairiyat');
+              } else if (slug === 'vande-mataram-flute-notes') {
+                handleViewChange('notation_vande_mataram');
               }
             }}
           />
@@ -1677,6 +1685,8 @@ export default function App() {
           <EkPyarKaNagmaHaiNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_khairiyat' ? (
           <KhairiyatNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_vande_mataram' ? (
+          <VandeMataramNotationView onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (
           <MembersView 
             currentUser={currentUser} 

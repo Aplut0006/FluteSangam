@@ -5641,8 +5641,224 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
       { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
     ]
+  },
+  {
+    id: 'vande-mataram-flute-notes',
+    slug: 'vande-mataram-flute-notes',
+    title: 'Vande Mataram Flute Notes',
+    category: 'Others',
+    type: 'National Song of India',
+    difficulty: 'Intermediate',
+    suggestedFlute: 'C Natural Medium or G Bass bansuri (transpose as desired)',
+    startingSwar: 'Madhya Sa (S)',
+    highestSwar: "Taar Re (R')",
+    mainChallenge: "Clean contrast between ascending Shuddha Ni (N) and descending half-hole Komal Ni (n / Bb), plus poised Taar Re (R') reach",
+    practiceSpeed: 'Dignified & expressive (approx. 72 – 82 BPM)',
+    notationFormats: "Sargam (S R G M P D n N S' R') & Western (C D E F G A Bb B C' D')",
+    description: 'Learn Vande Mataram flute notes with Indian Sargam and Western letter notation. Play India\'s National Song on flute with octave markings and practical flute-playing tips.',
+    status: 'Song Notation',
+    publishedDate: '2026-12-04',
+    updatedDate: '2026-12-04',
+    canonicalUrl: 'https://flutesangam.com/notations/vande-mataram-flute-notes',
+    h1: 'Vande Mataram Flute Notes – Sargam & Western Notes',
+    metaTitle: 'Vande Mataram Flute Notes | Sargam & Western',
+    metaDescription: 'Learn Vande Mataram flute notes with Indian Sargam and Western letter notation. Play India\'s National Song on flute with octave markings and practical flute-playing tips.',
+    intro: 'Vande Mataram is the National Song of India, written by Bankim Chandra Chatterjee in Anandamath and traditionally set in the timeless beauty of Raga Desh. Below you will find phrase-by-phrase Sargam and Western notations with octave markings and practical flute-playing tips for bamboo flute (bansuri) or Western flute.',
+    quickInfo: {
+      difficulty: 'Intermediate',
+      melodyType: 'National Song of India (Raga Desh)',
+      suggestedFlute: 'C Natural Medium or G Bass bansuri (transpose as desired)',
+      startingSwar: 'Madhya Sa (S)',
+      highestSwar: "Taar Re (R')",
+      mainChallenge: "Accurate half-hole Komal Ni (n / Bb) in descents vs. Shuddha Ni (N) in ascents and steady Taar Saptak (S', R') tone",
+      practiceSpeed: 'Dignified, expressive tempo (approx. 72 – 82 BPM)'
+    },
+    legend: [
+      { symbol: 'S R G M P D N', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A B)' },
+      { symbol: 'n', meaning: 'Komal Ni (Flat B / Bb) — half-hole on top finger hole during descending Raga Desh phrases' },
+      { symbol: "S' R'", meaning: "Higher octave notes (Taar Saptak — apostrophe after note; Western C' D')" },
+      { symbol: '— / -', meaning: 'Hold / sustain preceding note steadily with warm breath support' },
+      { symbol: '|', meaning: 'Phrase division for clean breathing and musical phrasing' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Vande Maataram Vande Maataram',
+        sargamNotes: "SR MP MP— | MP NS'NS'—",
+        westernNotes: "CD FG FG— | FG BC'BC'—",
+        units: [
+          { lyric: 'Vande', sargam: 'SR', western: 'CD' },
+          { lyric: 'Maataram', sargam: 'MP MP—', western: 'FG FG—' },
+          { lyric: 'Vande', sargam: 'MP', western: 'FG' },
+          { lyric: 'Maataram', sargam: "NS'NS'—", western: "BC'BC'—" }
+        ],
+        guidance: "Open with a noble, steady Sa–Re (SR) rising cleanly to Ma–Pa (MP MP—). Then lift effortlessly into Shuddha Ni and Taar Sa (NS'NS'—) with focused, resonant breath."
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Sujalaam Sufalaam',
+        sargamNotes: "S'R'n— DP | PDM— GR",
+        westernNotes: "C'D'Bb— AG | GAF— ED",
+        units: [
+          { lyric: 'Sujalaam', sargam: "S'R'n— DP", western: "C'D'Bb— AG" },
+          { lyric: 'Sufalaam', sargam: 'PDM— GR', western: 'GAF— ED' }
+        ],
+        guidance: "Step gracefully up to Taar Re (S'R') and immediately glide onto a warm half-hole Komal Ni (n— / Bb—) before descending smoothly through DP PDM— GR."
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Malayaj Sheetalaam',
+        sargamNotes: 'RPMM | GRGS',
+        westernNotes: 'DGFF | EDEC',
+        units: [
+          { lyric: 'Malayaj', sargam: 'RPMM', western: 'DGFF' },
+          { lyric: 'Sheetalaam', sargam: 'GRGS', western: 'EDEC' }
+        ],
+        guidance: 'Articulate the jump from Re to Pa (RPMM) cleanly without overblowing, then settle serenely back onto middle Sa through GRGS.'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Sashyashyaamalaam Maataram',
+        sargamNotes: 'SR MP MP- | PnD DP',
+        westernNotes: 'CD FG FG- | GBbA AG',
+        units: [
+          { lyric: 'Sashyashyaamalaam', sargam: 'SR MP MP-', western: 'CD FG FG-' },
+          { lyric: 'Maataram', sargam: 'PnD DP', western: 'GBbA AG' }
+        ],
+        guidance: 'Echo the opening call on "Sashyashyaamalaam" (SR MP MP-), then cushion "Maataram" with a tender half-hole Komal Ni turn (PnD DP).'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Vande maataram',
+        sargamNotes: "MP | NS'NS'",
+        westernNotes: "FG | BC'BC'",
+        units: [
+          { lyric: 'Vande', sargam: 'MP', western: 'FG' },
+          { lyric: 'maataram', sargam: "NS'NS'", western: "BC'BC'" }
+        ],
+        guidance: "Deliver the refrain boldly with clean Shuddha Ni (N / B) leading straight into Taar Sa (NS'NS')."
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Shubhrajyotsna Pulakit Yaaminim',
+        sargamNotes: "MP NNN | NNS'N S'- NS'",
+        westernNotes: "FG BBB | BBC'B C'- BC'",
+        units: [
+          { lyric: 'Shubhrajyotsna', sargam: 'MP NNN', western: 'FG BBB' },
+          { lyric: 'Pulakit', sargam: "NNS'N", western: "BBC'B" },
+          { lyric: 'Yaaminim', sargam: "S'- NS'", western: "C'- BC'" }
+        ],
+        guidance: "Keep Shuddha Ni (NNN / BBB) crisp and bright using gentle tonguing on each syllable, then soar smoothly through NNS'N S'- NS' with steady air support."
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'Phulla Kusumita Drumadal Shobhinim',
+        sargamNotes: "N- N NS'NS' | SR'Sn Dn DDP",
+        westernNotes: "B- B BC'BC' | CD'CBb ABb AAG",
+        units: [
+          { lyric: 'Phulla', sargam: 'N- N', western: 'B- B' },
+          { lyric: 'Kusumita', sargam: "NS'NS'", western: "BC'BC'" },
+          { lyric: 'Drumadal', sargam: "SR'Sn", western: "CD'CBb" },
+          { lyric: 'Shobhinim', sargam: 'Dn DDP', western: 'ABb AAG' }
+        ],
+        guidance: "Contrast bright Shuddha Ni on \"Phulla Kusumita\" (N- N NS'NS') with the swift ascent SR'Sn (note Komal Ni / Bb on the fourth note) and lyrical descent Dn DDP."
+      },
+      {
+        phraseNumber: 8,
+        lyric: 'Suhaasinim Sumadhura Bhashinim',
+        sargamNotes: 'RRM GGR | RnDn DP— DP',
+        westernNotes: 'DDF EED | DBbABb AG— AG',
+        units: [
+          { lyric: 'Suhaasinim', sargam: 'RRM GGR', western: 'DDF EED' },
+          { lyric: 'Sumadhura', sargam: 'RnDn', western: 'DBbABb' },
+          { lyric: 'Bhashinim', sargam: 'DP— DP', western: 'AG— AG' }
+        ],
+        guidance: 'Keep RRM GGR poised and sweet, then lean expressively into Komal Ni on "Sumadhura" (RnDn / DBbABb) before resting warmly on DP— DP.'
+      },
+      {
+        phraseNumber: 9,
+        lyric: 'Sukhadaam Varadaam Maataram',
+        sargamNotes: "MPN | NNN | NS'NS'",
+        westernNotes: "FGB | BBB | BC'BC'",
+        units: [
+          { lyric: 'Sukhadaam', sargam: 'MPN', western: 'FGB' },
+          { lyric: 'Varadaam', sargam: 'NNN', western: 'BBB' },
+          { lyric: 'Maataram', sargam: "NS'NS'", western: "BC'BC'" }
+        ],
+        guidance: "Build energy smoothly through MPN NNN (all Shuddha Ni / B) so the final ascent to NS'NS' sounds triumphant and uplifting."
+      },
+      {
+        phraseNumber: 10,
+        lyric: 'Vande Maataram',
+        sargamNotes: "MP | NS'NS'—",
+        westernNotes: "FG | BC'BC'—",
+        units: [
+          { lyric: 'Vande', sargam: 'MP', western: 'FG' },
+          { lyric: 'Maataram', sargam: "NS'NS'—", western: "BC'BC'—" }
+        ],
+        guidance: "Close with clear, dignified phrasing on MP and sustain the final Taar Sa cadence (NS'NS'—) steadily until the tone fades with poise."
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: "SR MP MP— | MP NS'NS'—", lyric: 'Vande Maataram Vande Maataram' },
+      { phraseNumber: 2, notes: "S'R'n— DP | PDM— GR", lyric: 'Sujalaam Sufalaam' },
+      { phraseNumber: 3, notes: 'RPMM | GRGS', lyric: 'Malayaj Sheetalaam' },
+      { phraseNumber: 4, notes: 'SR MP MP- | PnD DP', lyric: 'Sashyashyaamalaam Maataram' },
+      { phraseNumber: 5, notes: "MP | NS'NS'", lyric: 'Vande maataram' },
+      { phraseNumber: 6, notes: "MP NNN | NNS'N S'- NS'", lyric: 'Shubhrajyotsna Pulakit Yaaminim' },
+      { phraseNumber: 7, notes: "N- N NS'NS' | SR'Sn Dn DDP", lyric: 'Phulla Kusumita Drumadal Shobhinim' },
+      { phraseNumber: 8, notes: 'RRM GGR | RnDn DP— DP', lyric: 'Suhaasinim Sumadhura Bhashinim' },
+      { phraseNumber: 9, notes: "MPN | NNN | NS'NS'", lyric: 'Sukhadaam Varadaam Maataram' },
+      { phraseNumber: 10, notes: "MP | NS'NS'—", lyric: 'Vande Maataram' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: "CD FG FG— | FG BC'BC'—", lyric: 'Vande Maataram Vande Maataram' },
+      { phraseNumber: 2, notes: "C'D'Bb— AG | GAF— ED", lyric: 'Sujalaam Sufalaam' },
+      { phraseNumber: 3, notes: 'DGFF | EDEC', lyric: 'Malayaj Sheetalaam' },
+      { phraseNumber: 4, notes: 'CD FG FG- | GBbA AG', lyric: 'Sashyashyaamalaam Maataram' },
+      { phraseNumber: 5, notes: "FG | BC'BC'", lyric: 'Vande maataram' },
+      { phraseNumber: 6, notes: "FG BBB | BBC'B C'- BC'", lyric: 'Shubhrajyotsna Pulakit Yaaminim' },
+      { phraseNumber: 7, notes: "B- B BC'BC' | CD'CBb ABb AAG", lyric: 'Phulla Kusumita Drumadal Shobhinim' },
+      { phraseNumber: 8, notes: 'DDF EED | DBbABb AG— AG', lyric: 'Suhaasinim Sumadhura Bhashinim' },
+      { phraseNumber: 9, notes: "FGB | BBB | BC'BC'", lyric: 'Sukhadaam Varadaam Maataram' },
+      { phraseNumber: 10, notes: "FG | BC'BC'—", lyric: 'Vande Maataram' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: "Keep SR MP MP— warm and unhurried before rising cleanly into NS'NS'—." },
+      { phraseNumber: 2, guidance: "Focus airspeed for S'R' and settle cleanly onto half-hole Komal Ni (n— / Bb—) in S'R'n— DP." },
+      { phraseNumber: 3, guidance: 'Play RPMM cleanly and resolve calmly to middle Sa via GRGS.' },
+      { phraseNumber: 4, guidance: 'Contrast MP- with the gentle half-hole Komal Ni ornament in PnD DP.' },
+      { phraseNumber: 5, guidance: "Articulate MP NS'NS' with proud clarity and steady upper-octave tone." },
+      { phraseNumber: 6, guidance: "Use light tonguing on NNN and keep NNS'N S'- NS' smooth and bright." },
+      { phraseNumber: 7, guidance: "Switch smoothly from Shuddha Ni in NS'NS' to Komal Ni (n) in SR'Sn Dn DDP." },
+      { phraseNumber: 8, guidance: 'Keep RRM GGR lyrical and tune Komal Ni cleanly on RnDn DP— DP.' },
+      { phraseNumber: 9, guidance: "Keep every Shuddha Ni centered in MPN NNN before soaring into NS'NS'." },
+      { phraseNumber: 10, guidance: "Hold the closing NS'NS'— steadily without letting pitch droop at the end." }
+    ],
+    practiceMethod: [
+      'Warm up with the Raga Desh aroh–avroh (S R M P N S\' — S\' n D P M G R S) alongside our Online Tanpura Drone so both Shuddha Ni (N) in ascent and Komal Ni (n / Bb) in descent sit cleanly in tune.',
+      'Master Lines 1–5 slowly first, paying special attention to the quick finger roll from Taar Re (R\') onto half-hole Komal Ni (n—) in Line 2 ("Sujalaam").',
+      'Use our Online Bansuri Pitch Tuner to check your repeated Shuddha Ni (NNN) in Lines 6 and 9 so pitch never sags flat toward Komal Ni.',
+      'Isolate Line 7 ("Drumadal Shobhinim" — SR\'Sn Dn DDP) and Line 8 ("Sumadhura Bhashinim" — RnDn DP— DP) slowly until the rapid switches between Taar Saptak and half-hole Komal Ni feel natural.',
+      'Set our Online Flute Metronome to 74–80 BPM and practice all ten lines smoothly in one continuous performance.'
+    ],
+    commonMistakes: [
+      'Confusing Shuddha Ni (N / B) in ascending calls (MP NS\'NS\', MP NNN, MPN) with Komal Ni (n / Bb) in descending Raga Desh phrases (S\'R\'n—, PnD, Dn, RnDn)',
+      'Squeaking or overblowing on the leap up to Taar Re (R\') in Line 2 ("Sujalaam") and Line 7 ("Drumadal")',
+      'Slurring repeated notes in "Shubhrajyotsna" (NNN) and "Varadaam" (NNN) instead of using clean, light tonguing',
+      'Cutting the sustained phrase endings (MP—, NS\'NS\'—, n—, M—, DP—) short instead of letting the melody breathe'
+    ],
+    usefulTools: [
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Raga Desh Bansuri Guide', url: '/learn/raag-desh', viewKey: 'raga_desh' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
+    ]
   }
 ];
+
 
 
 
