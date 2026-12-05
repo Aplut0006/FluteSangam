@@ -37,6 +37,7 @@ const LearnAlankarasView = lazyWithRetry(() => import('./components/LearnAlankar
 const DailyPracticeGuideView = lazyWithRetry(() => import('./components/DailyPracticeGuideView'));
 const LearnScalesOctavesView = lazyWithRetry(() => import('./components/LearnScalesOctavesView'));
 const CommonFluteMistakesView = lazyWithRetry(() => import('./components/CommonFluteMistakesView'));
+const MaToPaTransitionView = lazyWithRetry(() => import('./components/MaToPaTransitionView'));
 const FluteFaqView = lazyWithRetry(() => import('./components/FluteFaqView'));
 const AlankarGeneratorView = lazyWithRetry(() => import('./components/AlankarGeneratorView'));
 const LearnRaagasView = lazyWithRetry(() => import('./components/LearnRaagasView'));
@@ -238,6 +239,7 @@ export default function App() {
     if (cleanPath === '/terms' || cleanPath === '/terms-of-service') return 'terms_of_service';
     if (cleanPath === '/faq' || cleanPath.startsWith('/faq/')) return 'flute_faq';
     if (cleanPath === '/learn/how-to-read-bansuri-notation' || cleanPath === '/how-to-read-bansuri-notation') return 'how_to_read_bansuri_notation';
+    if (cleanPath === '/learn/ma-to-pa-transition-on-flute') return 'learn_ma_to_pa';
     if (cleanPath === '/learn/alankaras' || cleanPath.startsWith('/learn/alankaras/')) return 'learn_alankaras';
     if (cleanPath === '/practice' || cleanPath === '/learn/daily-practice-guide' || cleanPath === '/learn/daily-practice') return 'learn_daily_practice';
     if (cleanPath === '/ragas' || cleanPath === '/learn/raagas') return 'learn_raagas';
@@ -367,6 +369,10 @@ export default function App() {
       case 'learn_common_mistakes':
         title = '15 Common Bansuri Mistakes & How to Fix Them | FluteSangam';
         description = 'Avoid common flute playing pitfalls: airy sound, pitch sharpness, flat notes, finger leaks, shoulder tension, and improper embouchure.';
+        break;
+      case 'learn_ma_to_pa':
+        title = 'Ma to Pa Transition on Flute | Tips & Exercises';
+        description = "Struggling with the Ma to Pa transition on flute? Learn finger placement, grip, breath control and practical Alankar exercises to play Ma and Pa smoothly on Bansuri.";
         break;
       case 'flute_faq':
         title = 'Flute FAQ | Common Questions & Answers for Flute Learners | FluteSangam';
@@ -1498,6 +1504,8 @@ export default function App() {
           <LearnScalesOctavesView onViewChange={handleViewChange} />
         ) : currentView === 'learn_common_mistakes' ? (
           <CommonFluteMistakesView onViewChange={handleViewChange} />
+        ) : currentView === 'learn_ma_to_pa' ? (
+          <MaToPaTransitionView onViewChange={handleViewChange} />
         ) : currentView === 'flute_faq' ? (
           <FluteFaqView onViewChange={handleViewChange} />
         ) : currentView === 'note_key_converter' ? (

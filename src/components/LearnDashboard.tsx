@@ -19,6 +19,7 @@ export default function LearnDashboard({ onViewChange }: LearnDashboardProps) {
     { id: 'learn_scales_octaves', path: '/learn/flute-scales-octaves', label: 'Flute Scales & Octaves', icon: Layers, color: 'text-amber-600', desc: 'Master Mandra, Madhya & Taar registers with audio notes & charts' },
     { id: 'learn_daily_practice', path: '/learn/daily-practice-guide', label: 'Daily Practice Guide', icon: Target, color: 'text-amber-600', desc: 'Complete daily routine for steady progress' },
     { id: 'learn_common_mistakes', path: '/learn/common-flute-mistakes', label: 'Common Flute Mistakes', icon: AlertTriangle, color: 'text-amber-700', desc: '15 common mistakes & step-by-step fixes for every player' },
+    { id: 'learn_ma_to_pa', path: '/learn/ma-to-pa-transition-on-flute', label: 'Ma to Pa Transition Guide', icon: Wind, color: 'text-emerald-700', desc: 'Grip anchors, finger shortcuts, airflow & 5 daily Alankars' },
     { id: 'flute_faq', path: '/faq', label: 'Flute FAQ Center', icon: HelpCircle, color: 'text-amber-600', desc: 'Comprehensive Q&A knowledge base on flute, practice & raagas' },
     { id: 'note_key_converter', path: '/tools/flute-note-key-converter', label: 'Note & Key Converter', icon: Music, color: 'text-emerald-700', desc: 'Convert Swaras ⇄ Western Notes & explore cross-key relationships' },
     { id: 'tanpura', path: '/tools/tanpura', label: 'Online Tanpura Drone', icon: Radio, color: 'text-amber-700', desc: 'Acoustic Pa–Sa & Ma–Sa Tanpura drone for Swar Sadhana & Raga riyaz' },

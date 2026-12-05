@@ -427,7 +427,7 @@ export default function Navbar({
             <button
               onClick={() => setShowLearnDropdown(!showLearnDropdown)}
               className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                currentView === 'learn_intro' || currentView === 'learn_basics' || currentView === 'learn_choose_flute' || currentView === 'learn_alankaras' || currentView === 'learn_raagas' || currentView === 'learn_dashboard'
+                currentView === 'learn_intro' || currentView === 'learn_basics' || currentView === 'learn_choose_flute' || currentView === 'learn_alankaras' || currentView === 'learn_raagas' || currentView === 'learn_dashboard' || currentView === 'learn_ma_to_pa'
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'text-gray-600 hover:text-bamboo-800 hover:bg-bamboo-100/30'
               }`}
@@ -519,6 +519,17 @@ export default function Navbar({
                   className="w-full text-left px-4 py-2.5 text-xs font-semibold text-gray-700 hover:bg-bamboo-50 hover:text-bamboo-800 transition border-b border-bamboo-50 cursor-pointer block"
                 >
                   Daily Flute Practice Guide
+                </a>
+                <a
+                  href={VIEW_URLS['learn_ma_to_pa'] || '/learn/ma-to-pa-transition-on-flute'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onViewChange?.('learn_ma_to_pa');
+                    setShowLearnDropdown(false);
+                  }}
+                  className="w-full text-left px-4 py-2.5 text-xs font-semibold text-gray-700 hover:bg-bamboo-50 hover:text-bamboo-800 transition border-b border-bamboo-50 cursor-pointer block"
+                >
+                  Ma to Pa Transition Guide
                 </a>
                 <a
                   href={VIEW_URLS['learn_raagas'] || '/learn/raagas'}
@@ -1080,11 +1091,18 @@ export default function Navbar({
                   5. Daily Flute Practice Guide
                 </a>
                 <a
+                  href={VIEW_URLS['learn_ma_to_pa'] || '/learn/ma-to-pa-transition-on-flute'}
+                  onClick={(e) => { e.preventDefault(); onViewChange?.('learn_ma_to_pa'); setShowMobileMenu(false); }}
+                  className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 border-b border-bamboo-50 cursor-pointer"
+                >
+                  6. Ma to Pa Transition Guide
+                </a>
+                <a
                   href={VIEW_URLS['learn_raagas'] || '/learn/raagas'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_raagas'); setShowMobileMenu(false); }}
                   className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 cursor-pointer"
                 >
-                  6. Indian Classical Raagas
+                  7. Indian Classical Raagas
                 </a>
               </div>
             )}

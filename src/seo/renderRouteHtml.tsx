@@ -14,6 +14,7 @@ import LearnAlankarasView from '../components/LearnAlankarasView';
 import DailyPracticeGuideView from '../components/DailyPracticeGuideView';
 import LearnScalesOctavesView from '../components/LearnScalesOctavesView';
 import CommonFluteMistakesView from '../components/CommonFluteMistakesView';
+import MaToPaTransitionView from '../components/MaToPaTransitionView';
 import AlankarGeneratorView from '../components/AlankarGeneratorView';
 import LearnRaagasView from '../components/LearnRaagasView';
 
@@ -1230,6 +1231,93 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
       canonicalUrl,
       component: CommonFluteMistakesView,
       jsonLd: createWebPageSchema(canonicalUrl, title, description)
+    };
+  }
+
+  if (cleanPath === '/learn/ma-to-pa-transition-on-flute') {
+    const title = 'Ma to Pa Transition on Flute | Tips & Exercises';
+    const description = 'Struggling with the Ma to Pa transition on flute? Learn finger placement, grip, breath control and practical Alankar exercises to play Ma and Pa smoothly on Bansuri.';
+    const canonicalUrl = `${DOMAIN}/learn/ma-to-pa-transition-on-flute`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: MaToPaTransitionView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Article',
+            'headline': 'How to Improve Ma to Pa Transition on Flute – Beginner Tips & Exercises',
+            'description': description,
+            'image': `${DOMAIN}/hold_and_grip.jpeg`,
+            'datePublished': '2026-12-04T00:00:00Z',
+            'dateModified': '2026-12-04T00:00:00Z',
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_icon_compressed.png`
+              }
+            },
+            'mainEntityOfPage': {
+              '@type': 'WebPage',
+              '@id': canonicalUrl
+            }
+          },
+          {
+            '@type': 'BreadcrumbList',
+            'itemListElement': [
+              { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN },
+              { '@type': 'ListItem', 'position': 2, 'name': 'Learn Flute', 'item': `${DOMAIN}/learn` },
+              { '@type': 'ListItem', 'position': 3, 'name': 'Ma to Pa Transition on Flute', 'item': canonicalUrl }
+            ]
+          },
+          {
+            '@type': 'FAQPage',
+            'mainEntity': [
+              {
+                '@type': 'Question',
+                'name': 'Why is Ma to Pa difficult on Bansuri?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Moving from Ma to Pa requires closing almost every hole at once—moving from Shuddha Ma or Tivra Ma directly to Pa (all six holes sealed). Without steady thumb-and-lip anchor points, fingers lift too high or miss a hole edge, causing air leaks, squeaks, or the flute rolling out of position.'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'How can I play Ma to Pa without a break?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Keep your airstream continuous across the note change rather than stopping your breath while moving your fingers. Hover your fingers closely over the holes, use the bottom-three-hole pre-close shortcut on Shuddha Ma (or keep the top hole open on fast Tivra Ma–Pa passages), and practice slowly so your fingers seal cleanly together.'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'How long should beginners practise Ma to Pa?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Spend 5 to 10 focused minutes every day on slow Ma–Pa drills at 60–80 BPM before moving to songs or fast taans. Within 1 to 2 weeks of consistent daily riyaz, finger synchronization and grip stability improve noticeably.'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'Which Alankar improves Ma to Pa transition?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Start with Ma Pa | Ma Pa | Ma Pa, then progress to Ga Ma Pa, Ga Ma Pa Ma, Ga Ma Pa Dha Pa Ma, and Re Ga Ma Pa Dha Pa Ma Ga.'
+                }
+              }
+            ]
+          }
+        ]
+      }
     };
   }
 

@@ -93,7 +93,8 @@ const ROUTE_MOD_DATES: Record<string, string> = {
   '/tools/metronome': '2026-11-15',
   '/tools/flute-note-key-converter': '2026-10-18',
   '/learn/how-to-find-scale-of-a-song-on-flute': '2026-11-13',
-  '/learn/how-to-read-bansuri-notation': '2026-10-18'
+  '/learn/how-to-read-bansuri-notation': '2026-10-18',
+  '/learn/ma-to-pa-transition-on-flute': '2026-12-04'
 };
 
 // Combine base routes and ranked Alankar routes (thin /faq/* filter sub-routes and /post/* excluded)

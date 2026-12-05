@@ -191,6 +191,11 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
                 </Link>
               </li>
               <li>
+                <Link to="/learn/ma-to-pa-transition-on-flute" onClick={(e) => handleLinkClick('learn_ma_to_pa', e)} className="hover:text-amber-300 transition">
+                  Ma to Pa Transition Guide
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://www.facebook.com/FluteSangam/"
                   target="_blank"

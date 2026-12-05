@@ -13,6 +13,7 @@ export const VIEW_URLS: Record<string, string> = {
   'learn_daily_practice': '/learn/daily-practice-guide',
   'learn_scales_octaves': '/learn/flute-scales-octaves',
   'learn_common_mistakes': '/learn/common-flute-mistakes',
+  'learn_ma_to_pa': '/learn/ma-to-pa-transition-on-flute',
   'alankar_generator': '/alankar-generator',
   'learn_raagas': '/learn/raagas',
   'raga_bhoopali': '/learn/raga-bhoopali',
