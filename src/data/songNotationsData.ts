@@ -5856,6 +5856,305 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
     ]
+  },
+  {
+    id: 'moh-moh-ke-dhaage-flute-notes',
+    slug: 'moh-moh-ke-dhaage-flute-notes',
+    title: 'Moh Moh Ke Dhaage Flute Notes',
+    category: 'Hindi/Bollywood',
+    movie: 'Dum Laga Ke Haisha (2015)',
+    singer: 'Papon | Anu Malik',
+    type: 'Soulful Acoustic Romantic Bollywood Melody',
+    difficulty: 'Intermediate',
+    suggestedFlute: 'E Bass',
+    startingSwar: 'Mandra Ni (.N)',
+    highestSwar: "Taar Re (R')",
+    mainChallenge: 'Smooth Tivra Ma (M^) to Pa transitions, half-hole Komal Dha (d / Ab), and gentle M^ to G glide in "guzre"',
+    practiceSpeed: '78 – 86 BPM (Gentle, flowing 4/4 romantic pulse)',
+    notationFormats: "Sargam (.P .D .N S R G M M^ P d D N S' R') & Western (.G .A .B C D E F F# G Ab A B C' D')",
+    description: 'Learn Moh Moh Ke Dhaage flute notes from Dum Laga Ke Haisha with Indian Sargam and Western letter notation. Play this beautiful melody with octave markings and practical flute-playing tips.',
+    status: 'Song Notation',
+    publishedDate: '2026-12-05',
+    updatedDate: '2026-12-05',
+    canonicalUrl: 'https://flutesangam.com/notations/moh-moh-ke-dhaage-flute-notes',
+    h1: 'Moh Moh Ke Dhaage Flute Notes – Sargam & Western Notes',
+    metaTitle: 'Moh Moh Ke Dhaage Flute Notes | Sargam & Western',
+    metaDescription: 'Learn Moh Moh Ke Dhaage flute notes from Dum Laga Ke Haisha with Indian Sargam and Western letter notation. Play this beautiful melody with octave markings and practical flute-playing tips.',
+    intro: 'Moh Moh Ke Dhaage from Dum Laga Ke Haisha (2015), composed by Anu Malik and sung by Papon, is an intimate, acoustic romantic gem that shines naturally on the bamboo flute (bansuri). Opening gently from Mandra Ni (.N), the melody weaves through expressive Tivra Ma (M^), half-hole Komal Dha (d), and soaring Taar Sa–Re (S\'–R\') peaks. Below you will find phrase-by-phrase Sargam and Western notations with octave markings and practical flute-playing tips.',
+    quickInfo: {
+      difficulty: 'Intermediate',
+      melodyType: 'Soulful Acoustic Romantic Melody',
+      suggestedFlute: 'E Bass',
+      startingSwar: 'Mandra Ni (.N)',
+      highestSwar: "Taar Re (R')",
+      mainChallenge: 'Clean Tivra Ma (M^) to Pa transitions, half-hole Komal Dha (d), and slow M^ to G glide',
+      practiceSpeed: '78 – 86 BPM (Flowing, lyrical ballad tempo)'
+    },
+    legend: [
+      { symbol: '.P, .D, .N', meaning: 'Lower octave notes (Mandra Saptak — dot before note; .P = .G, .D = .A, .N = .B)' },
+      { symbol: 'S R G M P D N', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A B)' },
+      { symbol: 'M^', meaning: 'Tivra Madhyam (Sharp F / F#) — played with all six finger holes open' },
+      { symbol: 'd', meaning: 'Komal Dhaivat (Flat A / Ab) — played with a gentle half-hole on the Dha hole' },
+      { symbol: "S', R'", meaning: "Higher octave notes (Taar Saptak — apostrophe after note; Western C', D')" },
+      { symbol: '— / -', meaning: 'Hold / sustain preceding note or glide smoothly between linked notes' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Yeh moh moh ke dhaage',
+        sargamNotes: '.NR GG GG MG S.N',
+        westernNotes: '.BD EE EE FE C.B',
+        units: [
+          { lyric: 'Yeh', sargam: '.NR', western: '.BD' },
+          { lyric: 'moh', sargam: 'GG', western: 'EE' },
+          { lyric: 'moh', sargam: 'GG', western: 'EE' },
+          { lyric: 'ke', sargam: 'MG', western: 'FE' },
+          { lyric: 'dhaage', sargam: 'S.N', western: 'C.B' }
+        ],
+        guidance: 'Enter tenderly from Mandra Ni to Re (.NR / .BD) with soft, steady air, then let the repeated Ga pairs ("moh moh") sing smoothly before settling onto S.N.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Teri ungliyon se ja uljhe',
+        sargamNotes: '.NR PPRG RS.N SS',
+        westernNotes: '.BD GGDE DC.B CC',
+        units: [
+          { lyric: 'Teri', sargam: '.NR', western: '.BD' },
+          { lyric: 'ungliyon', sargam: 'PPRG', western: 'GGDE' },
+          { lyric: 'se ja', sargam: 'RS.N', western: 'DC.B' },
+          { lyric: 'uljhe', sargam: 'SS', western: 'CC' }
+        ],
+        guidance: 'Lift smoothly from .NR up to Pa (PPRG) without breaking your airstream, and descend cleanly down to SS.'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Koi toh toh na laage',
+        sargamNotes: '.NR GG GG MG S.N',
+        westernNotes: '.BD EE EE FE C.B',
+        units: [
+          { lyric: 'Koi', sargam: '.NR', western: '.BD' },
+          { lyric: 'toh', sargam: 'GG', western: 'EE' },
+          { lyric: 'toh', sargam: 'GG', western: 'EE' },
+          { lyric: 'na', sargam: 'MG', western: 'FE' },
+          { lyric: 'laage', sargam: 'S.N', western: 'C.B' }
+        ],
+        guidance: 'Mirror Line 1 with balanced phrasing and keep Shuddha Ma in "na" (MG) relaxed and connected to Ga.'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Kis tarah girah ye suljhe',
+        sargamNotes: '.NR PPR GG RS.N SS',
+        westernNotes: '.BD GGD EE DC.B CC',
+        units: [
+          { lyric: 'Kis', sargam: '.NR', western: '.BD' },
+          { lyric: 'tarah', sargam: 'PPR', western: 'GGD' },
+          { lyric: 'girah ye', sargam: 'GG RS.N', western: 'EE DC.B' },
+          { lyric: 'suljhe', sargam: 'SS', western: 'CC' }
+        ],
+        guidance: 'Keep the jump from Re to Pa crisp on "tarah" (PPR) and resolve gently into Middle Sa (SS).'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Hai rom rom iktaara',
+        sargamNotes: 'PM^ GG M^M^ PP dd— PG PM^-G',
+        westernNotes: 'GF# EE F#F# GG AbAb— GE GF#-E',
+        units: [
+          { lyric: 'Hai', sargam: 'PM^', western: 'GF#' },
+          { lyric: 'rom', sargam: 'GG', western: 'EE' },
+          { lyric: 'rom', sargam: 'M^M^', western: 'F#F#' },
+          { lyric: 'iktaara', sargam: 'PP dd— PG PM^-G', western: 'GG AbAb— GE GF#-E' }
+        ],
+        guidance: 'Use smooth finger drops between Tivra Ma (M^, all holes open) and Pa (P), then hold half-hole Komal Dha (dd— / AbAb—) steadily before finishing with PG PM^-G.'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Hai rom rom iktaara',
+        sargamNotes: 'PM^ GG M^M^ PP dD',
+        westernNotes: 'GF# EE F#F# GG AbA',
+        units: [
+          { lyric: 'Hai', sargam: 'PM^', western: 'GF#' },
+          { lyric: 'rom', sargam: 'GG', western: 'EE' },
+          { lyric: 'rom', sargam: 'M^M^', western: 'F#F#' },
+          { lyric: 'iktaara', sargam: 'PP dD', western: 'GG AbA' }
+        ],
+        guidance: 'On this repeat, lift smoothly from Komal Dha (d) to Shuddha Dha (D) at the end of "iktaara" (PP dD) to prepare the climb into Ni.'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'Jo baadalon mein se guzre (come M^ to G slowly)',
+        sargamNotes: "N ddS' Nd PP PG PM^G (come M^ to G slowly)",
+        westernNotes: "B AbAbC' BAb GG GE GF#E (glide F# to E slowly)",
+        units: [
+          { lyric: 'Jo', sargam: 'N', western: 'B' },
+          { lyric: 'baadalon', sargam: "ddS'", western: "AbAbC'" },
+          { lyric: 'mein', sargam: 'Nd', western: 'BAb' },
+          { lyric: 'se', sargam: 'PP', western: 'GG' },
+          { lyric: 'guzre', sargam: 'PG PM^G', western: 'GE GF#E' }
+        ],
+        guidance: "Step up lightly from Komal Dha to Taar Sa (ddS'), descend cleanly through Nd PP, and glide slowly from Tivra Ma (M^) down to Ga (G) on \"guzre\"."
+      },
+      {
+        phraseNumber: 8,
+        lyric: '(Play 1-4 line again)',
+        sargamNotes: 'Play Lines 1–4 again (Yeh moh moh ke dhaage ... Kis tarah girah ye suljhe)',
+        westernNotes: 'Play Lines 1–4 again (Yeh moh moh ke dhaage ... Kis tarah girah ye suljhe)',
+        units: [
+          { lyric: 'Play again', sargam: 'Lines 1–4', western: 'Lines 1–4' }
+        ],
+        guidance: 'Return smoothly to Line 1 ("Yeh moh moh ke dhaage") and play Lines 1–4 once more before entering the antara.'
+      },
+      {
+        phraseNumber: 9,
+        lyric: 'Tu hoga zara paagal, tune mujhko hai chuna (Play whole line x2)',
+        sargamNotes: "SRG PD DS'NR'S' NDP | PP GRG RSS (Play whole line x2)",
+        westernNotes: "CDE GA AC'BD'C' BAG | GG EDE DCC (Play whole line x2)",
+        units: [
+          { lyric: 'Tu hoga', sargam: 'SRG', western: 'CDE' },
+          { lyric: 'zara', sargam: 'PD', western: 'GA' },
+          { lyric: 'paagal,', sargam: "DS'NR'S' NDP", western: "AC'BD'C' BAG" },
+          { lyric: 'tune', sargam: 'PP', western: 'GG' },
+          { lyric: 'mujhko', sargam: 'GRG', western: 'EDE' },
+          { lyric: 'hai chuna', sargam: 'RSS', western: 'DCC' }
+        ],
+        guidance: "Keep your embouchure focused on the bright curve \"paagal\" (DS'NR'S' NDP), then soften into \"tune mujhko hai chuna\" (PP GRG RSS) and repeat the whole line twice."
+      },
+      {
+        phraseNumber: 10,
+        lyric: 'Kaise tune ankahaa, tune ankahaa sab sunaa',
+        sargamNotes: '.DS.NRS ND .P.P .P.N.NR | RS SGMP RR.NS',
+        westernNotes: '.AC.BDC BA .G.G .G.B.BD | DC CEFG DD.BC',
+        units: [
+          { lyric: 'Kaise', sargam: '.DS.NRS ND', western: '.AC.BDC BA' },
+          { lyric: 'tune', sargam: '.P.P', western: '.G.G' },
+          { lyric: 'ankahaa,', sargam: '.P.N.NR', western: '.G.B.BD' },
+          { lyric: 'tune', sargam: 'RS', western: 'DC' },
+          { lyric: 'ankahaa', sargam: 'SGMP', western: 'CEFG' },
+          { lyric: 'sab sunaa', sargam: 'RR.NS', western: 'DD.BC' }
+        ],
+        guidance: 'Keep transitions tight across the Mandra Saptak notes (.P, .D, .N), especially on the low Mandra phrase .P.P .P.N.NR in "tune ankahaa".'
+      },
+      {
+        phraseNumber: 11,
+        lyric: 'Tu hoga zara paagal, tune mujhko hai chuna',
+        sargamNotes: "SRG PD DS'NR'S' NDP | PP M^P MGG— PMGRG GRS",
+        westernNotes: "CDE GA AC'BD'C' BAG | GG F#G FEE— GFEDE EDC",
+        units: [
+          { lyric: 'Tu hoga', sargam: 'SRG', western: 'CDE' },
+          { lyric: 'zara', sargam: 'PD', western: 'GA' },
+          { lyric: 'paagal,', sargam: "DS'NR'S' NDP", western: "AC'BD'C' BAG" },
+          { lyric: 'tune', sargam: 'PP', western: 'GG' },
+          { lyric: 'mujhko', sargam: 'M^P', western: 'F#G' },
+          { lyric: 'hai chuna', sargam: 'MGG— PMGRG GRS', western: 'FEE— GFEDE EDC' }
+        ],
+        guidance: 'Add expressive color with the Tivra Ma touch on "mujhko" (M^P), then roll gently into Shuddha Ma (MGG—) and descend gracefully through PMGRG GRS.'
+      },
+      {
+        phraseNumber: 12,
+        lyric: 'Tu din sa hai, main raat Aa na dono',
+        sargamNotes: 'P— M^G M^G GM^P | d— PG PG',
+        westernNotes: 'G— F#E F#E EF#G | Ab— GE GE',
+        units: [
+          { lyric: 'Tu', sargam: 'P—', western: 'G—' },
+          { lyric: 'din sa hai,', sargam: 'M^G M^G', western: 'F#E F#E' },
+          { lyric: 'main raat', sargam: 'GM^P', western: 'EF#G' },
+          { lyric: 'Aa na', sargam: 'd—', western: 'Ab—' },
+          { lyric: 'dono', sargam: 'PG PG', western: 'GE GE' }
+        ],
+        guidance: 'Hold Pa (P—) warmly, articulate the M^G pairs cleanly, and sustain Komal Dha (d— / Ab—) on "Aa na" before echoing PG PG.'
+      },
+      {
+        phraseNumber: 13,
+        lyric: 'mil jaayein shaamon ki tarah',
+        sargamNotes: "NNN | N ddS'N d PM^ GM^G",
+        westernNotes: "BBB | B AbAbC'B Ab GF# EF#E",
+        units: [
+          { lyric: 'mil jaayein', sargam: 'NNN', western: 'BBB' },
+          { lyric: 'shaamon', sargam: "N ddS'N", western: "B AbAbC'B" },
+          { lyric: 'ki', sargam: 'd', western: 'Ab' },
+          { lyric: 'tarah', sargam: 'PM^ GM^G', western: 'GF# EF#E' }
+        ],
+        guidance: "Keep the three Shuddha Ni notes (NNN) crisp with light tonguing, flow smoothly through N ddS'N d, and resolve tenderly on PM^ GM^G."
+      },
+      {
+        phraseNumber: 14,
+        lyric: '(Repeat from Line 1)',
+        sargamNotes: 'Repeat from Line 1 (Yeh moh moh ke dhaage)',
+        westernNotes: 'Repeat from Line 1 (Yeh moh moh ke dhaage)',
+        units: [
+          { lyric: 'Repeat from Line 1', sargam: 'Line 1', western: 'Line 1' }
+        ],
+        guidance: 'From GM^G at the end of "tarah", drop cleanly to Mandra Ni (.NR) to repeat the song from Line 1.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: '.NR GG GG MG S.N', lyric: 'Yeh moh moh ke dhaage' },
+      { phraseNumber: 2, notes: '.NR PPRG RS.N SS', lyric: 'Teri ungliyon se ja uljhe' },
+      { phraseNumber: 3, notes: '.NR GG GG MG S.N', lyric: 'Koi toh toh na laage' },
+      { phraseNumber: 4, notes: '.NR PPR GG RS.N SS', lyric: 'Kis tarah girah ye suljhe' },
+      { phraseNumber: 5, notes: 'PM^ GG M^M^ PP dd— PG PM^-G', lyric: 'Hai rom rom iktaara' },
+      { phraseNumber: 6, notes: 'PM^ GG M^M^ PP dD', lyric: 'Hai rom rom iktaara' },
+      { phraseNumber: 7, notes: "N ddS' Nd PP PG PM^G (come M^ to G slowly)", lyric: 'Jo baadalon mein se guzre' },
+      { phraseNumber: 8, notes: 'Play 1-4 line again', lyric: '(Play Lines 1–4 again)' },
+      { phraseNumber: 9, notes: "SRG PD DS'NR'S' NDP | PP GRG RSS (Play whole line x2)", lyric: 'Tu hoga zara paagal, tune mujhko hai chuna (Play whole line x2)' },
+      { phraseNumber: 10, notes: '.DS.NRS ND .P.P .P.N.NR | RS SGMP RR.NS', lyric: 'Kaise tune ankahaa, tune ankahaa sab sunaa' },
+      { phraseNumber: 11, notes: "SRG PD DS'NR'S' NDP | PP M^P MGG— PMGRG GRS", lyric: 'Tu hoga zara paagal, tune mujhko hai chuna' },
+      { phraseNumber: 12, notes: 'P— M^G M^G GM^P | d— PG PG', lyric: 'Tu din sa hai, main raat Aa na dono' },
+      { phraseNumber: 13, notes: "NNN | N ddS'N d PM^ GM^G", lyric: 'mil jaayein shaamon ki tarah' },
+      { phraseNumber: 14, notes: 'Repeat from Line 1 (Yeh moh moh ke dhaage)', lyric: '(Repeat from Line 1)' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: '.BD EE EE FE C.B', lyric: 'Yeh moh moh ke dhaage' },
+      { phraseNumber: 2, notes: '.BD GGDE DC.B CC', lyric: 'Teri ungliyon se ja uljhe' },
+      { phraseNumber: 3, notes: '.BD EE EE FE C.B', lyric: 'Koi toh toh na laage' },
+      { phraseNumber: 4, notes: '.BD GGD EE DC.B CC', lyric: 'Kis tarah girah ye suljhe' },
+      { phraseNumber: 5, notes: 'GF# EE F#F# GG AbAb— GE GF#-E', lyric: 'Hai rom rom iktaara' },
+      { phraseNumber: 6, notes: 'GF# EE F#F# GG AbA', lyric: 'Hai rom rom iktaara' },
+      { phraseNumber: 7, notes: "B AbAbC' BAb GG GE GF#E (glide F# to E slowly)", lyric: 'Jo baadalon mein se guzre' },
+      { phraseNumber: 8, notes: 'Play 1-4 line again', lyric: '(Play Lines 1–4 again)' },
+      { phraseNumber: 9, notes: "CDE GA AC'BD'C' BAG | GG EDE DCC (Play whole line x2)", lyric: 'Tu hoga zara paagal, tune mujhko hai chuna (Play whole line x2)' },
+      { phraseNumber: 10, notes: '.AC.BDC BA .G.G .G.B.BD | DC CEFG DD.BC', lyric: 'Kaise tune ankahaa, tune ankahaa sab sunaa' },
+      { phraseNumber: 11, notes: "CDE GA AC'BD'C' BAG | GG F#G FEE— GFEDE EDC", lyric: 'Tu hoga zara paagal, tune mujhko hai chuna' },
+      { phraseNumber: 12, notes: 'G— F#E F#E EF#G | Ab— GE GE', lyric: 'Tu din sa hai, main raat Aa na dono' },
+      { phraseNumber: 13, notes: "BBB | B AbAbC'B Ab GF# EF#E", lyric: 'mil jaayein shaamon ki tarah' },
+      { phraseNumber: 14, notes: 'Repeat from Line 1 (Yeh moh moh ke dhaage)', lyric: '(Repeat from Line 1)' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Begin warmly on .NR GG GG MG S.N with relaxed wrist balance.' },
+      { phraseNumber: 2, guidance: 'Connect .NR to PPRG smoothly without breaking airflow, resolving cleanly to SS.' },
+      { phraseNumber: 3, guidance: 'Echo Line 1 smoothly with soft Shuddha Ma on MG S.N.' },
+      { phraseNumber: 4, guidance: 'Keep PPR crisp and settle gently on GG RS.N SS.' },
+      { phraseNumber: 5, guidance: 'Coordinate Tivra Ma (M^) to Pa (P) transitions cleanly and hold dd— steadily.' },
+      { phraseNumber: 6, guidance: 'Finish "iktaara" with a clean roll from half-hole Komal Dha (d) to Shuddha Dha (D).' },
+      { phraseNumber: 7, guidance: "Hit Taar Sa (S') cleanly in ddS' and glide slowly from M^ down to G on PM^G." },
+      { phraseNumber: 8, guidance: 'Play Lines 1–4 again smoothly before moving to the antara.' },
+      { phraseNumber: 9, guidance: "Focus air speed for DS'NR'S' NDP and repeat the entire line twice." },
+      { phraseNumber: 10, guidance: 'Keep low Mandra movements (.DS.NRS ND .P.P .P.N.NR) steady and well-supported.' },
+      { phraseNumber: 11, guidance: 'Contrast Tivra Ma (M^P) with Shuddha Ma (MGG— PMGRG GRS) smoothly.' },
+      { phraseNumber: 12, guidance: 'Hold P— and d— with warm diaphragm control and clean M^G turns.' },
+      { phraseNumber: 13, guidance: "Articulate NNN clearly and finish gracefully through N ddS'N d PM^ GM^G." },
+      { phraseNumber: 14, guidance: 'Loop effortlessly back to Line 1 (.NR GG).' }
+    ],
+    practiceMethod: [
+      'Warm up first with our Ma to Pa Transition Guide and Online Tanpura Drone so moving from Tivra Ma (M^, all holes open) to Pa (P, all holes closed) in Lines 5–7 and 12–13 happens silently without breath breaks.',
+      'Practice Lines 1–4 slowly at 65–72 BPM to lock in the low Mandra Ni (.N) to Re/Pa leaps (.NR PPRG) with steady breath.',
+      'Isolate Line 5 ("Hai rom rom iktaara") and Line 7 ("Jo baadalon mein se guzre") to tune half-hole Komal Dha (d / Ab) and practice the slow, singing meend from M^ down to G at the end of Line 7.',
+      'In the antara (Lines 9–11), separate the low Mandra phrase .P.P .P.N.NR in Line 10 slowly before bringing the phrase up to tempo.',
+      'Set our Online Flute Metronome to 78–84 BPM and connect the mukhda, Lines 1–4 repeat, and full antara in one expressive performance.'
+    ],
+    commonMistakes: [
+      'Cutting breath or wobbling the flute when dropping from Tivra Ma (M^) to Pa (P) in "Hai rom rom iktaara" (Lines 5–6)',
+      'Rushing the downward glide from M^ to G at the end of Line 7 ("guzre" — PM^G) instead of sliding slowly and expressively',
+      'Playing Shuddha Dha (D) instead of half-hole Komal Dha (d / Ab) in dd—, ddS\', d—, and N ddS\'N d',
+      'Mixing up Tivra Ma (M^) in "mujhko" (Line 11) with the immediate return to Shuddha Ma (M) on "hai chuna" (MGG— PMGRG GRS)'
+    ],
+    usefulTools: [
+      { name: 'Ma to Pa Transition Guide', url: '/learn/ma-to-pa-transition-on-flute', viewKey: 'learn_ma_to_pa' },
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
+    ]
   }
 ];
 

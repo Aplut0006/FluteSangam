@@ -347,6 +347,19 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Dignified Patriotic Cadence & Balanced Phrase Breathing',
     rhythmAndBreathArchitecture:
       'Perform Vande Mataram at a poised, unhurried tempo around 72–82 BPM so every sustained syllable ("Maataram", "Sujalaam", "Sufalaam", "Bhashinim") breathes with grandeur. Take quiet diaphragm inhalations between couplets—especially before the soaring Line 6 stanza ("Shubhrajyotsna Pulakit Yaaminim")—so upper-octave notes remain clear and effortless.'
+  },
+  'moh-moh-ke-dhaage-flute-notes': {
+    slug: 'moh-moh-ke-dhaage-flute-notes',
+    heading: 'Tivra Ma Hues, Komal Dha Sweetness & Bansuri Analysis: Moh Moh Ke Dhaage',
+    ragaAndScaleTitle: 'Melodic Blending of Shuddha Swaras, Tivra Ma (M^) & Komal Dha (d)',
+    ragaAndScaleContext:
+      'Composed by Anu Malik and sung soulfully by Papon for Dum Laga Ke Haisha (2015), Moh Moh Ke Dhaage evokes the tender charm of acoustic folk and Hindustani light classical phrasing. Its soothing mukhda ("Yeh moh moh ke dhaage") moves gently across Mandra Ni (.N) to Middle Pa (P), while the bridge ("Hai rom rom iktaara") introduces shimmering Tivra Madhyam (M^) and poignant Komal Dhaivat (d / Ab), giving the bansuri an airy, deeply emotional voice.',
+    ornamentationTitle: 'Smooth M^–P Finger Transitions, Half-Hole Komal Dha (d) & Singing Meend',
+    ornamentationAndArticulation:
+      'The signature expressive highlight arrives in Line 7 ("Jo baadalon mein se guzre"), where you soar up to Taar Sa (ddS\') and then glide slowly from Tivra Ma (M^) down to Ga (G) on PM^G. Keep your fingers hovering close above the bamboo so moving between all-open Tivra Ma (M^) and closed Pa (P) stays seamless, and contrast M^P with Shuddha Ma (MGG— PMGRG GRS) cleanly in Line 11.',
+    rhythmAndBreathTitle: 'Conversational Acoustic Pulse & Balanced Phrase Breathing',
+    rhythmAndBreathArchitecture:
+      'Moh Moh Ke Dhaage unfolds at a relaxed, affectionate tempo around 78–86 BPM. Let the sustained notes dd— (Line 5), MGG— (Line 11), and P— / d— (Line 12) breathe naturally with steady diaphragm support, and take light breaths at the phrase bars so every couplet feels unhurried and intimate.'
   }
 };
 

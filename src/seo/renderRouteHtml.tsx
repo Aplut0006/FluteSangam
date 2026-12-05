@@ -85,6 +85,7 @@ import { PalPalDilKePaasNotationView } from '../components/PalPalDilKePaasNotati
 import { EkPyarKaNagmaHaiNotationView } from '../components/EkPyarKaNagmaHaiNotationView';
 import { KhairiyatNotationView } from '../components/KhairiyatNotationView';
 import { VandeMataramNotationView } from '../components/VandeMataramNotationView';
+import { MohMohKeDhaageNotationView } from '../components/MohMohKeDhaageNotationView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
 import NotFoundView from '../components/NotFoundView';
@@ -3328,6 +3329,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-12-04T00:00:00Z',
             'dateModified': '2026-12-04T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/moh-moh-ke-dhaage-flute-notes') {
+    const title = 'Moh Moh Ke Dhaage Flute Notes | Sargam & Western';
+    const description = 'Learn Moh Moh Ke Dhaage flute notes from Dum Laga Ke Haisha with Indian Sargam and Western letter notation. Play this beautiful melody with octave markings and practical flute-playing tips.';
+    const canonicalUrl = `${DOMAIN}/notations/moh-moh-ke-dhaage-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: MohMohKeDhaageNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Moh Moh Ke Dhaage Flute Notes',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Moh Moh Ke Dhaage Flute Notes – Sargam & Western Notes',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-12-05T00:00:00Z',
+            'dateModified': '2026-12-05T00:00:00Z'
           }
         ]
       }

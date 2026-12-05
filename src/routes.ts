@@ -71,6 +71,7 @@ export const VIEW_URLS: Record<string, string> = {
   'notation_ek_pyar_ka_nagma_hai': '/notations/ek-pyar-ka-nagma-hai-flute-notes',
   'notation_khairiyat': '/notations/khairiyat-flute-notes',
   'notation_vande_mataram': '/notations/vande-mataram-flute-notes',
+  'notation_moh_moh_ke_dhaage': '/notations/moh-moh-ke-dhaage-flute-notes',
   'privacy_policy': '/privacy-policy',
   'terms_of_service': '/terms-of-service',
   'copyright_policy': '/copyright-policy',

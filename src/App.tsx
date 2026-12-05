@@ -102,6 +102,7 @@ const PalPalDilKePaasNotationView = lazyWithRetry(() => import('./components/Pal
 const EkPyarKaNagmaHaiNotationView = lazyWithRetry(() => import('./components/EkPyarKaNagmaHaiNotationView').then(m => ({ default: m.EkPyarKaNagmaHaiNotationView })));
 const KhairiyatNotationView = lazyWithRetry(() => import('./components/KhairiyatNotationView').then(m => ({ default: m.KhairiyatNotationView })));
 const VandeMataramNotationView = lazyWithRetry(() => import('./components/VandeMataramNotationView').then(m => ({ default: m.VandeMataramNotationView })));
+const MohMohKeDhaageNotationView = lazyWithRetry(() => import('./components/MohMohKeDhaageNotationView').then(m => ({ default: m.MohMohKeDhaageNotationView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
@@ -259,6 +260,7 @@ export default function App() {
     if (cleanPath === '/notations/ek-pyar-ka-nagma-hai-flute-notes') return 'notation_ek_pyar_ka_nagma_hai';
     if (cleanPath === '/notations/khairiyat-flute-notes') return 'notation_khairiyat';
     if (cleanPath === '/notations/vande-mataram-flute-notes') return 'notation_vande_mataram';
+    if (cleanPath === '/notations/moh-moh-ke-dhaage-flute-notes') return 'notation_moh_moh_ke_dhaage';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
     
@@ -605,6 +607,10 @@ export default function App() {
       case 'notation_vande_mataram':
         title = 'Vande Mataram Flute Notes | Sargam & Western';
         description = 'Learn Vande Mataram flute notes with Indian Sargam and Western letter notation. Play India\'s National Song on flute with octave markings and practical flute-playing tips.';
+        break;
+      case 'notation_moh_moh_ke_dhaage':
+        title = 'Moh Moh Ke Dhaage Flute Notes | Sargam & Western';
+        description = 'Learn Moh Moh Ke Dhaage flute notes from Dum Laga Ke Haisha with Indian Sargam and Western letter notation. Play this beautiful melody with octave markings and practical flute-playing tips.';
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';
@@ -1640,6 +1646,8 @@ export default function App() {
                 handleViewChange('notation_khairiyat');
               } else if (slug === 'vande-mataram-flute-notes') {
                 handleViewChange('notation_vande_mataram');
+              } else if (slug === 'moh-moh-ke-dhaage-flute-notes') {
+                handleViewChange('notation_moh_moh_ke_dhaage');
               }
             }}
           />
@@ -1695,6 +1703,8 @@ export default function App() {
           <KhairiyatNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_vande_mataram' ? (
           <VandeMataramNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_moh_moh_ke_dhaage' ? (
+          <MohMohKeDhaageNotationView onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (
           <MembersView 
             currentUser={currentUser} 
