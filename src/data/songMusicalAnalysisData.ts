@@ -360,6 +360,19 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Conversational Acoustic Pulse & Balanced Phrase Breathing',
     rhythmAndBreathArchitecture:
       'Moh Moh Ke Dhaage unfolds at a relaxed, affectionate tempo around 78–86 BPM. Let the sustained notes dd— (Line 5), MGG— (Line 11), and P— / d— (Line 12) breathe naturally with steady diaphragm support, and take light breaths at the phrase bars so every couplet feels unhurried and intimate.'
+  },
+  'twinkle-twinkle-little-star-flute-notes': {
+    slug: 'twinkle-twinkle-little-star-flute-notes',
+    heading: 'Pure Madhya Saptak Scale, Clean Tonguing & Beginner Flute Analysis: Twinkle Twinkle Little Star',
+    ragaAndScaleTitle: 'Six-Note Major Scale (Bilawal Thaat) Entirely in Madhya Saptak',
+    ragaAndScaleContext:
+      'Set to the classic French melody "Ah! vous dirai-je, maman" with lyrics by Jane Taylor, Twinkle Twinkle Little Star is the quintessential first tune for bamboo flute (bansuri) and Western flute learners. Moving exclusively across six pure natural notes—Sa, Re, Ga, Shuddha Ma, Pa, and Dha (C, D, E, F, G, A)—it needs no half-hole accidentals and no octave shifts, letting beginners focus completely on clean tone production and finger seal.',
+    ornamentationTitle: 'Gentle "Tu-Tu" Tonguing & Smooth Pa–Ma Finger Transitions',
+    ornamentationAndArticulation:
+      'Because nearly every measure features paired syllables ("Twinkle", "little", "How I", "wonder", "what you"), this melody is an ideal workout for crisp, feather-light tonguing that keeps airflow uninterrupted. Pay special attention to sealing all six holes cleanly for Pa (P) in "Twinkle twinkle" (SS PP) and lifting smoothly into Shuddha Ma (M) in Lines 3 and 4 ("above the" and "Like a diamond").',
+    rhythmAndBreathTitle: 'Steady 4/4 Lullaby Pulse & Four-Line Phrase Breathing',
+    rhythmAndBreathArchitecture:
+      'Play Twinkle Twinkle Little Star in a calm, even 4/4 pulse around 80–100 BPM, holding the closing note of each line ("star", "are", "high", "sky") for two full beats. Take one relaxed diaphragm breath at the end of each line so all four phrases stay balanced, lyrical, and completely unhurried.'
   }
 };
 

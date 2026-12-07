@@ -86,6 +86,7 @@ import { EkPyarKaNagmaHaiNotationView } from '../components/EkPyarKaNagmaHaiNota
 import { KhairiyatNotationView } from '../components/KhairiyatNotationView';
 import { VandeMataramNotationView } from '../components/VandeMataramNotationView';
 import { MohMohKeDhaageNotationView } from '../components/MohMohKeDhaageNotationView';
+import { TwinkleTwinkleLittleStarNotationView } from '../components/TwinkleTwinkleLittleStarNotationView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
 import NotFoundView from '../components/NotFoundView';
@@ -3394,6 +3395,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-12-05T00:00:00Z',
             'dateModified': '2026-12-05T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/twinkle-twinkle-little-star-flute-notes') {
+    const title = 'Twinkle Twinkle Little Star Flute Notes | Easy Notes';
+    const description = 'Learn Twinkle Twinkle Little Star flute notes with easy Western letter notes and Indian Sargam notation. A simple beginner-friendly flute song with octave markings and practice tips.';
+    const canonicalUrl = `${DOMAIN}/notations/twinkle-twinkle-little-star-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: TwinkleTwinkleLittleStarNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Twinkle Twinkle Little Star Flute Notes',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Twinkle Twinkle Little Star Flute Notes – Western & Sargam Notation',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-12-07T00:00:00Z',
+            'dateModified': '2026-12-07T00:00:00Z'
           }
         ]
       }

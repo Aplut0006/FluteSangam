@@ -6155,6 +6155,138 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
     ]
+  },
+  {
+    id: 'twinkle-twinkle-little-star-flute-notes',
+    slug: 'twinkle-twinkle-little-star-flute-notes',
+    title: 'Twinkle Twinkle Little Star Flute Notes',
+    category: 'English',
+    movie: 'Traditional English Lullaby & Nursery Rhyme',
+    singer: 'Traditional Folk Melody (Jane Taylor)',
+    type: 'Beginner English Nursery Rhyme & Lullaby',
+    difficulty: 'Beginner',
+    suggestedFlute: 'C Medium',
+    startingSwar: 'Madhya Sa (S)',
+    highestSwar: 'Madhya Dha (D)',
+    mainChallenge: 'Clean Sa-to-Pa (S -> P) jump in Line 1, smooth Pa-to-Ma (P -> M) finger lifts, and even tonguing on repeated notes',
+    practiceSpeed: '80 – 100 BPM (Gentle, steady 4/4 tempo)',
+    notationFormats: 'Sargam (S R G M P D) & Western (C D E F G A)',
+    description: 'Learn Twinkle Twinkle Little Star flute notes with easy Western letter notes and Indian Sargam notation. A simple beginner-friendly flute song with octave markings and practice tips.',
+    status: 'Song Notation',
+    publishedDate: '2026-12-07',
+    updatedDate: '2026-12-07',
+    canonicalUrl: 'https://flutesangam.com/notations/twinkle-twinkle-little-star-flute-notes',
+    h1: 'Twinkle Twinkle Little Star Flute Notes – Western & Sargam Notation',
+    metaTitle: 'Twinkle Twinkle Little Star Flute Notes | Easy Notes',
+    metaDescription: 'Learn Twinkle Twinkle Little Star flute notes with easy Western letter notes and Indian Sargam notation. A simple beginner-friendly flute song with octave markings and practice tips.',
+    intro: 'Twinkle Twinkle Little Star is one of the best first songs for every beginner learning the bamboo flute (bansuri) or Western flute. Played entirely on six pure natural notes in the middle octave (Madhya Saptak: S R G M P D / C D E F G A) with no half-hole notes and no octave jumps, it builds finger coordination, steady breath control, and clear tonguing right from day one. Below you will find word-by-word Indian Sargam and Western letter notations along with simple practice tips.',
+    quickInfo: {
+      difficulty: 'Beginner',
+      melodyType: 'Beginner English Nursery Rhyme & Lullaby',
+      suggestedFlute: 'C Medium',
+      startingSwar: 'Madhya Sa (S)',
+      highestSwar: 'Madhya Dha (D)',
+      mainChallenge: 'Clean Sa-to-Pa jump (SS -> PP), smooth Pa-to-Ma finger lifts, and even repeated-note tonguing',
+      practiceSpeed: '80 – 100 BPM (Gentle, steady 4/4 tempo)'
+    },
+    legend: [
+      { symbol: 'S R G M P D', meaning: 'Middle octave pure Shuddha swaras (Madhya Saptak; Western C D E F G A)' },
+      { symbol: 'SS, PP, DD, MM, GG, RR', meaning: 'Repeated swaras — separate each note lightly with gentle "tu-tu" tonguing' },
+      { symbol: 'P -> M', meaning: 'Pa (all 6 holes closed) to Shuddha Ma (top hole slightly open, lower holes open)' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Twinkle twinkle little star,',
+        sargamNotes: 'SS PP DD P',
+        westernNotes: 'CC GG AA G',
+        units: [
+          { lyric: 'Twinkle', sargam: 'SS', western: 'CC' },
+          { lyric: 'twinkle', sargam: 'PP', western: 'GG' },
+          { lyric: 'little', sargam: 'DD', western: 'AA' },
+          { lyric: 'star,', sargam: 'P', western: 'G' }
+        ],
+        guidance: 'Start gently on Madhya Sa (SS), close all six holes firmly together to jump cleanly to Pa (PP), lift the bottom finger for Dha (DD), and hold Pa (P) warmly for two beats.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'How I wonder what you are',
+        sargamNotes: 'MM GG RR S',
+        westernNotes: 'FF EE DD C',
+        units: [
+          { lyric: 'How I', sargam: 'MM', western: 'FF' },
+          { lyric: 'wonder', sargam: 'GG', western: 'EE' },
+          { lyric: 'what you', sargam: 'RR', western: 'DD' },
+          { lyric: 'are', sargam: 'S', western: 'C' }
+        ],
+        guidance: 'Walk smoothly down the scale one finger at a time: Shuddha Ma (MM), Ga (GG), Re (RR), and rest cleanly on Sa (S) with light "tu-tu" tonguing on each pair.'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Up above the world so high,',
+        sargamNotes: 'P PMM GG R',
+        westernNotes: 'G GFF EE D',
+        units: [
+          { lyric: 'Up', sargam: 'P', western: 'G' },
+          { lyric: 'above the', sargam: 'PMM', western: 'GFF' },
+          { lyric: 'world so', sargam: 'GG', western: 'EE' },
+          { lyric: 'high,', sargam: 'R', western: 'D' }
+        ],
+        guidance: 'Keep your airstream continuous as you step from Pa down to Shuddha Ma on "above the" (PMM), then glide down evenly through GG and hold Re (R).'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Like a diamond in the sky.',
+        sargamNotes: 'PP MM GR S',
+        westernNotes: 'GG FF ED C',
+        units: [
+          { lyric: 'Like a', sargam: 'PP', western: 'GG' },
+          { lyric: 'diamond', sargam: 'MM', western: 'FF' },
+          { lyric: 'in the', sargam: 'GR', western: 'ED' },
+          { lyric: 'sky.', sargam: 'S', western: 'C' }
+        ],
+        guidance: 'Seal all six holes cleanly for "Like a" (PP), lift smoothly into Shuddha Ma on "diamond" (MM), and resolve gently through GR down to a resonant final Sa (S).'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: 'SS PP DD P', lyric: 'Twinkle twinkle little star,' },
+      { phraseNumber: 2, notes: 'MM GG RR S', lyric: 'How I wonder what you are' },
+      { phraseNumber: 3, notes: 'P PMM GG R', lyric: 'Up above the world so high,' },
+      { phraseNumber: 4, notes: 'PP MM GR S', lyric: 'Like a diamond in the sky.' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: 'CC GG AA G', lyric: 'Twinkle twinkle little star,' },
+      { phraseNumber: 2, notes: 'FF EE DD C', lyric: 'How I wonder what you are' },
+      { phraseNumber: 3, notes: 'G GFF EE D', lyric: 'Up above the world so high,' },
+      { phraseNumber: 4, notes: 'GG FF ED C', lyric: 'Like a diamond in the sky.' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Drop your lower three fingers cleanly together for the SS -> PP jump and sustain P.' },
+      { phraseNumber: 2, guidance: 'Descend evenly step by step (MM GG RR S) with soft tonguing on every repeated note.' },
+      { phraseNumber: 3, guidance: 'Move smoothly from P to MM on "above the" without breaking your airflow, settling on R.' },
+      { phraseNumber: 4, guidance: 'Finish cleanly through PP MM GR S and let the closing Sa (S) ring steadily.' }
+    ],
+    practiceMethod: [
+      'Warm up on the six middle-octave Shuddha notes (S R G M P D) using our Online Bansuri Pitch Tuner to make sure each finger hole seals completely without air leaks.',
+      'Practice the jump from Sa to Pa (S -> P) in Line 1 slowly ten times in a row, focusing on dropping your lower three fingers simultaneously while keeping your breath steady.',
+      'Isolate the Pa-to-Shuddha-Ma transition (P -> M) in Lines 3 and 4 ("above the" and "Like a diamond") at a slow tempo so the note change sounds clean and smooth.',
+      'Use gentle "tu-tu" tonguing to separate repeated notes (SS, PP, DD, MM, GG, RR) rather than stopping your breath from your chest.',
+      'Play all four lines together with our Online Flute Metronome starting at 75–80 BPM, then gradually raise the tempo to 95–100 BPM for a sweet, flowing performance.'
+    ],
+    commonMistakes: [
+      'Air leaks on the bottom three holes when jumping from Sa (S) to Pa (P) on "Twinkle twinkle", producing a weak or breathy Pa',
+      'Blowing too hard on Pa (P) and Dha (D), causing the note to squeak or jump unexpectedly into the higher octave',
+      'Forgetting to keep the first hole slightly open for Shuddha Ma (M), accidentally playing sharp Tivra Ma (M^) instead',
+      'Slurring repeated notes together (SS, PP, DD, MM) instead of articulating each syllable clearly with light tonguing'
+    ],
+    usefulTools: [
+      { name: 'Ma to Pa Transition Guide', url: '/learn/ma-to-pa-transition-on-flute', viewKey: 'learn_ma_to_pa' },
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
+      { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
+    ]
   }
 ];
 
