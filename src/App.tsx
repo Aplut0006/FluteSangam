@@ -747,6 +747,7 @@ export default function App() {
     // Robots meta tag for search indexing vs 404/member/post thin content protection
     if (
       currentView === 'not_found' || 
+      currentView === 'community' ||
       currentView === 'community_members' || 
       currentView === 'user-profile' || 
       currentView === 'chats' || 

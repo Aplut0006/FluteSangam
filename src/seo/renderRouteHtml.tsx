@@ -450,6 +450,7 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
       title,
       description,
       canonicalUrl,
+      robots: 'noindex, follow',
       component: CommunityFeedView,
       componentProps: {
         posts: communityPosts,
