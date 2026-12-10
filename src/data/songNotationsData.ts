@@ -6287,6 +6287,319 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
       { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
     ]
+  },
+  {
+    id: 'hedwigs-theme-flute-notes',
+    slug: 'hedwigs-theme-flute-notes',
+    title: "Hedwig's Theme Flute Notes",
+    category: 'English',
+    movie: "Harry Potter and the Philosopher's Stone (2001)",
+    singer: 'John Williams (Instrumental Film Score)',
+    type: 'Iconic Hollywood Fantasy Instrumental Theme',
+    difficulty: 'Intermediate',
+    suggestedFlute: 'C Middle',
+    startingSwar: 'Mandra Pa (.P)',
+    highestSwar: 'Madhya Dha (D)',
+    mainChallenge: 'Chromatic half-hole swaras (r, g, d, n), smooth Tivra Ma (M^) to Pa transitions, and crisp rapid tonguing on PPPPPP',
+    practiceSpeed: '112 – 132 BPM (Lilting 3/8 waltz for Main Theme; brisk pulse for Nimbus 2000 section)',
+    notationFormats: 'Sargam (.M .P .N S r R g G M M^ P d D n) & Western (.F .G .B C Db D Eb E F F# G Ab A Bb)',
+    description: "Learn Hedwig's Theme flute notes from Harry Potter with Sargam and Western notation. Play John Williams' iconic magical melody with octave markings and practical flute-playing tips.",
+    status: 'Song Notation',
+    publishedDate: '2026-12-10',
+    updatedDate: '2026-12-10',
+    canonicalUrl: 'https://flutesangam.com/notations/hedwigs-theme-flute-notes',
+    h1: "Hedwig's Theme Flute Notes – Sargam & Western Notation",
+    metaTitle: "Hedwig's Theme Flute Notes | Harry Potter",
+    metaDescription: "Learn Hedwig's Theme flute notes from Harry Potter with Sargam and Western notation. Play John Williams' iconic magical melody with octave markings and practical flute-playing tips.",
+    intro: "Hedwig's Theme from Harry Potter, composed by John Williams, is one of the most recognizable magical melodies in cinema history and sounds hauntingly enchanting on both the bamboo flute (bansuri) and Western flute. Opening mysteriously from Mandra Pa (.P), the theme weaves through expressive Komal swaras (r, g, d, n) and Tivra Madhyam (M^) before accelerating into the thrilling Nimbus 2000 rhythmic passage. Below you will find complete phrase-by-phrase Indian Sargam and Western letter notations with octave markings and practical flute-playing tips.",
+    quickInfo: {
+      difficulty: 'Intermediate',
+      melodyType: 'Iconic Hollywood Fantasy Instrumental Theme',
+      suggestedFlute: 'C Middle',
+      startingSwar: 'Mandra Pa (.P)',
+      highestSwar: 'Madhya Dha (D)',
+      mainChallenge: 'Chromatic half-hole accuracy (r, g, d, n), M^–P transitions, and clean fast tonguing on PPPPPP',
+      practiceSpeed: '112 – 132 BPM (Flowing 3/8 magical waltz feel)'
+    },
+    legend: [
+      { symbol: '.M, .P, .N', meaning: 'Lower octave notes (Mandra Saptak — dot before note; Western .F, .G, .B)' },
+      { symbol: 'S R G M P D', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A)' },
+      { symbol: 'r, g, d, n', meaning: 'Komal (flat) half-hole swaras — r = Db, g = Eb, d = Ab, n = Bb' },
+      { symbol: 'M^', meaning: 'Tivra Madhyam (Sharp F / F#) — played with all six finger holes open' },
+      { symbol: '—', meaning: 'Hold / sustain the preceding note smoothly for dramatic phrasing' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Main Theme – Opening Motif',
+        sargamNotes: '.P S gRS PM R—',
+        westernNotes: '.G C EbDC GF D—',
+        units: [
+          { lyric: '', sargam: '.P', western: '.G' },
+          { lyric: '', sargam: 'S', western: 'C' },
+          { lyric: '', sargam: 'gRS', western: 'EbDC' },
+          { lyric: '', sargam: 'PM', western: 'GF' },
+          { lyric: '', sargam: 'R—', western: 'D—' }
+        ],
+        guidance: 'Enter softly on Mandra Pa (.P) with warm, relaxed air, keep Komal Ga (g / Eb) crisp in gRS, and let the sustained Re (R—) float mysteriously.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Main Theme – Chromatic Turn',
+        sargamNotes: 'S g R .N— r .P',
+        westernNotes: 'C Eb D .B— Db .G',
+        units: [
+          { lyric: '', sargam: 'S', western: 'C' },
+          { lyric: '', sargam: 'g', western: 'Eb' },
+          { lyric: '', sargam: 'R', western: 'D' },
+          { lyric: '', sargam: '.N—', western: '.B—' },
+          { lyric: '', sargam: 'r', western: 'Db' },
+          { lyric: '', sargam: '.P', western: '.G' }
+        ],
+        guidance: 'Drop gently down to sustain Mandra Ni (.N— / .B—) warmly, then roll smoothly onto half-hole Komal Re (r / Db) before resolving cleanly to Mandra Pa (.P).'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Main Theme – Soaring Peak',
+        sargamNotes: '.P S gRS Pn— Dd',
+        westernNotes: '.G C EbDC GBb— AAb',
+        units: [
+          { lyric: '', sargam: '.P', western: '.G' },
+          { lyric: '', sargam: 'S', western: 'C' },
+          { lyric: '', sargam: 'gRS', western: 'EbDC' },
+          { lyric: '', sargam: 'Pn—', western: 'GBb—' },
+          { lyric: '', sargam: 'Dd', western: 'AAb' }
+        ],
+        guidance: 'Build gentle momentum into the wide leap from Pa to Komal Ni (Pn— / GBb—), then slide smoothly down one semitone from Shuddha Dha (D) to Komal Dha (d).'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Main Theme – Descending Resolve',
+        sargamNotes: 'Md— P M^— gS',
+        westernNotes: 'FAb— G F#— EbC',
+        units: [
+          { lyric: '', sargam: 'Md—', western: 'FAb—' },
+          { lyric: '', sargam: 'P', western: 'G' },
+          { lyric: '', sargam: 'M^—', western: 'F#—' },
+          { lyric: '', sargam: 'gS', western: 'EbC' }
+        ],
+        guidance: 'Keep half-hole Komal Dha (d) steady in Md—, lift smoothly from Pa to all-open Tivra Ma (M^—), and settle cleanly onto gS.'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'B Section – Mysterious Leaps',
+        sargamNotes: 'gP gP gd PM^',
+        westernNotes: 'EbG EbG EbAb GF#',
+        units: [
+          { lyric: '', sargam: 'gP', western: 'EbG' },
+          { lyric: '', sargam: 'gP', western: 'EbG' },
+          { lyric: '', sargam: 'gd', western: 'EbAb' },
+          { lyric: '', sargam: 'PM^', western: 'GF#' }
+        ],
+        guidance: 'Articulate each Komal Ga to Pa leap (gP) crisply with light tonguing, widen cleanly to Komal Dha (gd), and finish with a sharp Pa-to-Tivra Ma drop (PM^).'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'B Section – Chromatic Echo',
+        sargamNotes: 'Rg PM^— .PP',
+        westernNotes: 'DEb GF#— .GG',
+        units: [
+          { lyric: '', sargam: 'Rg', western: 'DEb' },
+          { lyric: '', sargam: 'PM^—', western: 'GF#—' },
+          { lyric: '', sargam: '.PP', western: '.GG' }
+        ],
+        guidance: 'Roll gently from Re to Komal Ga (Rg), hold Tivra Ma (M^—) with bright focus, and execute the octave jump from Mandra Pa to Madhya Pa (.PP) without cracking.'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'B Section – Climax Lift',
+        sargamNotes: 'gP gP gn— Dd',
+        westernNotes: 'EbG EbG EbBb— AAb',
+        units: [
+          { lyric: '', sargam: 'gP', western: 'EbG' },
+          { lyric: '', sargam: 'gP', western: 'EbG' },
+          { lyric: '', sargam: 'gn—', western: 'EbBb—' },
+          { lyric: '', sargam: 'Dd', western: 'AAb' }
+        ],
+        guidance: 'Maintain a tight, centered embouchure on the soaring leap from Komal Ga to Komal Ni (gn—), then descend cleanly through Dd.'
+      },
+      {
+        phraseNumber: 8,
+        lyric: 'B Section – Resolution',
+        sargamNotes: 'MD PM^ gS—',
+        westernNotes: 'FA GF# EbC—',
+        units: [
+          { lyric: '', sargam: 'MD', western: 'FA' },
+          { lyric: '', sargam: 'PM^', western: 'GF#' },
+          { lyric: '', sargam: 'gS—', western: 'EbC—' }
+        ],
+        guidance: 'Keep Shuddha Ma to Shuddha Dha (MD) pure and bright, transition smoothly through PM^, and resolve warmly onto gS—.'
+      },
+      {
+        phraseNumber: 9,
+        lyric: '(Repeat Line 1 and 2)',
+        sargamNotes: 'Repeat Lines 1 & 2 (.P S gRS PM R— | S g R .N— r .P)',
+        westernNotes: 'Repeat Lines 1 & 2 (.G C EbDC GF D— | C Eb D .B— Db .G)',
+        units: [
+          { lyric: 'Repeat', sargam: 'Lines 1 & 2', western: 'Lines 1 & 2' }
+        ],
+        guidance: 'Return smoothly to Lines 1 and 2 to restate the iconic opening celesta melody before launching into the rapid rhythmic motif.'
+      },
+      {
+        phraseNumber: 10,
+        lyric: 'Fast Theme – Rhythmic Run 1',
+        sargamNotes: 'PPPPPP MPdPMP G',
+        westernNotes: 'GGGGGG FGAbGFG E',
+        units: [
+          { lyric: '', sargam: 'PPPPPP', western: 'GGGGGG' },
+          { lyric: '', sargam: 'MPdPMP', western: 'FGAbGFG' },
+          { lyric: '', sargam: 'G', western: 'E' }
+        ],
+        guidance: 'Use crisp, light single or double tonguing ("tu-ku-tu-ku") on the six repeated Pa notes (PPPPPP), then ripple rapidly through MPdPMP and land cleanly on Shuddha Ga (G).'
+      },
+      {
+        phraseNumber: 11,
+        lyric: 'Fast Theme – Chromatic Turn 1',
+        sargamNotes: 'M MGM S .PSGM^',
+        westernNotes: 'F FEF C .GCEF#',
+        units: [
+          { lyric: '', sargam: 'M', western: 'F' },
+          { lyric: '', sargam: 'MGM', western: 'FEF' },
+          { lyric: '', sargam: 'S', western: 'C' },
+          { lyric: '', sargam: '.PSGM^', western: '.GCEF#' }
+        ],
+        guidance: 'Keep the quick turn MGM crisp, drop effortlessly to Mandra Pa (.P), and climb swiftly through .PSGM^ with unbroken breath.'
+      },
+      {
+        phraseNumber: 12,
+        lyric: 'Fast Theme – Rhythmic Run 2',
+        sargamNotes: 'PPPPPP MPdPMP G',
+        westernNotes: 'GGGGGG FGAbGFG E',
+        units: [
+          { lyric: '', sargam: 'PPPPPP', western: 'GGGGGG' },
+          { lyric: '', sargam: 'MPdPMP', western: 'FGAbGFG' },
+          { lyric: '', sargam: 'G', western: 'E' }
+        ],
+        guidance: 'Mirror Line 10 with energized, even rhythm—keep your fingers hovering close over the holes so MPdPMP stays agile.'
+      },
+      {
+        phraseNumber: 13,
+        lyric: 'Fast Theme – Low Cadence',
+        sargamNotes: 'M MGM R .P .M',
+        westernNotes: 'F FEF D .G .F',
+        units: [
+          { lyric: '', sargam: 'M', western: 'F' },
+          { lyric: '', sargam: 'MGM', western: 'FEF' },
+          { lyric: '', sargam: 'R', western: 'D' },
+          { lyric: '', sargam: '.P', western: '.G' },
+          { lyric: '', sargam: '.M', western: '.F' }
+        ],
+        guidance: 'Relax your embouchure slightly as you descend to Mandra Pa (.P) and low Mandra Ma (.M) so the deep notes speak warmly without breaking.'
+      },
+      {
+        phraseNumber: 14,
+        lyric: 'Finale – Chromatic Climax 1',
+        sargamNotes: 'PPPPPP M^PnDdD M dPM^P S .PSGM^',
+        westernNotes: 'GGGGGG F#GBbAAbA F AbGF#G C .GCEF#',
+        units: [
+          { lyric: '', sargam: 'PPPPPP', western: 'GGGGGG' },
+          { lyric: '', sargam: 'M^PnDdD', western: 'F#GBbAAbA' },
+          { lyric: '', sargam: 'M', western: 'F' },
+          { lyric: '', sargam: 'dPM^P', western: 'AbGF#G' },
+          { lyric: '', sargam: 'S', western: 'C' },
+          { lyric: '', sargam: '.PSGM^', western: '.GCEF#' }
+        ],
+        guidance: 'Practice the chromatic cluster M^PnDdD and dPM^P slowly at half tempo first so every half-hole shift between n, D, d, and M^ locks into muscle memory.'
+      },
+      {
+        phraseNumber: 15,
+        lyric: 'Finale – Chromatic Climax 2',
+        sargamNotes: 'PPPPPP M^PnDdD M dPM^P S .P .M',
+        westernNotes: 'GGGGGG F#GBbAAbA F AbGF#G C .G .F',
+        units: [
+          { lyric: '', sargam: 'PPPPPP', western: 'GGGGGG' },
+          { lyric: '', sargam: 'M^PnDdD', western: 'F#GBbAAbA' },
+          { lyric: '', sargam: 'M', western: 'F' },
+          { lyric: '', sargam: 'dPM^P', western: 'AbGF#G' },
+          { lyric: '', sargam: 'S', western: 'C' },
+          { lyric: '', sargam: '.P', western: '.G' },
+          { lyric: '', sargam: '.M', western: '.F' }
+        ],
+        guidance: 'Deliver the final chromatic flourish with confident breath support and finish cleanly on the dramatic low drop S .P .M.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: '.P S gRS PM R—', lyric: 'Main Theme – Opening Motif' },
+      { phraseNumber: 2, notes: 'S g R .N— r .P', lyric: 'Main Theme – Chromatic Turn' },
+      { phraseNumber: 3, notes: '.P S gRS Pn— Dd', lyric: 'Main Theme – Soaring Peak' },
+      { phraseNumber: 4, notes: 'Md— P M^— gS', lyric: 'Main Theme – Descending Resolve' },
+      { phraseNumber: 5, notes: 'gP gP gd PM^', lyric: 'B Section – Mysterious Leaps' },
+      { phraseNumber: 6, notes: 'Rg PM^— .PP', lyric: 'B Section – Chromatic Echo' },
+      { phraseNumber: 7, notes: 'gP gP gn— Dd', lyric: 'B Section – Climax Lift' },
+      { phraseNumber: 8, notes: 'MD PM^ gS—', lyric: 'B Section – Resolution' },
+      { phraseNumber: 9, notes: 'Repeat line 1 and 2', lyric: '(Repeat Lines 1 & 2)' },
+      { phraseNumber: 10, notes: 'PPPPPP MPdPMP G', lyric: 'Fast Theme – Rhythmic Run 1' },
+      { phraseNumber: 11, notes: 'M MGM S .PSGM^', lyric: 'Fast Theme – Chromatic Turn 1' },
+      { phraseNumber: 12, notes: 'PPPPPP MPdPMP G', lyric: 'Fast Theme – Rhythmic Run 2' },
+      { phraseNumber: 13, notes: 'M MGM R .P .M', lyric: 'Fast Theme – Low Cadence' },
+      { phraseNumber: 14, notes: 'PPPPPP M^PnDdD M dPM^P S .PSGM^', lyric: 'Finale – Chromatic Climax 1' },
+      { phraseNumber: 15, notes: 'PPPPPP M^PnDdD M dPM^P S .P .M', lyric: 'Finale – Chromatic Climax 2' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: '.G C EbDC GF D—', lyric: 'Main Theme – Opening Motif' },
+      { phraseNumber: 2, notes: 'C Eb D .B— Db .G', lyric: 'Main Theme – Chromatic Turn' },
+      { phraseNumber: 3, notes: '.G C EbDC GBb— AAb', lyric: 'Main Theme – Soaring Peak' },
+      { phraseNumber: 4, notes: 'FAb— G F#— EbC', lyric: 'Main Theme – Descending Resolve' },
+      { phraseNumber: 5, notes: 'EbG EbG EbAb GF#', lyric: 'B Section – Mysterious Leaps' },
+      { phraseNumber: 6, notes: 'DEb GF#— .GG', lyric: 'B Section – Chromatic Echo' },
+      { phraseNumber: 7, notes: 'EbG EbG EbBb— AAb', lyric: 'B Section – Climax Lift' },
+      { phraseNumber: 8, notes: 'FA GF# EbC—', lyric: 'B Section – Resolution' },
+      { phraseNumber: 9, notes: 'Repeat line 1 and 2', lyric: '(Repeat Lines 1 & 2)' },
+      { phraseNumber: 10, notes: 'GGGGGG FGAbGFG E', lyric: 'Fast Theme – Rhythmic Run 1' },
+      { phraseNumber: 11, notes: 'F FEF C .GCEF#', lyric: 'Fast Theme – Chromatic Turn 1' },
+      { phraseNumber: 12, notes: 'GGGGGG FGAbGFG E', lyric: 'Fast Theme – Rhythmic Run 2' },
+      { phraseNumber: 13, notes: 'F FEF D .G .F', lyric: 'Fast Theme – Low Cadence' },
+      { phraseNumber: 14, notes: 'GGGGGG F#GBbAAbA F AbGF#G C .GCEF#', lyric: 'Finale – Chromatic Climax 1' },
+      { phraseNumber: 15, notes: 'GGGGGG F#GBbAAbA F AbGF#G C .G .F', lyric: 'Finale – Chromatic Climax 2' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Start softly on .P, keep Komal Ga (g) cleanly tuned in gRS, and hold R— smoothly.' },
+      { phraseNumber: 2, guidance: 'Hold warm Mandra Ni (.N—) steadily before rolling onto half-hole Komal Re (r) and .P.' },
+      { phraseNumber: 3, guidance: 'Focus air speed for Pn— and roll cleanly from Shuddha Dha (D) to Komal Dha (d).' },
+      { phraseNumber: 4, guidance: 'Move smoothly between Komal Dha (d), Pa (P), and Tivra Ma (M^—) into gS.' },
+      { phraseNumber: 5, guidance: 'Keep the repeated gP leaps crisp and control the half-hole shift on gd PM^.' },
+      { phraseNumber: 6, guidance: 'Sustain M^— steadily and jump cleanly across the octave from .P to P (.PP).' },
+      { phraseNumber: 7, guidance: 'Support the soaring leap to Komal Ni (gn—) with focused breath and ease down via Dd.' },
+      { phraseNumber: 8, guidance: 'Connect MD PM^ smoothly and let the closing gS— resonate warmly.' },
+      { phraseNumber: 9, guidance: 'Restate Lines 1 and 2 cleanly to anchor the main magical motif.' },
+      { phraseNumber: 10, guidance: 'Tongue PPPPPP evenly with light attacks and flow quickly through MPdPMP G.' },
+      { phraseNumber: 11, guidance: 'Keep MGM crisp and glide smoothly from low .P up through .PSGM^.' },
+      { phraseNumber: 12, guidance: 'Repeat Line 10 with bright articulation and tight finger hover height.' },
+      { phraseNumber: 13, guidance: 'Soften airflow slightly as you settle down onto Mandra .P and .M.' },
+      { phraseNumber: 14, guidance: 'Drill M^PnDdD and dPM^P slowly at 60 BPM before building up to full performance speed.' },
+      { phraseNumber: 15, guidance: 'Finish the final chromatic run with bold rhythm and a grounded S .P .M ending.' }
+    ],
+    practiceMethod: [
+      'Tune all four Komal half-hole swaras (r / Db, g / Eb, d / Ab, n / Bb) and Tivra Ma (M^ / F#) slowly using our Online Bansuri Pitch Tuner before attempting the full melody.',
+      'Master Lines 1–4 first at a relaxed tempo (around 85–95 BPM in a gentle 3/8 waltz swing) so the signature Harry Potter opening motif sounds eerie and effortless.',
+      'Practice the Tivra Ma to Pa transitions (PM^, M^P) in Lines 4–8 and 14–15 using our Ma to Pa Transition Guide so your finger drops stay completely silent without breath breaks.',
+      'For the fast section (Lines 10–15), rehearse the six-note repeated Pa figure (PPPPPP) and the chromatic runs (MPdPMP, M^PnDdD, dPM^P) at half speed with our Online Flute Metronome before gradually increasing tempo.',
+      'Connect the lyrical opening (Lines 1–9) seamlessly into the energetic Nimbus 2000 finale (Lines 10–15) for a dramatic full performance.'
+    ],
+    commonMistakes: [
+      'Playing Shuddha Ga (G) instead of half-hole Komal Ga (g / Eb) in Lines 1–8, which loses the haunting minor-key Harry Potter character',
+      'Missing the sudden chromatic half-hole Komal Re (r / Db) in Line 2 (.N— r .P) or Komal Dha (d / Ab) in Lines 3–5 and 10–15',
+      'Cutting breath or rushing unevenly during the six rapid Pa notes (PPPPPP) and chromatic twists (M^PnDdD) in Lines 10–15',
+      'Overblowing the lower-octave Mandra notes (.M, .P, and .N) at the start of Line 1, Line 2, and end of Lines 13 and 15, causing them to jump into the middle octave'
+    ],
+    usefulTools: [
+      { name: 'Ma to Pa Transition Guide', url: '/learn/ma-to-pa-transition-on-flute', viewKey: 'learn_ma_to_pa' },
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
+    ]
   }
 ];
 

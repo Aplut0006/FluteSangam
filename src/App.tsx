@@ -104,6 +104,7 @@ const KhairiyatNotationView = lazyWithRetry(() => import('./components/Khairiyat
 const VandeMataramNotationView = lazyWithRetry(() => import('./components/VandeMataramNotationView').then(m => ({ default: m.VandeMataramNotationView })));
 const MohMohKeDhaageNotationView = lazyWithRetry(() => import('./components/MohMohKeDhaageNotationView').then(m => ({ default: m.MohMohKeDhaageNotationView })));
 const TwinkleTwinkleLittleStarNotationView = lazyWithRetry(() => import('./components/TwinkleTwinkleLittleStarNotationView').then(m => ({ default: m.TwinkleTwinkleLittleStarNotationView })));
+const HedwigsThemeNotationView = lazyWithRetry(() => import('./components/HedwigsThemeNotationView').then(m => ({ default: m.HedwigsThemeNotationView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
@@ -263,6 +264,7 @@ export default function App() {
     if (cleanPath === '/notations/vande-mataram-flute-notes') return 'notation_vande_mataram';
     if (cleanPath === '/notations/moh-moh-ke-dhaage-flute-notes') return 'notation_moh_moh_ke_dhaage';
     if (cleanPath === '/notations/twinkle-twinkle-little-star-flute-notes') return 'notation_twinkle_twinkle_little_star';
+    if (cleanPath === '/notations/hedwigs-theme-flute-notes') return 'notation_hedwigs_theme';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
     
@@ -617,6 +619,10 @@ export default function App() {
       case 'notation_twinkle_twinkle_little_star':
         title = 'Twinkle Twinkle Little Star Flute Notes | Easy Notes';
         description = 'Learn Twinkle Twinkle Little Star flute notes with easy Western letter notes and Indian Sargam notation. A simple beginner-friendly flute song with octave markings and practice tips.';
+        break;
+      case 'notation_hedwigs_theme':
+        title = "Hedwig's Theme Flute Notes | Harry Potter";
+        description = "Learn Hedwig's Theme flute notes from Harry Potter with Sargam and Western notation. Play John Williams' iconic magical melody with octave markings and practical flute-playing tips.";
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';
@@ -1657,6 +1663,8 @@ export default function App() {
                 handleViewChange('notation_moh_moh_ke_dhaage');
               } else if (slug === 'twinkle-twinkle-little-star-flute-notes') {
                 handleViewChange('notation_twinkle_twinkle_little_star');
+              } else if (slug === 'hedwigs-theme-flute-notes') {
+                handleViewChange('notation_hedwigs_theme');
               }
             }}
           />
@@ -1716,6 +1724,8 @@ export default function App() {
           <MohMohKeDhaageNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_twinkle_twinkle_little_star' ? (
           <TwinkleTwinkleLittleStarNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_hedwigs_theme' ? (
+          <HedwigsThemeNotationView onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (
           <MembersView 
             currentUser={currentUser} 

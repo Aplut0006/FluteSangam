@@ -73,6 +73,7 @@ export const VIEW_URLS: Record<string, string> = {
   'notation_vande_mataram': '/notations/vande-mataram-flute-notes',
   'notation_moh_moh_ke_dhaage': '/notations/moh-moh-ke-dhaage-flute-notes',
   'notation_twinkle_twinkle_little_star': '/notations/twinkle-twinkle-little-star-flute-notes',
+  'notation_hedwigs_theme': '/notations/hedwigs-theme-flute-notes',
   'privacy_policy': '/privacy-policy',
   'terms_of_service': '/terms-of-service',
   'copyright_policy': '/copyright-policy',

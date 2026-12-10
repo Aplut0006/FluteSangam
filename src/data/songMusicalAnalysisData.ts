@@ -373,6 +373,19 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Steady 4/4 Lullaby Pulse & Four-Line Phrase Breathing',
     rhythmAndBreathArchitecture:
       'Play Twinkle Twinkle Little Star in a calm, even 4/4 pulse around 80–100 BPM, holding the closing note of each line ("star", "are", "high", "sky") for two full beats. Take one relaxed diaphragm breath at the end of each line so all four phrases stay balanced, lyrical, and completely unhurried.'
+  },
+  'hedwigs-theme-flute-notes': {
+    slug: 'hedwigs-theme-flute-notes',
+    heading: "Chromatic Magic, Half-Hole Mastery & Bansuri Analysis: Hedwig's Theme",
+    ragaAndScaleTitle: 'Minor-Mode Chromaticism with Komal Swaras (r, g, d, n) & Tivra Ma (M^)',
+    ragaAndScaleContext:
+      "Composed by John Williams for Harry Potter and the Philosopher's Stone (2001), Hedwig's Theme achieves its unmistakable sense of wonder and mystery through sweeping chromatic intervals. When played on bamboo flute (bansuri) with relative Sa = C, the melody anchors in a natural/harmonic minor landscape using Komal Ga (g / Eb), Komal Dha (d / Ab), and Komal Ni (n / Bb), punctuated by startling chromatic flashes of Komal Re (r / Db) and Tivra Madhyam (M^ / F#).",
+    ornamentationTitle: 'Precision Half-Hole Transitions, M^–P Control & Rapid Tonguing',
+    ornamentationAndArticulation:
+      'In the opening celesta-style lines (Lines 1–8), prioritize crystal-clear half-hole intonation on gRS, Pn— Dd, and Md— P M^— gS rather than speed—each chromatic inflection gives the melody its spellbinding color. Once you reach the energetic Nimbus 2000 passage (Lines 10–15), switch to crisp, light tonguing on the six-note Pa fanfare (PPPPPP) and keep your fingers hovering close above the tone holes to navigate the rapid chromatic turns (MPdPMP, M^PnDdD, dPM^P) cleanly.',
+    rhythmAndBreathTitle: 'Lilting 3/8 Magical Waltz & Energetic Rhythmic Drive',
+    rhythmAndBreathArchitecture:
+      'The main theme sways in a buoyant 3/8 waltz pulse—begin each opening phrase softly on the Mandra Pa (.P) pickup beat and allow sustained notes (R—, .N—, Pn—, M^—) to ring out with subtle breath vibrato. Take quick, quiet diaphragm breaths before each PPPPPP entry in the fast finale so the dramatic chromatic runs stay taut, balanced, and thrilling through the closing low .P .M cadence.'
   }
 };
 

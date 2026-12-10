@@ -87,6 +87,7 @@ const ROUTE_MOD_DATES: Record<string, string> = {
   '/notations/vande-mataram-flute-notes': '2026-12-04',
   '/notations/moh-moh-ke-dhaage-flute-notes': '2026-12-05',
   '/notations/twinkle-twinkle-little-star-flute-notes': '2026-12-07',
+  '/notations/hedwigs-theme-flute-notes': '2026-12-10',
   '/privacy-policy': '2026-09-18',
   '/terms-of-service': '2026-09-18',
   '/copyright-policy': '2026-10-02',
