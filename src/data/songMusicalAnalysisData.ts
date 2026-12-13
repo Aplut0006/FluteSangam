@@ -386,6 +386,19 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Lilting 3/8 Magical Waltz & Energetic Rhythmic Drive',
     rhythmAndBreathArchitecture:
       'The main theme sways in a buoyant 3/8 waltz pulse—begin each opening phrase softly on the Mandra Pa (.P) pickup beat and allow sustained notes (R—, .N—, Pn—, M^—) to ring out with subtle breath vibrato. Take quick, quiet diaphragm breaths before each PPPPPP entry in the fast finale so the dramatic chromatic runs stay taut, balanced, and thrilling through the closing low .P .M cadence.'
+  },
+  'krishna-theme-flute-notes': {
+    slug: 'krishna-theme-flute-notes',
+    heading: 'Raga Khamaj Hues, Crisp Tonguing & Virtuosic Taan Study: Krishna Theme (OMG Movie)',
+    ragaAndScaleTitle: 'Devotional Khamaj / Bilawal Melodic Landscape with Expressive Komal Ni (n)',
+    ragaAndScaleContext:
+      'Composed by Meet Bros Anjjan for OMG – Oh My God! (2012), the Krishna Theme blends serene bhakti lyricism with concert-style rhythmic fireworks on bamboo flute. Anchored primarily in bright Shuddha swaras (Bilawal Thaat) across nearly two full octaves from Mandra Pa (.P) to Taar Ma (M\'), the composition introduces flashes of Komal Nishad (n / Bb and Mandra .n) in its signature descending flourishes (PDS\'nDP, .nDP, and M\'M\'G\'R\'S\'nDP), evoking the playful, enchanting flavor of Raga Khamaj.',
+    ornamentationTitle: '"Tuku" & "Tu" Tonguing Mastery, Grace Notes & High-Octave Taans',
+    ornamentationAndArticulation:
+      'What makes this Krishna Theme uniquely exhilarating for bansuri players is its sudden shift from soulful legato phrasing (including the delicate {.D} Mandra grace note in Line 3) into crisp percussive tonguing starting at Line 8 (.P.NS SS). Practice keeping your airstream completely unbroken while tapping the tip of your tongue lightly behind your upper teeth ("tu" and "tuku") for the staccato Ni and Taar Sa pulses (GPN NNNN NN NN / GPS\' S\'S\'S\'S\'). In the climactic taans (Lines 22–24 and 30), narrow your lip aperture cleanly for Taar Ma (M\') rather than overblowing, and keep your fingers hovering closely over the tone holes for smooth PDNSRGMPDNSR scale sprints.',
+    rhythmAndBreathTitle: 'Dynamic Tempo Arc & Strategic Diaphragm Breathing',
+    rhythmAndBreathArchitecture:
+      'Shape the theme as a three-act musical journey: begin unhurried and meditative in Lines 1–4, gradually lock into an energized rhythmic groove across the Mandra rolls and tongued climbs (Lines 5–17), and unleash full celebratory vigor through the Taar Saptak climax and closing Bilawal scale flourishes (Lines 18–33). Plan quick, silent diaphragm inhalations before the fast runs in Lines 2, 23, 24, and 30 so every cascade lands squarely on beat.'
   }
 };
 

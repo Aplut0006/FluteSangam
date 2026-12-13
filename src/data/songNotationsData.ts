@@ -6600,6 +6600,564 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
     ]
+  },
+  {
+    id: 'krishna-theme-flute-notes',
+    slug: 'krishna-theme-flute-notes',
+    title: 'Krishna Theme Flute Notes – OMG Movie | Sargam & Western',
+    category: 'Devotional',
+    movie: 'OMG – Oh My God! (2012)',
+    singer: 'Meet Bros Anjjan (Theme Composition)',
+    type: 'Devotional / Krishna Flute Theme Tune',
+    difficulty: 'Intermediate',
+    suggestedFlute: 'C Middle',
+    startingSwar: 'Sa (S)',
+    highestSwar: "Taar Ma (M')",
+    mainChallenge: 'Crisp "tuku" & "tu" tonguing, fast note runs, and clear Taar Ma (M\') intonation',
+    practiceSpeed: 'Expressive lyrical opening building to crisp rhythmic tempo (95–125 BPM)',
+    notationFormats: 'Song Notation (Sargam & Western)',
+    description: 'Learn Krishna Theme flute notes from OMG (Oh My God!) with Sargam and Western notation. Play the beautiful flute melody composed by Meet Bros Anjjan, with octave markings and practical playing tips.',
+    status: 'Song Notation',
+    publishedDate: '2026-12-13',
+    updatedDate: '2026-12-13',
+    canonicalUrl: 'https://flutesangam.com/notations/krishna-theme-flute-notes',
+    h1: 'Krishna Theme Flute Notes – OMG Movie | Sargam & Western',
+    metaTitle: 'Krishna Theme Flute Notes | OMG Movie',
+    metaDescription: 'Learn Krishna Theme flute notes from OMG (Oh My God!) with Sargam and Western notation. Play the beautiful flute melody composed by Meet Bros Anjjan, with octave markings and practical playing tips.',
+    intro: 'The Krishna Theme from the film OMG – Oh My God! (2012), composed by Meet Bros Anjjan, is one of modern Indian cinema’s most electrifying and spiritually uplifting bansuri pieces. Moving effortlessly from a serene devotional opening into crisp "tuku" and "tu" tongued rhythmic pulses and exhilarating Taar Saptak cascades up to Taar Ma (M\'), it is a rewarding showcase for bamboo flute learners. This independently prepared Krishna Theme flute notes guide includes complete Sargam and Western notation, octave markings, articulation cues, and practical playing tips.',
+    quickInfo: {
+      difficulty: 'Intermediate',
+      melodyType: 'Devotional / Krishna Flute Theme Tune',
+      suggestedFlute: 'C Middle',
+      startingSwar: 'Sa (S)',
+      highestSwar: "Taar Ma (M')",
+      mainChallenge: 'Crisp "tuku" & "tu" tonguing, fast note runs, and clear Taar Ma (M\') intonation',
+      practiceSpeed: 'Expressive opening building to crisp rhythmic speed'
+    },
+    legend: [
+      { symbol: "S' R' G' M'", meaning: 'higher octave notes (Taar Saptak)' },
+      { symbol: 'S R G M P D N', meaning: 'middle octave notes (Madhya Saptak)' },
+      { symbol: '.P .D .n .N', meaning: 'lower octave notes (Mandra Saptak)' },
+      { symbol: 'n / .n', meaning: 'Komal Ni (flat 7th / Bb)' },
+      { symbol: '{.D}', meaning: 'grace note (kan-swar) quick touch on Mandra Dha' },
+      { symbol: '-', meaning: 'sustain / hold the preceding note' },
+      { symbol: 'tuku / tu', meaning: 'double and single tonguing articulation for crisp rhythmic notes' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Opening Devotional Theme – Part 1',
+        sargamNotes: 'SRP PDM GR GR GM GMG',
+        westernNotes: 'CDG GAF ED ED EF EFE',
+        units: [
+          { lyric: '', sargam: 'SRP', western: 'CDG' },
+          { lyric: '', sargam: 'PDM', western: 'GAF' },
+          { lyric: '', sargam: 'GR', western: 'ED' },
+          { lyric: '', sargam: 'GR GM GMG', western: 'ED EF EFE' }
+        ],
+        guidance: 'Open with a warm, singing legato tone. Keep the leap from Re to Pa (SRP) smooth and let the gentle sway on GR GR GM GMG flow without breaking breath.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Opening Devotional Theme – Fast Taar Flourish',
+        sargamNotes: "SR PDS'nDP MGR  GR GM GMG  (play PDS'nDP fast)",
+        westernNotes: "CD GAC'BbAG FED  ED EF EFE  (play GAC'BbAG fast)",
+        units: [
+          { lyric: '', sargam: 'SR', western: 'CD' },
+          { lyric: '', sargam: "PDS'nDP", western: "GAC'BbAG" },
+          { lyric: '', sargam: 'MGR', western: 'FED' },
+          { lyric: '', sargam: 'GR GM GMG', western: 'ED EF EFE' }
+        ],
+        guidance: 'Play PDS\'nDP swiftly in one unbroken breath stream—use a light half-hole touch for Komal Ni (n / Bb) on the descent before easing back into GR GM GMG.'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Mandra Resolution with Grace Note',
+        sargamNotes: 'S.NR RMGR S.N RSS .N.D.N.{.D}.P',
+        westernNotes: 'C.BD DFED C.B DCC .B.A.B.{.A}.G',
+        units: [
+          { lyric: '', sargam: 'S.NR', western: 'C.BD' },
+          { lyric: '', sargam: 'RMGR', western: 'DFED' },
+          { lyric: '', sargam: 'S.N RSS', western: 'C.B DCC' },
+          { lyric: '', sargam: '.N.D.N.{.D}.P', western: '.B.A.B.{.A}.G' }
+        ],
+        guidance: 'Soften your air stream as you dip into Mandra Ni (.N), Mandra Dha (.D), and Mandra Pa (.P). Flicker the {.D} grace note delicately right before settling on .P.'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Opening Theme – Sustained Sa Cadence',
+        sargamNotes: 'S.NR GRP MGR S.N RSS-',
+        westernNotes: 'C.BD EDG FED C.B DCC-',
+        units: [
+          { lyric: '', sargam: 'S.NR', western: 'C.BD' },
+          { lyric: '', sargam: 'GRP', western: 'EDG' },
+          { lyric: '', sargam: 'MGR S.N', western: 'FED C.B' },
+          { lyric: '', sargam: 'RSS-', western: 'DCC-' }
+        ],
+        guidance: 'Keep the transition from GRP down through MGR smooth and resonant, then rest calmly on sustained middle Sa (RSS-) before the rhythmic build begins.'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Mandra Rolling Build-up 1 (x2 Times)',
+        sargamNotes: '.P.NS .P.NS .P.NS .P.NS .P.P.NS  (x2 times)',
+        westernNotes: '.G.BC .G.BC .G.BC .G.BC .G.G.BC  (x2 times)',
+        units: [
+          { lyric: '', sargam: '.P.NS .P.NS', western: '.G.BC .G.BC' },
+          { lyric: '', sargam: '.P.NS .P.NS', western: '.G.BC .G.BC' },
+          { lyric: '', sargam: '.P.P.NS', western: '.G.G.BC' }
+        ],
+        guidance: 'Keep all six holes sealed cleanly for Mandra Pa (.P) and maintain relaxed air pressure so the rolling .P.NS motif stays rich and rhythmic. Repeat twice.'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Mandra Rolling Build-up 2',
+        sargamNotes: '.NSR .NSR .NSR .NSR .N.NSR',
+        westernNotes: '.BCD .BCD .BCD .BCD .B.BCD',
+        units: [
+          { lyric: '', sargam: '.NSR .NSR', western: '.BCD .BCD' },
+          { lyric: '', sargam: '.NSR .NSR', western: '.BCD .BCD' },
+          { lyric: '', sargam: '.N.NSR', western: '.B.BCD' }
+        ],
+        guidance: 'Shift the rolling pattern one step higher onto .NSR. Keep your fingers hovering close above the tone holes to maintain tight, even rhythmic subdivisions.'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'Mandra Rolling Cadence',
+        sargamNotes: '.NSR .NSR .NSR-',
+        westernNotes: '.BCD .BCD .BCD-',
+        units: [
+          { lyric: '', sargam: '.NSR', western: '.BCD' },
+          { lyric: '', sargam: '.NSR', western: '.BCD' },
+          { lyric: '', sargam: '.NSR-', western: '.BCD-' }
+        ],
+        guidance: 'Build gentle momentum through the two .NSR figures and hold the final Re (R-) firmly to launch into the tongued rhythmic section.'
+      },
+      {
+        phraseNumber: 8,
+        lyric: 'Tonguing Climb 1 (Use "tuku" and "tu" Tonguing)',
+        sargamNotes: '.P.NS SS  (use tonguing "tuku" and "tu")',
+        westernNotes: '.G.BC CC  (use tonguing "tuku" and "tu")',
+        units: [
+          { lyric: '', sargam: '.P.NS', western: '.G.BC' },
+          { lyric: '', sargam: 'SS', western: 'CC' }
+        ],
+        guidance: 'Start crisp tonguing from this section onward—use clean "tu-ku" / "tu" tongue strokes so every repeated note pops with percussive clarity.'
+      },
+      {
+        phraseNumber: 9,
+        lyric: 'Tonguing Climb 2',
+        sargamNotes: '.NSR RR',
+        westernNotes: '.BCD DD',
+        units: [
+          { lyric: '', sargam: '.NSR', western: '.BCD' },
+          { lyric: '', sargam: 'RR', western: 'DD' }
+        ],
+        guidance: 'Maintain the exact same rhythmic snap as Line 8, articulating the double Re (RR) cleanly without cutting off diaphragm air support.'
+      },
+      {
+        phraseNumber: 10,
+        lyric: 'Tonguing Climb 3',
+        sargamNotes: 'SRG GG',
+        westernNotes: 'CDE EE',
+        units: [
+          { lyric: '', sargam: 'SRG', western: 'CDE' },
+          { lyric: '', sargam: 'GG', western: 'EE' }
+        ],
+        guidance: 'Step smoothly through SRG and punch the repeated Ga (GG) with bright, energetic "tu-tu" articulation.'
+      },
+      {
+        phraseNumber: 11,
+        lyric: 'Tonguing Climb 4 – Pa Punch',
+        sargamNotes: 'RG PPP',
+        westernNotes: 'DE GGG',
+        units: [
+          { lyric: '', sargam: 'RG', western: 'DE' },
+          { lyric: '', sargam: 'PPP', western: 'GGG' }
+        ],
+        guidance: 'Seal all six holes decisively on Pa and articulate the three Pa beats (PPP) with sharp, evenly spaced tongue attacks.'
+      },
+      {
+        phraseNumber: 12,
+        lyric: 'Paired Ripple – Lower Motif',
+        sargamNotes: '.P.NS .P.NS',
+        westernNotes: '.G.BC .G.BC',
+        units: [
+          { lyric: '', sargam: '.P.NS', western: '.G.BC' },
+          { lyric: '', sargam: '.P.NS', western: '.G.BC' }
+        ],
+        guidance: 'Keep the paired .P.NS figures light, buoyant, and tightly synchronized with the underlying pulse.'
+      },
+      {
+        phraseNumber: 13,
+        lyric: 'Paired Ripple – Rising Motif 1',
+        sargamNotes: '.NSR .NSR',
+        westernNotes: '.BCD .BCD',
+        units: [
+          { lyric: '', sargam: '.NSR', western: '.BCD' },
+          { lyric: '', sargam: '.NSR', western: '.BCD' }
+        ],
+        guidance: 'Ascend seamlessly from .P.NS into .NSR without rushing; let each note ring cleanly.'
+      },
+      {
+        phraseNumber: 14,
+        lyric: 'Paired Ripple – Rising Motif 2',
+        sargamNotes: 'SRG SRG',
+        westernNotes: 'CDE CDE',
+        units: [
+          { lyric: '', sargam: 'SRG', western: 'CDE' },
+          { lyric: '', sargam: 'SRG', western: 'CDE' }
+        ],
+        guidance: 'Open into the bright middle octave on SRG SRG with balanced breath energy.'
+      },
+      {
+        phraseNumber: 15,
+        lyric: 'Paired Ripple – Rising Motif 3',
+        sargamNotes: 'RGP RGP',
+        westernNotes: 'DEG DEG',
+        units: [
+          { lyric: '', sargam: 'RGP', western: 'DEG' },
+          { lyric: '', sargam: 'RGP', western: 'DEG' }
+        ],
+        guidance: 'Land firmly on Pa in both RGP figures, setting up the rhythmic fanfare on Ni and Taar Sa.'
+      },
+      {
+        phraseNumber: 16,
+        lyric: 'Staccato Pulse – Shuddha Ni (Use "tu" Tonguing)',
+        sargamNotes: 'GPN NNNN NN NN  (use tonguing "tu")',
+        westernNotes: 'EGB BBBB BB BB  (use tonguing "tu")',
+        units: [
+          { lyric: '', sargam: 'GPN', western: 'EGB' },
+          { lyric: '', sargam: 'NNNN', western: 'BBBB' },
+          { lyric: '', sargam: 'NN', western: 'BB' },
+          { lyric: '', sargam: 'NN', western: 'BB' }
+        ],
+        guidance: 'Leap cleanly from Ga-Pa to Shuddha Ni (GPN), then drive the rhythmic NNNN NN NN pulse with crisp, consistent "tu" tonguing.'
+      },
+      {
+        phraseNumber: 17,
+        lyric: 'Staccato Pulse – Taar Sa Fanfare',
+        sargamNotes: "GPS' S'S'S'S' S'S' S'S'",
+        westernNotes: "EGC' C'C'C'C' C'C' C'C'",
+        units: [
+          { lyric: '', sargam: "GPS'", western: "EGC'" },
+          { lyric: '', sargam: "S'S'S'S'", western: "C'C'C'C'" },
+          { lyric: '', sargam: "S'S'", western: "C'C'" },
+          { lyric: '', sargam: "S'S'", western: "C'C'" }
+        ],
+        guidance: 'Narrow your lip aperture slightly for bright, clear Taar Sa (S\') notes—keep the tonguing agile so the high notes never sound forced.'
+      },
+      {
+        phraseNumber: 18,
+        lyric: 'Taar Saptak Hook 1 (x2 Times)',
+        sargamNotes: "PS'N R'R'  (x2 times)",
+        westernNotes: "GC'B D'D'  (x2 times)",
+        units: [
+          { lyric: '', sargam: "PS'N", western: "GC'B" },
+          { lyric: '', sargam: "R'R'", western: "D'D'" }
+        ],
+        guidance: 'Spring cleanly from Pa up to Taar Sa, touch Ni, and strike Taar Re (R\'R\') cleanly. Repeat this uplifting hook twice.'
+      },
+      {
+        phraseNumber: 19,
+        lyric: 'Taar Ga Cascade & Descent',
+        sargamNotes: "R'G'R'M'G' G'G'G'G' MGRS.N",
+        westernNotes: "D'E'D'F'E' E'E'E'E' FEDC.B",
+        units: [
+          { lyric: '', sargam: "R'G'R'M'G'", western: "D'E'D'F'E'" },
+          { lyric: '', sargam: "G'G'G'G'", western: "E'E'E'E'" },
+          { lyric: '', sargam: 'MGRS.N', western: 'FEDC.B' }
+        ],
+        guidance: 'Focus your air stream for the peak touch on Taar Ma (M\') inside R\'G\'R\'M\'G\', articulate G\'G\'G\'G\' cleanly, then relax breath pressure as you cascade down MGRS.N.'
+      },
+      {
+        phraseNumber: 20,
+        lyric: 'Taar Saptak Hook 2 (x2 Times)',
+        sargamNotes: "PS'N R'R'  (x2 times)",
+        westernNotes: "GC'B D'D'  (x2 times)",
+        units: [
+          { lyric: '', sargam: "PS'N", western: "GC'B" },
+          { lyric: '', sargam: "R'R'", western: "D'D'" }
+        ],
+        guidance: 'Re-enter the soaring PS\'N R\'R\' hook with confident embouchure control. Repeat twice.'
+      },
+      {
+        phraseNumber: 21,
+        lyric: 'Taar Ga Staccato Climax (Use "tu" Tonguing)',
+        sargamNotes: "R'G'R'M'G' G'G' G'G' G'G'G'G'  (use tonguing \"tu\")",
+        westernNotes: "D'E'D'F'E' E'E' E'E' E'E'E'E'  (use tonguing \"tu\")",
+        units: [
+          { lyric: '', sargam: "R'G'R'M'G'", western: "D'E'D'F'E'" },
+          { lyric: '', sargam: "G'G' G'G'", western: "E'E' E'E'" },
+          { lyric: '', sargam: "G'G'G'G'", western: "E'E'E'E'" }
+        ],
+        guidance: 'Use crisp, light "tu" tonguing on every Taar Ga (G\') repetition—keep your throat open and diaphragm firm so pitch stays dead center.'
+      },
+      {
+        phraseNumber: 22,
+        lyric: 'Taar Ma Peak Motif (x4 Times)',
+        sargamNotes: "M'M'G'R' S'N  (x4 times)",
+        westernNotes: "F'F'E'D' C'B  (x4 times)",
+        units: [
+          { lyric: '', sargam: "M'M'G'R'", western: "F'F'E'D'" },
+          { lyric: '', sargam: "S'N", western: "C'B" }
+        ],
+        guidance: 'The highest recurring peak of the theme! Practice M\'M\'G\'R\' S\'N slowly first to ensure Taar Ma (M\') speaks effortlessly across all 4 repetitions.'
+      },
+      {
+        phraseNumber: 23,
+        lyric: 'Virtuosic Full-Range Taan Cascade',
+        sargamNotes: ".NS'R' S' .nDP .NDPMG'R'S'N MG'R'S'NDP",
+        westernNotes: ".BC'D' C' .BbAG .BAGFE'D'C'B FE'D'C'BAG",
+        units: [
+          { lyric: '', sargam: ".NS'R' S'", western: ".BC'D' C'" },
+          { lyric: '', sargam: '.nDP', western: '.BbAG' },
+          { lyric: '', sargam: ".NDPMG'R'S'N", western: ".BAGFE'D'C'B" },
+          { lyric: '', sargam: "MG'R'S'NDP", western: "FE'D'C'BAG" }
+        ],
+        guidance: 'Break this dramatic showcase taan into four bite-sized chunks at half speed first, paying close attention to the Mandra Komal Ni (.n) in .nDP and the quick octave shifts.'
+      },
+      {
+        phraseNumber: 24,
+        lyric: 'Ascending Scale Taan (x2 Times)',
+        sargamNotes: 'PDNSRGMPDNSR  (x2 times)',
+        westernNotes: 'GABCDEFGABCD  (x2 times)',
+        units: [
+          { lyric: '', sargam: 'PDNSRG', western: 'GABCDE' },
+          { lyric: '', sargam: 'MPDNSR', western: 'FGABCD' }
+        ],
+        guidance: 'Play this seamless ascending sargam sprint in a single steady breath, keeping the Ma-to-Pa (MP) transition completely smooth. Repeat twice.'
+      },
+      {
+        phraseNumber: 25,
+        lyric: 'Taan Resolution on Sa',
+        sargamNotes: 'PGR GMGRSN RSS',
+        westernNotes: 'GED EFEDCB DCC',
+        units: [
+          { lyric: '', sargam: 'PGR', western: 'GED' },
+          { lyric: '', sargam: 'GMGRSN', western: 'EFEDCB' },
+          { lyric: '', sargam: 'RSS', western: 'DCC' }
+        ],
+        guidance: 'Land gracefully from the rapid scale taans back onto grounded middle Sa (RSS) with clean finger seal.'
+      },
+      {
+        phraseNumber: 26,
+        lyric: 'Finale Reprise – Shuddha Ni Pulse',
+        sargamNotes: 'GPN NNNN NN NN',
+        westernNotes: 'EGB BBBB BB BB',
+        units: [
+          { lyric: '', sargam: 'GPN', western: 'EGB' },
+          { lyric: '', sargam: 'NNNN', western: 'BBBB' },
+          { lyric: '', sargam: 'NN NN', western: 'BB BB' }
+        ],
+        guidance: 'Reignite the energetic staccato theme with crisp "tu" tonguing on every Shuddha Ni.'
+      },
+      {
+        phraseNumber: 27,
+        lyric: 'Finale Reprise – Taar Sa Pulse',
+        sargamNotes: "GPS' S'S'S'S' S'S' S'S'",
+        westernNotes: "EGC' C'C'C'C' C'C' C'C'",
+        units: [
+          { lyric: '', sargam: "GPS'", western: "EGC'" },
+          { lyric: '', sargam: "S'S'S'S'", western: "C'C'C'C'" },
+          { lyric: '', sargam: "S'S' S'S'", western: "C'C' C'C'" }
+        ],
+        guidance: 'Match the intensity of Line 26 one step higher on Taar Sa (S\'), keeping your tone vibrant and centered.'
+      },
+      {
+        phraseNumber: 28,
+        lyric: 'Alternating Arpeggio Build 1',
+        sargamNotes: "GPN GPS' GPN GPS'",
+        westernNotes: "EGB EGC' EGB EGC'",
+        units: [
+          { lyric: '', sargam: "GPN GPS'", western: "EGB EGC'" },
+          { lyric: '', sargam: "GPN GPS'", western: "EGB EGC'" }
+        ],
+        guidance: 'Alternate briskly between Shuddha Ni (N) and Taar Sa (S\') with nimble left-hand finger lifts and steady breath momentum.'
+      },
+      {
+        phraseNumber: 29,
+        lyric: 'Alternating Arpeggio Build 2 – Taar Re Peak',
+        sargamNotes: "GPN GPS' GPN GPS' GPR'",
+        westernNotes: "EGB EGC' EGB EGC' EGD'",
+        units: [
+          { lyric: '', sargam: "GPN GPS'", western: "EGB EGC'" },
+          { lyric: '', sargam: "GPN GPS'", western: "EGB EGC'" },
+          { lyric: '', sargam: "GPR'", western: "EGD'" }
+        ],
+        guidance: 'Drive the final surge cleanly up to Taar Re (GPR\') to launch straight into the climactic descending taan.'
+      },
+      {
+        phraseNumber: 30,
+        lyric: 'Climactic Komal Ni Descending Taan',
+        sargamNotes: "M'M'G'R'S'nDP NS'R S'nDP  nDPMGR'S'",
+        westernNotes: "F'F'E'D'C'BbAG BC'D C'BbAG  BbAGFED'C'",
+        units: [
+          { lyric: '', sargam: "M'M'G'R'S'nDP", western: "F'F'E'D'C'BbAG" },
+          { lyric: '', sargam: "NS'R", western: "BC'D" },
+          { lyric: '', sargam: "S'nDP", western: "C'BbAG" },
+          { lyric: '', sargam: "nDPMGR'S'", western: "BbAGFED'C'" }
+        ],
+        guidance: 'Highlight the expressive Komal Ni (n / Bb) half-hole in each descending cascade—drill M\'M\'G\'R\'S\'nDP slowly with a metronome before taking it to full speed.'
+      },
+      {
+        phraseNumber: 31,
+        lyric: 'Closing Scale Flourish 1',
+        sargamNotes: 'RRS.N SRGMPDNS',
+        westernNotes: 'DDC.B CDEFGABC',
+        units: [
+          { lyric: '', sargam: 'RRS.N', western: 'DDC.B' },
+          { lyric: '', sargam: 'SRGMPDNS', western: 'CDEFGABC' }
+        ],
+        guidance: 'Snap cleanly through RRS.N and glide upward across the entire Bilawal saptak (SRGMPDNS) in one smooth breath.'
+      },
+      {
+        phraseNumber: 32,
+        lyric: 'Closing Scale Flourish 2',
+        sargamNotes: 'RRS.N SRGMPDNS',
+        westernNotes: 'DDC.B CDEFGABC',
+        units: [
+          { lyric: '', sargam: 'RRS.N', western: 'DDC.B' },
+          { lyric: '', sargam: 'SRGMPDNS', western: 'CDEFGABC' }
+        ],
+        guidance: 'Repeat the triumphant full-scale ascent with joyous, bright energy.'
+      },
+      {
+        phraseNumber: 33,
+        lyric: 'Final Devotional Cadence',
+        sargamNotes: 'RRS.NS',
+        westernNotes: 'DDC.BC',
+        units: [
+          { lyric: '', sargam: 'RRS.NS', western: 'DDC.BC' }
+        ],
+        guidance: 'Conclude cleanly and decisively on middle Sa (S), letting the final note resonate purely with the tanpura drone.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: 'SRP PDM GR GR GM GMG', lyric: 'Opening Devotional Theme – Part 1' },
+      { phraseNumber: 2, notes: "SR PDS'nDP MGR  GR GM GMG     (play PDS'nDP fast)", lyric: 'Opening Theme – Fast Flourish' },
+      { phraseNumber: 3, notes: 'S.NR RMGR S.N RSS .N.D.N.{.D}.P', lyric: 'Mandra Resolution with Grace Note' },
+      { phraseNumber: 4, notes: 'S.NR GRP MGR S.N RSS-', lyric: 'Opening Theme – Sa Cadence' },
+      { phraseNumber: 5, notes: '.P.NS .P.NS .P.NS .P.NS .P.P.NS       x2 times', lyric: 'Mandra Rolling Build-up 1' },
+      { phraseNumber: 6, notes: '.NSR .NSR .NSR .NSR .N.NSR', lyric: 'Mandra Rolling Build-up 2' },
+      { phraseNumber: 7, notes: '.NSR .NSR .NSR-', lyric: 'Mandra Rolling Cadence' },
+      { phraseNumber: 8, notes: '.P.NS SS  (use tonguing from this part "tuku" and "tu")', lyric: 'Tonguing Climb 1' },
+      { phraseNumber: 9, notes: '.NSR RR', lyric: 'Tonguing Climb 2' },
+      { phraseNumber: 10, notes: 'SRG GG', lyric: 'Tonguing Climb 3' },
+      { phraseNumber: 11, notes: 'RG PPP', lyric: 'Tonguing Climb 4' },
+      { phraseNumber: 12, notes: '.P.NS .P.NS', lyric: 'Paired Ripple 1' },
+      { phraseNumber: 13, notes: '.NSR .NSR', lyric: 'Paired Ripple 2' },
+      { phraseNumber: 14, notes: 'SRG SRG', lyric: 'Paired Ripple 3' },
+      { phraseNumber: 15, notes: 'RGP RGP', lyric: 'Paired Ripple 4' },
+      { phraseNumber: 16, notes: 'GPN NNNN NN NN  (use tonguing "tu")', lyric: 'Staccato Pulse – Ni' },
+      { phraseNumber: 17, notes: "GPS' S'S'S'S' S'S' S'S'", lyric: 'Staccato Pulse – Taar Sa' },
+      { phraseNumber: 18, notes: "PS'N R'R'   x2 times", lyric: 'Taar Saptak Hook 1' },
+      { phraseNumber: 19, notes: "R'G'R'M'G' G'G'G'G' MGRS.N", lyric: 'Taar Ga Cascade & Descent' },
+      { phraseNumber: 20, notes: "PS'N R'R'   x2 times", lyric: 'Taar Saptak Hook 2' },
+      { phraseNumber: 21, notes: "R'G'R'M'G' G'G' G'G' G'G'G'G'   (use tonguing \"tu\")", lyric: 'Taar Ga Staccato Climax' },
+      { phraseNumber: 22, notes: "M'M'G'R' S'N        x 4 times", lyric: 'Taar Ma Peak Motif' },
+      { phraseNumber: 23, notes: ".NS'R' S' .nDP .NDPMG'R'S'N MG'R'S'NDP", lyric: 'Virtuosic Full-Range Taan' },
+      { phraseNumber: 24, notes: 'PDNSRGMPDNSR   x2 times', lyric: 'Ascending Scale Taan' },
+      { phraseNumber: 25, notes: 'PGR GMGRSN RSS', lyric: 'Taan Resolution on Sa' },
+      { phraseNumber: 26, notes: 'GPN NNNN NN NN', lyric: 'Finale Reprise – Ni Pulse' },
+      { phraseNumber: 27, notes: "GPS' S'S'S'S' S'S' S'S'", lyric: 'Finale Reprise – Taar Sa Pulse' },
+      { phraseNumber: 28, notes: "GPN GPS' GPN GPS'", lyric: 'Alternating Arpeggio Build 1' },
+      { phraseNumber: 29, notes: "GPN GPS' GPN GPS' GPR'", lyric: 'Alternating Arpeggio Build 2' },
+      { phraseNumber: 30, notes: "M'M'G'R'S'nDP NS'R S'nDP  nDPMGR'S'", lyric: 'Climactic Komal Ni Taan' },
+      { phraseNumber: 31, notes: 'RRS.N SRGMPDNS', lyric: 'Closing Scale Flourish 1' },
+      { phraseNumber: 32, notes: 'RRS.N SRGMPDNS', lyric: 'Closing Scale Flourish 2' },
+      { phraseNumber: 33, notes: 'RRS.NS', lyric: 'Final Devotional Cadence' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: 'CDG GAF ED ED EF EFE', lyric: 'Opening Devotional Theme – Part 1' },
+      { phraseNumber: 2, notes: "CD GAC'BbAG FED  ED EF EFE     (play GAC'BbAG fast)", lyric: 'Opening Theme – Fast Flourish' },
+      { phraseNumber: 3, notes: 'C.BD DFED C.B DCC .B.A.B.{.A}.G', lyric: 'Mandra Resolution with Grace Note' },
+      { phraseNumber: 4, notes: 'C.BD EDG FED C.B DCC-', lyric: 'Opening Theme – Sa Cadence' },
+      { phraseNumber: 5, notes: '.G.BC .G.BC .G.BC .G.BC .G.G.BC       x2 times', lyric: 'Mandra Rolling Build-up 1' },
+      { phraseNumber: 6, notes: '.BCD .BCD .BCD .BCD .B.BCD', lyric: 'Mandra Rolling Build-up 2' },
+      { phraseNumber: 7, notes: '.BCD .BCD .BCD-', lyric: 'Mandra Rolling Cadence' },
+      { phraseNumber: 8, notes: '.G.BC CC  (use tonguing from this part "tuku" and "tu")', lyric: 'Tonguing Climb 1' },
+      { phraseNumber: 9, notes: '.BCD DD', lyric: 'Tonguing Climb 2' },
+      { phraseNumber: 10, notes: 'CDE EE', lyric: 'Tonguing Climb 3' },
+      { phraseNumber: 11, notes: 'DE GGG', lyric: 'Tonguing Climb 4' },
+      { phraseNumber: 12, notes: '.G.BC .G.BC', lyric: 'Paired Ripple 1' },
+      { phraseNumber: 13, notes: '.BCD .BCD', lyric: 'Paired Ripple 2' },
+      { phraseNumber: 14, notes: 'CDE CDE', lyric: 'Paired Ripple 3' },
+      { phraseNumber: 15, notes: 'DEG DEG', lyric: 'Paired Ripple 4' },
+      { phraseNumber: 16, notes: 'EGB BBBB BB BB  (use tonguing "tu")', lyric: 'Staccato Pulse – B' },
+      { phraseNumber: 17, notes: "EGC' C'C'C'C' C'C' C'C'", lyric: 'Staccato Pulse – High C' },
+      { phraseNumber: 18, notes: "GC'B D'D'   x2 times", lyric: 'High Octave Hook 1' },
+      { phraseNumber: 19, notes: "D'E'D'F'E' E'E'E'E' FEDC.B", lyric: 'High E Cascade & Descent' },
+      { phraseNumber: 20, notes: "GC'B D'D'   x2 times", lyric: 'High Octave Hook 2' },
+      { phraseNumber: 21, notes: "D'E'D'F'E' E'E' E'E' E'E'E'E'   (use tonguing \"tu\")", lyric: 'High E Staccato Climax' },
+      { phraseNumber: 22, notes: "F'F'E'D' C'B        x 4 times", lyric: 'High F Peak Motif' },
+      { phraseNumber: 23, notes: ".BC'D' C' .BbAG .BAGFE'D'C'B FE'D'C'BAG", lyric: 'Virtuosic Full-Range Run' },
+      { phraseNumber: 24, notes: 'GABCDEFGABCD   x2 times', lyric: 'Ascending Scale Run' },
+      { phraseNumber: 25, notes: 'GED EFEDCB DCC', lyric: 'Run Resolution on C' },
+      { phraseNumber: 26, notes: 'EGB BBBB BB BB', lyric: 'Finale Reprise – B Pulse' },
+      { phraseNumber: 27, notes: "EGC' C'C'C'C' C'C' C'C'", lyric: 'Finale Reprise – High C Pulse' },
+      { phraseNumber: 28, notes: "EGB EGC' EGB EGC'", lyric: 'Alternating Arpeggio Build 1' },
+      { phraseNumber: 29, notes: "EGB EGC' EGB EGC' EGD'", lyric: 'Alternating Arpeggio Build 2' },
+      { phraseNumber: 30, notes: "F'F'E'D'C'BbAG BC'D C'BbAG  BbAGFED'C'", lyric: 'Climactic Bb Descending Run' },
+      { phraseNumber: 31, notes: 'DDC.B CDEFGABC', lyric: 'Closing Scale Flourish 1' },
+      { phraseNumber: 32, notes: 'DDC.B CDEFGABC', lyric: 'Closing Scale Flourish 2' },
+      { phraseNumber: 33, notes: 'DDC.BC', lyric: 'Final Devotional Cadence' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Begin calmly on SRP PDM and keep the lyrical sway on GR GR GM GMG warm and legato.' },
+      { phraseNumber: 2, guidance: 'Play PDS\'nDP swiftly in one breath, hitting Komal Ni (n) cleanly on the descent.' },
+      { phraseNumber: 3, guidance: 'Relax airflow on the lower octave ending .N.D.N.{.D}.P so Mandra Pa speaks clearly.' },
+      { phraseNumber: 4, guidance: 'Glide down MGR S.N and hold the closing Sa (RSS-) steadily.' },
+      { phraseNumber: 5, guidance: 'Keep the rolling .P.NS waves smooth and even across both repeats.' },
+      { phraseNumber: 6, guidance: 'Maintain crisp finger lifts as the roll rises to .NSR.' },
+      { phraseNumber: 7, guidance: 'Hold the final .NSR- firmly to set up the tonguing section.' },
+      { phraseNumber: 8, guidance: 'Start "tuku" and "tu" tonguing cleanly on .P.NS SS.' },
+      { phraseNumber: 9, guidance: 'Articulate RR crisply right after the .NSR pickup.' },
+      { phraseNumber: 10, guidance: 'Keep SRG GG bright and rhythmically tight.' },
+      { phraseNumber: 11, guidance: 'Seal all six holes tightly for a resonant triple Pa punch (RG PPP).' },
+      { phraseNumber: 12, guidance: 'Keep .P.NS .P.NS light and agile.' },
+      { phraseNumber: 13, guidance: 'Step evenly through .NSR .NSR without rushing.' },
+      { phraseNumber: 14, guidance: 'Flow brightly across SRG SRG.' },
+      { phraseNumber: 15, guidance: 'Land cleanly on Pa in RGP RGP.' },
+      { phraseNumber: 16, guidance: 'Use crisp "tu" tonguing on NNNN NN NN after GPN.' },
+      { phraseNumber: 17, guidance: 'Tighten embouchure slightly for bright, clear Taar Sa repetitions.' },
+      { phraseNumber: 18, guidance: 'Play PS\'N R\'R\' cleanly twice with focused upper-octave breath.' },
+      { phraseNumber: 19, guidance: 'Focus lip aperture on R\'G\'R\'M\'G\' and cascade smoothly down MGRS.N.' },
+      { phraseNumber: 20, guidance: 'Repeat PS\'N R\'R\' twice with steady intonation.' },
+      { phraseNumber: 21, guidance: 'Keep "tu" tonguing crisp on G\'G\' G\'G\' G\'G\'G\'G\'.' },
+      { phraseNumber: 22, guidance: 'Keep Taar Ma (M\') focused and clear across all 4 repetitions of M\'M\'G\'R\' S\'N.' },
+      { phraseNumber: 23, guidance: 'Drill each cluster of the virtuosic taan slowly before linking them in one sweep.' },
+      { phraseNumber: 24, guidance: 'Keep Ma-to-Pa seamless in both repeats of PDNSRGMPDNSR.' },
+      { phraseNumber: 25, guidance: 'Resolve cleanly onto grounded middle Sa (RSS).' },
+      { phraseNumber: 26, guidance: 'Return to crisp "tu" tonguing on GPN NNNN NN NN.' },
+      { phraseNumber: 27, guidance: 'Deliver GPS\' S\'S\'S\'S\' S\'S\' S\'S\' with energized tone.' },
+      { phraseNumber: 28, guidance: 'Keep the alternating GPN GPS\' leaps nimble and clean.' },
+      { phraseNumber: 29, guidance: 'Climb cleanly into the Taar Re peak on GPR\'.' },
+      { phraseNumber: 30, guidance: 'Articulate Komal Ni (n) cleanly on every descending run in Line 30.' },
+      { phraseNumber: 31, guidance: 'Glide cleanly across SRGMPDNS in one breath.' },
+      { phraseNumber: 32, guidance: 'Repeat the full scale run with confident, uplifting momentum.' },
+      { phraseNumber: 33, guidance: 'Resolve decisively on RRS.NS.' }
+    ],
+    practiceMethod: [
+      'Master the lyrical opening (Lines 1–4) slowly at 75–85 BPM with a Tanpura drone in Sa-Pa, drilling the fast Komal Ni turn (PDS\'nDP) and the Mandra grace note (.N.D.N.{.D}.P) until they sound effortless.',
+      'Practice the lower-octave rolling build-up (Lines 5–7) with relaxed breath pressure so Mandra Pa (.P) never cracks up into middle Pa.',
+      'Isolate the "tuku" and "tu" tonguing sections (Lines 8–17 and 26–29) with our Online Flute Metronome starting at 80 BPM—keep your airstream continuous behind light, crisp tongue strokes.',
+      'Rehearse the high-octave Taar Ma (M\') phrases and virtuosic taans (Lines 18–25 and 30) in 4-note chunks at half tempo, using our Ma to Pa Transition Guide to keep PDNSRGMPDNSR seamless.',
+      'Assemble all sections smoothly from the serene devotional opening through the jubilant closing scale flourishes (Lines 31–33).'
+    ],
+    commonMistakes: [
+      'Overblowing Mandra Pa (.P) and Mandra Dha (.D) in Lines 3, 5, 8, and 12, causing the low notes to jump up an octave',
+      'Stopping airflow completely between tongued notes in Lines 8–17 and 21 instead of keeping steady diaphragm support behind light "tu" / "tuku" strokes',
+      'Playing Shuddha Ni (N) instead of Komal Ni (n / Bb) in the fast descending runs PDS\'nDP (Line 2), .nDP (Line 23), and M\'M\'G\'R\'S\'nDP (Line 30)',
+      'Forcing breath volume instead of narrowing the lip aperture on Taar Ga (G\') and Taar Ma (M\') in Lines 19–22 and 30, causing sharp or shrill high notes'
+    ],
+    usefulTools: [
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Ma to Pa Transition Guide', url: '/learn/ma-to-pa-transition-on-flute', viewKey: 'learn_ma_to_pa' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
+    ]
   }
 ];
 

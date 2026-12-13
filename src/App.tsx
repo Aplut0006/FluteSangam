@@ -105,6 +105,7 @@ const VandeMataramNotationView = lazyWithRetry(() => import('./components/VandeM
 const MohMohKeDhaageNotationView = lazyWithRetry(() => import('./components/MohMohKeDhaageNotationView').then(m => ({ default: m.MohMohKeDhaageNotationView })));
 const TwinkleTwinkleLittleStarNotationView = lazyWithRetry(() => import('./components/TwinkleTwinkleLittleStarNotationView').then(m => ({ default: m.TwinkleTwinkleLittleStarNotationView })));
 const HedwigsThemeNotationView = lazyWithRetry(() => import('./components/HedwigsThemeNotationView').then(m => ({ default: m.HedwigsThemeNotationView })));
+const KrishnaThemeOmgNotationView = lazyWithRetry(() => import('./components/KrishnaThemeOmgNotationView').then(m => ({ default: m.KrishnaThemeOmgNotationView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
@@ -265,6 +266,7 @@ export default function App() {
     if (cleanPath === '/notations/moh-moh-ke-dhaage-flute-notes') return 'notation_moh_moh_ke_dhaage';
     if (cleanPath === '/notations/twinkle-twinkle-little-star-flute-notes') return 'notation_twinkle_twinkle_little_star';
     if (cleanPath === '/notations/hedwigs-theme-flute-notes') return 'notation_hedwigs_theme';
+    if (cleanPath === '/notations/krishna-theme-flute-notes') return 'notation_krishna_theme';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
     
@@ -623,6 +625,10 @@ export default function App() {
       case 'notation_hedwigs_theme':
         title = "Hedwig's Theme Flute Notes | Harry Potter";
         description = "Learn Hedwig's Theme flute notes from Harry Potter with Sargam and Western notation. Play John Williams' iconic magical melody with octave markings and practical flute-playing tips.";
+        break;
+      case 'notation_krishna_theme':
+        title = 'Krishna Theme Flute Notes | OMG Movie';
+        description = 'Learn Krishna Theme flute notes from OMG (Oh My God!) with Sargam and Western notation. Play the beautiful flute melody composed by Meet Bros Anjjan, with octave markings and practical playing tips.';
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';
@@ -1665,6 +1671,8 @@ export default function App() {
                 handleViewChange('notation_twinkle_twinkle_little_star');
               } else if (slug === 'hedwigs-theme-flute-notes') {
                 handleViewChange('notation_hedwigs_theme');
+              } else if (slug === 'krishna-theme-flute-notes') {
+                handleViewChange('notation_krishna_theme');
               }
             }}
           />
@@ -1726,6 +1734,8 @@ export default function App() {
           <TwinkleTwinkleLittleStarNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_hedwigs_theme' ? (
           <HedwigsThemeNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_krishna_theme' ? (
+          <KrishnaThemeOmgNotationView onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (
           <MembersView 
             currentUser={currentUser} 

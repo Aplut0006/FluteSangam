@@ -88,6 +88,7 @@ import { VandeMataramNotationView } from '../components/VandeMataramNotationView
 import { MohMohKeDhaageNotationView } from '../components/MohMohKeDhaageNotationView';
 import { TwinkleTwinkleLittleStarNotationView } from '../components/TwinkleTwinkleLittleStarNotationView';
 import { HedwigsThemeNotationView } from '../components/HedwigsThemeNotationView';
+import { KrishnaThemeOmgNotationView } from '../components/KrishnaThemeOmgNotationView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
 import NotFoundView from '../components/NotFoundView';
@@ -3527,6 +3528,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-12-10T00:00:00Z',
             'dateModified': '2026-12-10T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/krishna-theme-flute-notes') {
+    const title = 'Krishna Theme Flute Notes | OMG Movie';
+    const description = 'Learn Krishna Theme flute notes from OMG (Oh My God!) with Sargam and Western notation. Play the beautiful flute melody composed by Meet Bros Anjjan, with octave markings and practical playing tips.';
+    const canonicalUrl = `${DOMAIN}/notations/krishna-theme-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: KrishnaThemeOmgNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Krishna Theme Flute Notes (OMG Movie)',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Krishna Theme Flute Notes – OMG Movie | Sargam & Western',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-12-13T00:00:00Z',
+            'dateModified': '2026-12-13T00:00:00Z'
           }
         ]
       }
