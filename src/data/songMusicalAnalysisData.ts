@@ -399,6 +399,19 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Dynamic Tempo Arc & Strategic Diaphragm Breathing',
     rhythmAndBreathArchitecture:
       'Shape the theme as a three-act musical journey: begin unhurried and meditative in Lines 1–4, gradually lock into an energized rhythmic groove across the Mandra rolls and tongued climbs (Lines 5–17), and unleash full celebratory vigor through the Taar Saptak climax and closing Bilawal scale flourishes (Lines 18–33). Plan quick, silent diaphragm inhalations before the fast runs in Lines 2, 23, 24, and 30 so every cascade lands squarely on beat.'
+  },
+  'kesariya-flute-notes': {
+    slug: 'kesariya-flute-notes',
+    heading: 'Pure Bilawal Melody, Mandra Control & Bansuri Analysis: Kesariya (Brahmastra)',
+    ragaAndScaleTitle: 'Pure Bilawal Thaat (C Major Scale) from Mandra Pa (.P) to Madhya Dha (D)',
+    ragaAndScaleContext:
+      'Composed by Pritam and sung by Arijit Singh for Brahmāstra (2022), Kesariya is crafted entirely from pure Shuddha swaras corresponding to Bilawal Thaat (C Major scale when played on a C Middle bansuri). Staying comfortably between Mandra Pa (.P) and Madhya Dha (D) without requiring any Taar Saptak notes or half-hole accidentals, it is an ideal beginner Bollywood melody—opening with a gentle descent into Mandra Dha (.D) and blooming into the unforgettable "Kesariya Tera Ishq Hai Piya" hook.',
+    ornamentationTitle: 'Smooth Mandra Descents, Pa-to-Ma Shifts & Vocal Legato',
+    ornamentationAndArticulation:
+      'The signature expressive highlight of Kesariya lies in its tender Mandra Saptak drops—such as easing slowly onto Mandra Dha (.D) at the end of Line 1 ("Koyi") and dipping cleanly from .P.D back up to Madhya Pa (PPG—) in Line 2 ("Kaise Tujhse"). Keep your airflow relaxed on the lower notes and hover your fingers closely above the tone holes throughout the pre-chorus ("Rabba Ne... Tijoriyan") so Pa-to-Shuddha-Ma shifts (PPM, PM G) remain velvety and connected.',
+    rhythmAndBreathTitle: 'Warm 4/4 Ballad Pulse & Phrase-Aligned Breathing',
+    rhythmAndBreathArchitecture:
+      'Kesariya moves with a relaxed, heartfelt 4/4 romantic pulse around 82–92 BPM. Allow the long sustained vowels ("Mujhko", "Tujhse", "Rabba Ne", "Hai Piya", and the closing "Manaun") to ring out with subtle diaphragm breath vibrato, and take calm, quiet inhalations between each couplet so the chorus hook ("Kesariya Tera Ishq Hai Piya") flows with warmth and lift.'
   }
 };
 

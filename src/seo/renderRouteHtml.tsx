@@ -89,6 +89,7 @@ import { MohMohKeDhaageNotationView } from '../components/MohMohKeDhaageNotation
 import { TwinkleTwinkleLittleStarNotationView } from '../components/TwinkleTwinkleLittleStarNotationView';
 import { HedwigsThemeNotationView } from '../components/HedwigsThemeNotationView';
 import { KrishnaThemeOmgNotationView } from '../components/KrishnaThemeOmgNotationView';
+import { KesariyaNotationView } from '../components/KesariyaNotationView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
 import NotFoundView from '../components/NotFoundView';
@@ -3593,6 +3594,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-12-13T00:00:00Z',
             'dateModified': '2026-12-13T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/kesariya-flute-notes') {
+    const title = 'Kesariya Flute Notes | Sargam & Western';
+    const description = "Learn Kesariya flute notes from Brahmastra with Sargam and Western notation. Play Arijit Singh's popular melody with octave markings and practical flute-playing tips.";
+    const canonicalUrl = `${DOMAIN}/notations/kesariya-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: KesariyaNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Kesariya Flute Notes',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Kesariya Flute Notes – Sargam & Western Notation',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-12-17T00:00:00Z',
+            'dateModified': '2026-12-17T00:00:00Z'
           }
         ]
       }

@@ -89,6 +89,7 @@ const ROUTE_MOD_DATES: Record<string, string> = {
   '/notations/twinkle-twinkle-little-star-flute-notes': '2026-12-07',
   '/notations/hedwigs-theme-flute-notes': '2026-12-10',
   '/notations/krishna-theme-flute-notes': '2026-12-13',
+  '/notations/kesariya-flute-notes': '2026-12-17',
   '/privacy-policy': '2026-09-18',
   '/terms-of-service': '2026-09-18',
   '/copyright-policy': '2026-10-02',

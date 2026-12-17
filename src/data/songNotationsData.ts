@@ -7158,6 +7158,249 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
     ]
+  },
+  {
+    id: 'kesariya-flute-notes',
+    slug: 'kesariya-flute-notes',
+    title: 'Kesariya Flute Notes',
+    category: 'Hindi/Bollywood',
+    movie: 'Brahmastra (2022)',
+    singer: 'Arijit Singh | Pritam',
+    type: 'Romantic Bollywood Chartbuster',
+    difficulty: 'Beginner',
+    suggestedFlute: 'C Middle',
+    startingSwar: 'Madhya Pa (P)',
+    highestSwar: 'Madhya Dha (D)',
+    mainChallenge: 'Expressive Mandra Dha (.D) descents, smooth Pa-to-Ma shifts (PPM, PM G), and flowing hook phrasing on "Kesariya Tera"',
+    practiceSpeed: '82 – 92 BPM (Warm, flowing romantic groove)',
+    notationFormats: 'Song Notation (Sargam & Western)',
+    description: "Learn Kesariya flute notes from Brahmastra with Sargam and Western notation. Play Arijit Singh's popular melody with octave markings and practical flute-playing tips.",
+    status: 'Song Notation',
+    publishedDate: '2026-12-17',
+    updatedDate: '2026-12-17',
+    canonicalUrl: 'https://flutesangam.com/notations/kesariya-flute-notes',
+    h1: 'Kesariya Flute Notes – Sargam & Western Notation',
+    metaTitle: 'Kesariya Flute Notes | Sargam & Western',
+    metaDescription: "Learn Kesariya flute notes from Brahmastra with Sargam and Western notation. Play Arijit Singh's popular melody with octave markings and practical flute-playing tips.",
+    intro: "Kesariya from Brahmāstra (2022), composed by Pritam and sung by Arijit Singh, is one of modern Bollywood’s most beloved romantic melodies—written entirely in pure Shuddha swaras (Bilawal Thaat / C Major scale) with no Taar Saptak notes, making it wonderfully approachable for beginners on bamboo flute (bansuri). Moving gracefully from Mandra Pa (.P) and Mandra Dha (.D) up to Madhya Dha (D), it blends soulful verse phrasing with the iconic, uplifting \"Kesariya Tera Ishq Hai Piya\" hook. Below you will find word-aligned Sargam and Western notes, octave markings, and practical flute-playing tips.",
+    quickInfo: {
+      difficulty: 'Beginner',
+      melodyType: 'Romantic Bollywood Chartbuster',
+      suggestedFlute: 'C Middle',
+      startingSwar: 'Madhya Pa (P)',
+      highestSwar: 'Madhya Dha (D)',
+      mainChallenge: 'Smooth Mandra (.P, .D, .N) control, Pa-to-Ma shifts, and legato hook phrasing',
+      practiceSpeed: '82 – 92 BPM (Warm, flowing romantic tempo)'
+    },
+    legend: [
+      { symbol: '.P, .D, .N', meaning: 'Lower octave notes (Mandra Saptak — dot before note; .P = .G, .D = .A, .N = .B)' },
+      { symbol: 'S R G M P D N', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A B)' },
+      { symbol: '— / -', meaning: 'Hold / sustain the preceding note smoothly' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Mujhko Itna Bataye Koyi (come to .D slowly)',
+        sargamNotes: 'PPG— MGR   RGM   GRS   .NS .D   (come to .D slowly)',
+        westernNotes: 'GGE— FED   DEF   EDC   .BC .A   (come to .A slowly)',
+        units: [
+          { lyric: 'Mujhko', sargam: 'PPG— MGR', western: 'GGE— FED' },
+          { lyric: 'Itna', sargam: 'RGM', western: 'DEF' },
+          { lyric: 'Bataye', sargam: 'GRS', western: 'EDC' },
+          { lyric: 'Koyi', sargam: '.NS .D', western: '.BC .A' }
+        ],
+        guidance: 'Hold Ga (G—) warmly inside "Mujhko", step down smoothly through RGM GRS, and relax your airflow as you ease slowly onto lower Mandra Dha (.D) on "Koyi".'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Kaise Tujhse Dil Na Lagaye Koyi',
+        sargamNotes: '.P.D   PPG— MGR   RGM   GRS   .NS .D',
+        westernNotes: '.G.A   GGE— FED   DEF   EDC   .BC .A',
+        units: [
+          { lyric: 'Kaise', sargam: '.P.D', western: '.G.A' },
+          { lyric: 'Tujhse', sargam: 'PPG— MGR', western: 'GGE— FED' },
+          { lyric: 'Dil Na', sargam: 'RGM', western: 'DEF' },
+          { lyric: 'Lagaye', sargam: 'GRS', western: 'EDC' },
+          { lyric: 'Koyi', sargam: '.NS .D', western: '.BC .A' }
+        ],
+        guidance: 'After soft low .P.D on "Kaise", rise cleanly up to Madhya Pa (PPG—) on "Tujhse" with steady breath support before gliding gently down through MGR and settling on .NS .D.'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Rabba Ne Tujhko Banane Mein',
+        sargamNotes: 'SRG—   PPM   GRS G',
+        westernNotes: 'CDE—   GGF   EDC E',
+        units: [
+          { lyric: 'Rabba Ne', sargam: 'SRG—', western: 'CDE—' },
+          { lyric: 'Tujhko', sargam: 'PPM', western: 'GGF' },
+          { lyric: 'Banane Mein', sargam: 'GRS G', western: 'EDC E' }
+        ],
+        guidance: 'Sustain Ga (SRG—) smoothly, keep the Pa-to-Shuddha-Ma drop on "Tujhko" (PPM) gentle and unbroken, and lift cleanly back onto Ga at the end of "Banane Mein".'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Kardi Hai Husn Ki Khaali Tijoriyan',
+        sargamNotes: 'PM G   RSG   PM   GRSR—',
+        westernNotes: 'GF E   DCE   GF   EDED—',
+        units: [
+          { lyric: 'Kardi Hai', sargam: 'PM G', western: 'GF E' },
+          { lyric: 'Husn Ki', sargam: 'RSG', western: 'DCE' },
+          { lyric: 'Khaali', sargam: 'PM', western: 'GF' },
+          { lyric: 'Tijoriyan', sargam: 'GRSR—', western: 'EDED—' }
+        ],
+        guidance: 'Connect PM G into RSG smoothly without rushing, and hold the closing Re (GRSR—) warmly to bridge naturally into "Kajal Ki".'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Kajal Ki Siyahi Se Likhi',
+        sargamNotes: 'SRG—   PM   GRSG-',
+        westernNotes: 'CDE—   GF   EDCE-',
+        units: [
+          { lyric: 'Kajal Ki', sargam: 'SRG—', western: 'CDE—' },
+          { lyric: 'Siyahi', sargam: 'PM', western: 'GF' },
+          { lyric: 'Se Likhi', sargam: 'GRSG-', western: 'EDCE-' }
+        ],
+        guidance: 'Echo the lyrical contour of Line 3 with clean finger transitions between Pa and Shuddha Ma (PM) before landing warmly on sustained Ga (GRSG-).'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Hai Tune Jaane',
+        sargamNotes: 'P   MG   RS',
+        westernNotes: 'G   FE   DC',
+        units: [
+          { lyric: 'Hai', sargam: 'P', western: 'G' },
+          { lyric: 'Tune', sargam: 'MG', western: 'FE' },
+          { lyric: 'Jaane', sargam: 'RS', western: 'DC' }
+        ],
+        guidance: 'Seal all six holes crisply for Pa on "Hai" and descend smoothly step by step through MG RS.'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'Kitno Ki Love Story’an',
+        sargamNotes: '.P.D SS   GG   GMGR S',
+        westernNotes: '.G.A CC   EE   EFED C',
+        units: [
+          { lyric: 'Kitno Ki', sargam: '.P.D SS', western: '.G.A CC' },
+          { lyric: 'Love', sargam: 'GG', western: 'EE' },
+          { lyric: 'Story’an', sargam: 'GMGR S', western: 'EFED C' }
+        ],
+        guidance: 'Rise cleanly from Mandra .P.D up to SS, articulate "Love" (GG) brightly, and roll through the playful turn GMGR S to launch into the chorus.'
+      },
+      {
+        phraseNumber: 8,
+        lyric: 'Kesariya Tera Ishq Hai Piya',
+        sargamNotes: 'S GR GR   S.N   PPP   DM— GR',
+        westernNotes: 'C ED ED   C.B   GGG   AF— ED',
+        units: [
+          { lyric: 'Kesariya', sargam: 'S GR GR', western: 'C ED ED' },
+          { lyric: 'Tera', sargam: 'S.N', western: 'C.B' },
+          { lyric: 'Ishq', sargam: 'PPP', western: 'GGG' },
+          { lyric: 'Hai Piya', sargam: 'DM— GR', western: 'AF— ED' }
+        ],
+        guidance: 'Play the signature hook "Kesariya" (S GR GR) with warm singing legato, dip lightly to S.N, articulate the three Pa beats on "Ishq" (PPP), and hold Ma (DM—) before gliding to GR.'
+      },
+      {
+        phraseNumber: 9,
+        lyric: 'Rang Jaaun Jo Main Hath Lagaun',
+        sargamNotes: 'RR   .NR   RR   .NRG   MGS',
+        westernNotes: 'DD   .BD   DD   .BDE   FEC',
+        units: [
+          { lyric: 'Rang', sargam: 'RR', western: 'DD' },
+          { lyric: 'Jaaun', sargam: '.NR', western: '.BD' },
+          { lyric: 'Jo Main', sargam: 'RR', western: 'DD' },
+          { lyric: 'Hath', sargam: '.NRG', western: '.BDE' },
+          { lyric: 'Lagaun', sargam: 'MGS', western: 'FEC' }
+        ],
+        guidance: 'Use feather-light single tonguing on the repeated Re notes (RR), dip cleanly into Mandra Ni (.NR / .NRG), and resolve smoothly through MGS.'
+      },
+      {
+        phraseNumber: 10,
+        lyric: 'Din Beete Saara Teri Fikr Mein',
+        sargamNotes: 'S GR GR   S.N   PP   PDM— GR',
+        westernNotes: 'C ED ED   C.B   GG   GAF— ED',
+        units: [
+          { lyric: 'Din Beete', sargam: 'S GR GR', western: 'C ED ED' },
+          { lyric: 'Saara', sargam: 'S.N', western: 'C.B' },
+          { lyric: 'Teri', sargam: 'PP', western: 'GG' },
+          { lyric: 'Fikr Mein', sargam: 'PDM— GR', western: 'GAF— ED' }
+        ],
+        guidance: 'Mirror Line 8 cleanly, moving from PP into the expressive arc PDM— GR with steady breath support.'
+      },
+      {
+        phraseNumber: 11,
+        lyric: 'Rain Saari Teri Khair Manaun',
+        sargamNotes: 'RR   .NR   RR   .NRG   MGS—',
+        westernNotes: 'DD   .BD   DD   .BDE   FEC—',
+        units: [
+          { lyric: 'Rain', sargam: 'RR', western: 'DD' },
+          { lyric: 'Saari', sargam: '.NR', western: '.BD' },
+          { lyric: 'Teri', sargam: 'RR', western: 'DD' },
+          { lyric: 'Khair', sargam: '.NRG', western: '.BDE' },
+          { lyric: 'Manaun', sargam: 'MGS—', western: 'FEC—' }
+        ],
+        guidance: 'Conclude the chorus cleanly through .NRG and let the closing Sa (MGS—) resonate warmly with gentle vibrato.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: 'PPG— MGR   RGM   GRS   .NS .D       (come to .D slowly)', lyric: 'Mujhko Itna Bataye Koyi' },
+      { phraseNumber: 2, notes: '.P.D   PPG— MGR   RGM   GRS   .NS .D', lyric: 'Kaise Tujhse Dil Na Lagaye Koyi' },
+      { phraseNumber: 3, notes: 'SRG—   PPM   GRS G', lyric: 'Rabba Ne Tujhko Banane Mein' },
+      { phraseNumber: 4, notes: 'PM G   RSG   PM   GRSR—', lyric: 'Kardi Hai Husn Ki Khaali Tijoriyan' },
+      { phraseNumber: 5, notes: 'SRG—   PM   GRSG-', lyric: 'Kajal Ki Siyahi Se Likhi' },
+      { phraseNumber: 6, notes: 'P   MG   RS', lyric: 'Hai Tune Jaane' },
+      { phraseNumber: 7, notes: '.P.D SS   GG   GMGR S', lyric: 'Kitno Ki Love Story’an' },
+      { phraseNumber: 8, notes: 'S GR GR   S.N   PPP   DM— GR', lyric: 'Kesariya Tera Ishq Hai Piya' },
+      { phraseNumber: 9, notes: 'RR   .NR   RR   .NRG   MGS', lyric: 'Rang Jaaun Jo Main Hath Lagaun' },
+      { phraseNumber: 10, notes: 'S GR GR   S.N   PP   PDM— GR', lyric: 'Din Beete Saara Teri Fikr Mein' },
+      { phraseNumber: 11, notes: 'RR   .NR   RR   .NRG   MGS—', lyric: 'Rain Saari Teri Khair Manaun' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: 'GGE— FED   DEF   EDC   .BC .A       (come to .A slowly)', lyric: 'Mujhko Itna Bataye Koyi' },
+      { phraseNumber: 2, notes: '.G.A   GGE— FED   DEF   EDC   .BC .A', lyric: 'Kaise Tujhse Dil Na Lagaye Koyi' },
+      { phraseNumber: 3, notes: 'CDE—   GGF   EDC E', lyric: 'Rabba Ne Tujhko Banane Mein' },
+      { phraseNumber: 4, notes: 'GF E   DCE   GF   EDED—', lyric: 'Kardi Hai Husn Ki Khaali Tijoriyan' },
+      { phraseNumber: 5, notes: 'CDE—   GF   EDCE-', lyric: 'Kajal Ki Siyahi Se Likhi' },
+      { phraseNumber: 6, notes: 'G   FE   DC', lyric: 'Hai Tune Jaane' },
+      { phraseNumber: 7, notes: '.G.A CC   EE   EFED C', lyric: 'Kitno Ki Love Story’an' },
+      { phraseNumber: 8, notes: 'C ED ED   C.B   GGG   AF— ED', lyric: 'Kesariya Tera Ishq Hai Piya' },
+      { phraseNumber: 9, notes: 'DD   .BD   DD   .BDE   FEC', lyric: 'Rang Jaaun Jo Main Hath Lagaun' },
+      { phraseNumber: 10, notes: 'C ED ED   C.B   GG   GAF— ED', lyric: 'Din Beete Saara Teri Fikr Mein' },
+      { phraseNumber: 11, notes: 'DD   .BD   DD   .BDE   FEC—', lyric: 'Rain Saari Teri Khair Manaun' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Hold PPG— warmly and ease slowly onto Mandra Dha (.D) at the end of "Koyi".' },
+      { phraseNumber: 2, guidance: 'After low .P.D, seal all six holes cleanly for Madhya Pa (PPG—) before gliding down to .NS .D.' },
+      { phraseNumber: 3, guidance: 'Keep SRG— steady and make the Pa-to-Ma transition on "Tujhko" (PPM) completely smooth.' },
+      { phraseNumber: 4, guidance: 'Link PM G RSG PM cleanly and sustain the closing Re on GRSR—.' },
+      { phraseNumber: 5, guidance: 'Deliver SRG— PM GRSG- smoothly with even finger lifts.' },
+      { phraseNumber: 6, guidance: 'Descend cleanly across P MG RS in one breath.' },
+      { phraseNumber: 7, guidance: 'Rise smoothly from .P.D SS through GG into the quick GMGR S turn.' },
+      { phraseNumber: 8, guidance: 'Sing the "Kesariya" hook through S GR GR S.N PPP DM— GR with warm, steady breath.' },
+      { phraseNumber: 9, guidance: 'Articulate RR lightly and keep the Mandra Ni dips (.NR, .NRG) crisp before MGS.' },
+      { phraseNumber: 10, guidance: 'Repeat the hook smoothly with balanced breath across PP PDM— GR.' },
+      { phraseNumber: 11, guidance: 'Resolve peacefully on sustained Sa (MGS—).' }
+    ],
+    practiceMethod: [
+      'Practice the pure Shuddha swaras from Mandra Pa (.P) up to Madhya Dha (D) with our Online Tanpura Drone in C Major so your bansuri tone stays centered across both lower and middle octaves.',
+      'Isolate Lines 1 and 2 slowly at 65–72 BPM: relax your breath gently as you descend onto Mandra Dha (.D) and Mandra Pa (.P), then seal all six holes cleanly together for PPG—.',
+      'Drill the Pa-to-Shuddha-Ma movements in Lines 3–6 (PPM, PM G, P MG) using our Ma to Pa Transition Guide so your finger drops stay smooth and leak-free.',
+      'Rehearse the chorus hook (Lines 8–11) slowly with our Online Flute Metronome at 75 BPM, focusing on clean Mandra Ni dips (S.N, .NR, .NRG) before bringing it up to 85–90 BPM.',
+      'Connect the mukhda, pre-chorus ("Rabba Ne... Love Story\'an"), and chorus ("Kesariya Tera...") smoothly in a single expressive flow.'
+    ],
+    commonMistakes: [
+      'Blowing too hard when rising from low .P.D to Madhya Pa (PPG—) in Line 2 ("Kaise Tujhse"), causing Pa to crack into the higher octave',
+      'Rushing the slow descent onto Mandra Dha (.D) at the end of Line 1 ("Bataye Koyi") instead of letting .NS .D settle gently',
+      'Leaking air on the bottom three finger holes when sealing Pa (P) in Lines 2, 3, 6, 8, and 10, making PPG— or PPP sound weak',
+      'Playing Tivra Ma (M^) instead of Shuddha Ma (M / F) in "Tujhko" (PPM), "Kardi Hai" (PM G), and "Hai Piya" (DM— GR)'
+    ],
+    usefulTools: [
+      { name: 'Ma to Pa Transition Guide', url: '/learn/ma-to-pa-transition-on-flute', viewKey: 'learn_ma_to_pa' },
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
+    ]
   }
 ];
 

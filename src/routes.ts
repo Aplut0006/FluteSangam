@@ -75,6 +75,7 @@ export const VIEW_URLS: Record<string, string> = {
   'notation_twinkle_twinkle_little_star': '/notations/twinkle-twinkle-little-star-flute-notes',
   'notation_hedwigs_theme': '/notations/hedwigs-theme-flute-notes',
   'notation_krishna_theme': '/notations/krishna-theme-flute-notes',
+  'notation_kesariya': '/notations/kesariya-flute-notes',
   'privacy_policy': '/privacy-policy',
   'terms_of_service': '/terms-of-service',
   'copyright_policy': '/copyright-policy',
