@@ -211,30 +211,38 @@
       }
     </style>
 
-    <!-- Deferred Non-Critical Google Analytics -->
+    <!-- Deferred Non-Critical Analytics (Google Analytics & Microsoft Clarity) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-X3ZN371N8X');
 
+      window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments);};
+
       (function() {
-        var gaLoaded = false;
-        var loadGA = function() {
-          if (gaLoaded) return;
-          gaLoaded = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-X3ZN371N8X';
-          document.head.appendChild(s);
+        var analyticsLoaded = false;
+        var loadAnalytics = function() {
+          if (analyticsLoaded) return;
+          analyticsLoaded = true;
+
+          var gaScript = document.createElement('script');
+          gaScript.async = true;
+          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-X3ZN371N8X';
+          document.head.appendChild(gaScript);
+
+          var clarityScript = document.createElement('script');
+          clarityScript.async = true;
+          clarityScript.src = 'https://www.clarity.ms/tag/zuwibdlhcb';
+          document.head.appendChild(clarityScript);
         };
-        ['touchstart', 'scroll', 'mousemove', 'click'].forEach(function(ev) {
-          window.addEventListener(ev, loadGA, { once: true, passive: true });
+        ['touchstart', 'scroll', 'mousemove', 'click', 'keydown'].forEach(function(ev) {
+          window.addEventListener(ev, loadAnalytics, { once: true, passive: true });
         });
         if ('requestIdleCallback' in window) {
-          requestIdleCallback(function() { setTimeout(loadGA, 3500); });
+          requestIdleCallback(function() { setTimeout(loadAnalytics, 2500); });
         } else {
-          window.addEventListener('load', function() { setTimeout(loadGA, 3500); });
+          window.addEventListener('load', function() { setTimeout(loadAnalytics, 2500); });
         }
       })();
     </script>

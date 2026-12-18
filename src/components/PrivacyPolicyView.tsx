@@ -134,7 +134,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               <li>To display your member profile and attribute your recitals, posts, comments, and song notation requests.</li>
               <li>To facilitate private messaging between registered community members.</li>
               <li>To deliver essential transactional notices (such as password reset requests or reply notifications).</li>
-              <li>To analyze aggregated usage metrics (via Google Analytics) to improve our educational guides, tools, and user experience.</li>
+              <li>To analyze aggregated usage metrics (via Google Analytics and Microsoft Clarity) to improve our educational guides, tools, and user experience.</li>
               <li>To detect, prevent, and address technical errors, fraudulent activity, or violations of our Terms of Service.</li>
             </ul>
           </section>
@@ -167,7 +167,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-1">
                 <h4 className="font-bold text-emerald-900 text-xs sm:text-sm">Analytical Cookies</h4>
                 <p className="text-[11px] sm:text-xs text-gray-600">
-                  Set by Google Analytics to collect information about how visitors use FluteSangam, such as page views and interactions.
+                  Set by Google Analytics and Microsoft Clarity to understand how visitors interact with FluteSangam, including page views, scroll depth, and usability patterns.
                 </p>
               </div>
 
@@ -184,17 +184,17 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
             </p>
           </section>
 
-          {/* Section 6: Google Analytics */}
+          {/* Section 6: Google Analytics & Microsoft Clarity */}
           <section className="space-y-3">
             <div className="flex items-center gap-2.5 text-bamboo-900 font-display font-bold text-lg sm:text-xl border-b border-bamboo-100 pb-2">
               <BarChart3 className="w-5 h-5 text-bamboo-600 shrink-0" />
-              <h2>Google Analytics</h2>
+              <h2>Google Analytics &amp; Microsoft Clarity</h2>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Google Analytics uses cookies and similar technologies to collect information about how visitors use FluteSangam, such as page views, interactions, browser information, and approximate geographic information.
+              Google Analytics uses cookies and similar technologies to collect information about how visitors use FluteSangam, such as page views, interactions, browser information, and approximate geographic information. Information collected is processed by Google to generate aggregate reports for platform maintenance, with IP anonymization enabled by default. You can opt out of Google Analytics tracking by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="font-bold underline text-bamboo-900 hover:text-amber-700">Google Analytics Opt-out Browser Add-on</a>.
             </p>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Information collected is processed by Google to generate aggregate reports for platform maintenance. IP anonymization is enabled by default. You can opt out of Google Analytics tracking by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="font-bold underline text-bamboo-900 hover:text-amber-700">Google Analytics Opt-out Browser Add-on</a>.
+              We also partner with <strong>Microsoft Clarity</strong> to capture how you use and interact with FluteSangam through behavioral metrics, heatmaps, and masked session replays so we can improve lesson readability and interactive tool usability. Website usage data is captured using first- and third-party cookies and other tracking technologies, while sensitive authentication forms, contact inputs, and private direct messages are masked. For more information about how Microsoft collects and uses your data, visit the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="font-bold underline text-bamboo-900 hover:text-amber-700">Microsoft Privacy Statement</a>.
             </p>
           </section>
 
@@ -394,7 +394,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
           {/* Section 19: Last Updated */}
           <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2 font-medium">
             <span>FluteSangam • Official Privacy Policy</span>
-            <span>Last Updated: August 8, 2026</span>
+            <span>Last Updated: December 18, 2026</span>
           </div>
 
         </div>

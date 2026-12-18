@@ -204,7 +204,7 @@ export default function ContactUsView({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6" data-clarity-mask="true">
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="contact-name-input" className="block text-xs font-bold text-bamboo-950 uppercase tracking-wider mb-2">

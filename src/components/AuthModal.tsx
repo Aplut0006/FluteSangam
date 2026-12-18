@@ -374,6 +374,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
         className="w-full max-w-md bg-white border border-bamboo-100 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-6.5rem)] sm:max-h-[92vh] my-auto"
         id="auth-modal-card"
+        data-clarity-mask="true"
       >
         {/* Header decoration */}
         <div className="bg-gradient-to-r from-bamboo-700 to-bamboo-600 px-6 py-6 text-white relative shrink-0">

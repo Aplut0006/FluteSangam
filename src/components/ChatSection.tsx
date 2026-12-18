@@ -336,7 +336,7 @@ export default function ChatSection({
   };
 
   return (
-    <div className="bg-white/70 backdrop-blur-md rounded-3xl border border-bamboo-100/60 overflow-hidden shadow-sm h-[72vh] flex flex-col md:flex-row" id="chat-dashboard-container">
+    <div className="bg-white/70 backdrop-blur-md rounded-3xl border border-bamboo-100/60 overflow-hidden shadow-sm h-[72vh] flex flex-col md:flex-row" id="chat-dashboard-container" data-clarity-mask="true">
       
       {/* Left Chat Contacts / Threads Column */}
       <div className={`w-full md:w-80 border-r border-gray-100 flex flex-col h-full shrink-0 ${activeChatId ? 'hidden md:flex' : 'flex'}`} id="chat-sidebar-list">
