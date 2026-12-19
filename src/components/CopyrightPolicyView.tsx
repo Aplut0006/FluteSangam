@@ -84,7 +84,7 @@ export const CopyrightPolicyView: React.FC<CopyrightPolicyViewProps> = ({
             Respecting intellectual property rights, educational transcription guidelines, and our streamlined infringement review procedure.
           </p>
           <div className="mt-4 pt-4 border-t border-bamboo-700/60 text-xs text-amber-300/90 font-medium">
-            <strong>Last updated:</strong> October 2, 2026
+            <strong>Last updated:</strong> December 19, 2026
           </div>
         </div>
 
@@ -213,6 +213,9 @@ export const CopyrightPolicyView: React.FC<CopyrightPolicyViewProps> = ({
             </p>
             <p>
               The underlying musical composition, song, lyrics, recording, and other third-party material referenced on this page remain the property of their respective copyright owners.
+            </p>
+            <p>
+              Paid downloadable PDFs and practice workbooks purchased from FluteSangam (such as the <em>100 Bansuri Alankars PDF</em>) are licensed strictly for the buyer&apos;s individual personal practice and home printing only. They may not be shared, forwarded, uploaded publicly, resold, sublicensed, or redistributed in whole or in part.
             </p>
             <p>
               If you would like to reproduce or republish FluteSangam&apos;s original instructional material, please contact us for permission.

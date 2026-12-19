@@ -571,6 +571,13 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
               <p className="text-[11px] text-gray-600 text-center leading-relaxed">
                 Secured by <strong>Razorpay</strong> &bull; {pricing.paymentMethodsNote}
               </p>
+              <p className="text-[10px] text-gray-500 text-center leading-relaxed -mt-2">
+                By purchasing, you agree to our{' '}
+                <Link to="/terms-of-service" className="underline hover:text-bamboo-900 font-medium">Terms</Link>,{' '}
+                <Link to="/terms-of-service#refund-policy" className="underline hover:text-bamboo-900 font-medium">No-Refund Policy</Link>{' '}
+                (final once sent), and{' '}
+                <Link to="/privacy-policy" className="underline hover:text-bamboo-900 font-medium">Privacy Policy</Link>.
+              </p>
             </div>
           </div>
         </div>

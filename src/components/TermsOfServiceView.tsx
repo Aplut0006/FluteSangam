@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { 
   FileText, ShieldAlert, Users, Music, Scale, Mail, ArrowLeft, 
   CheckCircle2, Lock, Radio, Cookie, Eye, Compass, Copyright, 
-  BookOpen, Link2, Ban, RefreshCw, HelpCircle, Mic
+  BookOpen, Link2, Ban, RefreshCw, HelpCircle, Mic, CreditCard, RotateCcw
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -17,6 +17,14 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
   onBackToCommunity 
 }) => {
   React.useEffect(() => {
+    const hash = window.location.hash?.replace('#', '');
+    if (hash) {
+      const target = document.getElementById(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -68,7 +76,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
             Terms of Service
           </h1>
           <p className="text-bamboo-200 text-xs sm:text-sm max-w-2xl leading-relaxed">
-            Please review these terms governing your use of FluteSangam, community accounts, interactive tools, and learning resources.
+            Please review these terms governing your use of FluteSangam, community accounts, interactive tools, learning resources, and digital product purchases.
           </p>
         </div>
 
@@ -82,7 +90,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
               <div>
                 <h2 className="font-bold font-display text-amber-950 text-base sm:text-lg">Acceptance of Terms</h2>
                 <p className="text-xs sm:text-sm leading-relaxed mt-1 text-amber-900">
-                  By accessing or using <strong>FluteSangam</strong>, creating a community account, or utilizing our learning tools, you agree to comply with and be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not access or use the platform.
+                  By accessing or using <strong>FluteSangam</strong>, creating a community account, utilizing our learning tools, or purchasing digital products from our store, you agree to comply with and be bound by these Terms of Service and our Privacy Policy. If you do not agree to these terms, please do not access or use the platform.
                 </p>
               </div>
             </div>
@@ -95,7 +103,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
               <h2>Platform Mission</h2>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              FluteSangam is a free educational platform dedicated to Indian classical Bansuri and flute enthusiasts worldwide. Our mission is to provide accessible step-by-step beginner guides, raga references, alankar generators, interactive practice tools, and a supportive community space for flute learners and artists of all skill levels.
+              FluteSangam is primarily a free educational platform dedicated to Indian classical Bansuri and flute enthusiasts worldwide. Our mission is to provide accessible step-by-step beginner guides, raga references, alankar generators, interactive practice tools, and a supportive community space for flute learners and artists of all skill levels, alongside optional one-time paid digital practice resources (such as downloadable PDF workbooks).
             </p>
           </section>
 
@@ -187,17 +195,72 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
             </p>
           </section>
 
-          {/* Section 9: Cookies, Analytics & Advertising */}
+          {/* Section 9: Digital Products, Payments & Delivery */}
+          <section id="digital-products-payments" className="space-y-3 scroll-mt-24">
+            <div className="flex items-center gap-2.5 text-bamboo-900 font-display font-bold text-lg sm:text-xl border-b border-bamboo-100 pb-2">
+              <CreditCard className="w-5 h-5 text-bamboo-600 shrink-0" />
+              <h2>Digital Products, Payments &amp; Delivery</h2>
+            </div>
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              FluteSangam offers optional one-time paid digital products (such as the <em>100 Bansuri Alankars PDF</em>). No subscription is required. By placing an order through our store, you agree to the following purchase terms:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-gray-600 pl-2">
+              <li>
+                <strong>Regional Pricing &amp; Currency:</strong> Prices are displayed based on your approximate country detected via Cloudflare edge routing—currently <strong>₹99 INR</strong> for customers in India and <strong>$4.99 USD</strong> for customers outside India (subject to any foreign-exchange fees or taxes charged by your card issuer or bank). The final payable amount and currency are confirmed at checkout before you authorize payment.
+              </li>
+              <li>
+                <strong>Payment Processing (Razorpay):</strong> All payments are processed securely by <strong>Razorpay</strong> (supporting UPI, debit/credit cards, NetBanking, wallets, and eligible international cards). Payment orders and confirmations are verified server-side. FluteSangam never receives or stores your raw card numbers, CVVs, banking passwords, or UPI PINs.
+              </li>
+              <li>
+                <strong>Automated Email Delivery:</strong> Upon successful payment verification, your purchased PDF is automatically emailed to the address you entered at checkout via our transactional email provider, <strong>Brevo</strong> (sent from <code className="bg-gray-100 px-1 py-0.5 rounded text-[11px]">orders@flutesangam.com</code>). Please verify your email address carefully before completing payment, and check your Spam or Promotions folder if the email does not arrive within a few minutes.
+              </li>
+              <li>
+                <strong>Personal-Use License:</strong> All paid PDFs and digital workbooks are licensed solely for your personal learning, practice, and personal home printing. You may <strong>not</strong> share, forward, resell, sublicense, upload publicly, or redistribute any purchased digital file (in whole or in part) without prior written permission from FluteSangam.
+              </li>
+            </ul>
+          </section>
+
+          {/* Section 10: Cancellation & Refund Policy */}
+          <section id="refund-policy" className="space-y-3 scroll-mt-24">
+            <div className="flex items-center gap-2.5 text-bamboo-900 font-display font-bold text-lg sm:text-xl border-b border-bamboo-100 pb-2">
+              <RotateCcw className="w-5 h-5 text-bamboo-600 shrink-0" />
+              <h2>Cancellation &amp; Refund Policy</h2>
+            </div>
+            <div className="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 sm:p-5 space-y-2 text-xs sm:text-sm text-rose-950">
+              <p className="font-bold text-rose-900">
+                No Cancellation &amp; No Refunds Once Delivered
+              </p>
+              <p className="text-gray-700 leading-relaxed">
+                Because downloadable PDF workbooks are digital goods delivered immediately by email, <strong>all sales are final once the PDF has been sent to your email address</strong>. Once delivered, an order cannot be cancelled, returned, or refunded for change of mind, accidental purchase, or failure to read the preview pages before buying. We encourage you to inspect the free sample preview pages on the product page before completing your purchase.
+              </p>
+            </div>
+            <p className="text-xs sm:text-sm text-gray-600 font-semibold pt-1">
+              Exceptions &amp; Delivery Support:
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-gray-600 pl-2">
+              <li>
+                <strong>Payment Deducted but Email Not Received:</strong> If your payment succeeded and you have not received the PDF within 5 minutes (including after checking your Spam/Promotions folder), or if you entered a typo in your email address, please email <a href="mailto:flutesangam@gmail.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">flutesangam@gmail.com</a> with your <strong>Razorpay Payment ID</strong>. Once verified, we will resend your PDF promptly at no additional cost.
+              </li>
+              <li>
+                <strong>Duplicate Charges:</strong> If you were accidentally charged more than once for the same single order due to a payment or network error, contact us with both Razorpay Payment IDs. Verified duplicate charges will be refunded.
+              </li>
+              <li>
+                <strong>Refund Processing Timeline:</strong> Where a refund is approved (such as a verified duplicate charge or a successful payment where we are unable to deliver the purchased PDF), the refund is initiated through Razorpay back to your original payment method and typically reflects within <strong>5–7 business days</strong> depending on your bank or card issuer.
+              </li>
+            </ul>
+          </section>
+
+          {/* Section 11: Cookies, Analytics & Advertising */}
           <section className="space-y-3">
             <div className="flex items-center gap-2.5 text-bamboo-900 font-display font-bold text-lg sm:text-xl border-b border-bamboo-100 pb-2">
               <Cookie className="w-5 h-5 text-bamboo-600 shrink-0" />
               <h2>Cookies, Analytics & Advertising</h2>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              FluteSangam utilizes cookies, local storage, Google Analytics, and third-party advertising services (such as Google AdSense) to support the free educational platform:
+              FluteSangam utilizes cookies, local storage, Google Analytics, Microsoft Clarity, and third-party advertising services (such as Google AdSense) to operate and improve the platform:
             </p>
             <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-600 pl-2">
-              <li><strong>Cookies & Analytics:</strong> Used to maintain login sessions, store user preferences, and collect aggregated analytics via Google Analytics to help us understand usage patterns.</li>
+              <li><strong>Cookies &amp; Analytics:</strong> Used to maintain login sessions, store user preferences, and collect aggregated analytics via Google Analytics and masked usability insights via Microsoft Clarity (with sensitive auth, checkout, contact, and private messaging inputs masked).</li>
               <li><strong>Third-Party Advertisements:</strong> Advertisements on FluteSangam may be served by Google AdSense and other third-party advertising networks. These providers may use cookies and similar technologies to deliver, personalize, measure, and improve advertisements, subject to applicable privacy choices and consent requirements. Users may manage or opt out of personalized advertising through Google's advertising settings or other available industry opt-out tools, where applicable.</li>
             </ul>
           </section>
@@ -264,12 +327,12 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
               <h2>Contact & Administration Support</h2>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              If you have any questions regarding these Terms of Service, copyright notices, or account administration, please contact us at:
+              If you have any questions regarding these Terms of Service, digital PDF order delivery (please include your Razorpay Payment ID), copyright notices, or account administration, please contact us at:
             </p>
             <div className="mt-2 bg-bamboo-50/80 border border-bamboo-200/80 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <p className="font-bold text-bamboo-900 text-sm">FluteSangam Administration</p>
-                <p className="text-xs text-gray-600">Primary support contact for terms and account inquiries</p>
+                <p className="text-xs text-gray-600">Primary support contact for terms, order delivery, and account inquiries</p>
               </div>
               <a 
                 href="mailto:flutesangam@gmail.com"
@@ -284,7 +347,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
           {/* Section 16: Last Updated */}
           <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2 font-medium">
             <span>FluteSangam • Official Terms of Service</span>
-            <span>Last Updated: August 8, 2026</span>
+            <span>Last Updated: December 19, 2026</span>
           </div>
 
         </div>

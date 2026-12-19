@@ -87,7 +87,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               </div>
             </div>
             <div className="bg-white/90 border border-amber-300/80 rounded-xl p-3.5 text-xs text-amber-950 font-medium space-y-2">
-              <p><strong>App Scope:</strong> FluteSangam is a free learning platform providing classical raga guides, sargam exercises, interactive flute tools, and a social community space for flute players worldwide.</p>
+              <p><strong>App Scope:</strong> FluteSangam is primarily a free learning platform providing classical raga guides, sargam exercises, interactive flute tools, and a social community space for flute players worldwide, alongside optional one-time paid digital learning resources (such as downloadable PDF practice workbooks).</p>
               <p><strong>Key Principles:</strong> Transparent data collection, strict browser-only audio handling, secure authentication, and full user control over community accounts.</p>
             </div>
           </section>
@@ -112,6 +112,9 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
                 <strong>Direct Messaging:</strong> Private messages and shared media sent directly between community members within the platform.
               </li>
               <li>
+                <strong>Digital Purchase &amp; Order Data:</strong> When you purchase a digital product (such as the <em>100 Bansuri Alankars PDF</em>), we receive your email address for PDF delivery, optional name, Razorpay Order ID and Payment ID, payment status, purchase amount, currency, and an approximate country code (derived from Cloudflare&apos;s <code className="bg-gray-100 px-1 py-0.5 rounded text-[11px]">cf-ipcountry</code> header solely to show INR or USD pricing). <strong>We do not collect, view, or store your card numbers, CVVs, banking passwords, or UPI PINs</strong>—all payment credentials are handled directly by Razorpay.
+              </li>
+              <li>
                 <strong>Technical & Server Log Data:</strong> IP address, browser type, device type, operating system, pages viewed, time spent, and referral headers collected for security auditing and performance monitoring.
               </li>
               <li>
@@ -133,7 +136,8 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               <li>To register, authenticate, and maintain your member account via Firebase Auth.</li>
               <li>To display your member profile and attribute your recitals, posts, comments, and song notation requests.</li>
               <li>To facilitate private messaging between registered community members.</li>
-              <li>To deliver essential transactional notices (such as password reset requests or reply notifications).</li>
+              <li>To verify payments, fulfill and email purchased digital PDF products, and assist with order delivery or billing support inquiries.</li>
+              <li>To deliver essential transactional notices (such as password reset requests, order receipts, or reply notifications).</li>
               <li>To analyze aggregated usage metrics (via Google Analytics and Microsoft Clarity) to improve our educational guides, tools, and user experience.</li>
               <li>To detect, prevent, and address technical errors, fraudulent activity, or violations of our Terms of Service.</li>
             </ul>
@@ -194,7 +198,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               Google Analytics uses cookies and similar technologies to collect information about how visitors use FluteSangam, such as page views, interactions, browser information, and approximate geographic information. Information collected is processed by Google to generate aggregate reports for platform maintenance, with IP anonymization enabled by default. You can opt out of Google Analytics tracking by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="font-bold underline text-bamboo-900 hover:text-amber-700">Google Analytics Opt-out Browser Add-on</a>.
             </p>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              We also partner with <strong>Microsoft Clarity</strong> to capture how you use and interact with FluteSangam through behavioral metrics, heatmaps, and masked session replays so we can improve lesson readability and interactive tool usability. Website usage data is captured using first- and third-party cookies and other tracking technologies, while sensitive authentication forms, contact inputs, and private direct messages are masked. For more information about how Microsoft collects and uses your data, visit the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="font-bold underline text-bamboo-900 hover:text-amber-700">Microsoft Privacy Statement</a>.
+              We also partner with <strong>Microsoft Clarity</strong> to capture how you use and interact with FluteSangam through behavioral metrics, heatmaps, and masked session replays so we can improve lesson readability and interactive tool usability. Website usage data is captured using first- and third-party cookies and other tracking technologies, while sensitive authentication forms, checkout inputs, contact inputs, and private direct messages are masked. For more information about how Microsoft collects and uses your data, visit the <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="font-bold underline text-bamboo-900 hover:text-amber-700">Microsoft Privacy Statement</a>.
             </p>
           </section>
 
@@ -234,10 +238,27 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               <h2>Firebase & Third-Party Services</h2>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              FluteSangam is hosted on Google Cloud infrastructure and utilizes <strong>Google Firebase</strong> (Firebase Authentication and Cloud Firestore Database) to securely store user credentials, member profiles, public posts, comments, direct messages, and song notation requests.
+              FluteSangam relies on trusted third-party infrastructure providers to operate the website, community platform, and digital store:
             </p>
+            <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-gray-600 pl-2">
+              <li>
+                <strong>Google Firebase:</strong> Provides Firebase Authentication and Cloud Firestore Database to securely manage user credentials, member profiles, public posts, comments, direct messages, and song notation requests, protected by Firebase Security Rules.
+              </li>
+              <li>
+                <strong>Razorpay (Payments):</strong> Processes one-time digital store payments (UPI, cards, NetBanking, wallets, and supported international cards). Payment details are transmitted directly to Razorpay over encrypted connections. Please review the <a href="https://razorpay.com/privacy/" target="_blank" rel="noopener noreferrer" className="font-bold underline text-bamboo-900 hover:text-amber-700">Razorpay Privacy Policy</a> for how Razorpay handles payment data.
+              </li>
+              <li>
+                <strong>Supabase Storage:</strong> Hosts purchased digital PDF files in a private, access-restricted storage bucket accessed strictly server-side during order fulfillment.
+              </li>
+              <li>
+                <strong>Brevo (Email Delivery):</strong> Sends automated transactional emails containing your purchased PDF attachment from <code className="bg-gray-100 px-1 py-0.5 rounded text-[11px]">orders@flutesangam.com</code> (with reply-to support at <a href="mailto:flutesangam@gmail.com" className="font-bold underline text-bamboo-900 hover:text-amber-700">flutesangam@gmail.com</a>).
+              </li>
+              <li>
+                <strong>Cloudflare (Hosting &amp; Edge Pricing):</strong> Delivers our website and serverless API routes globally, and provides the approximate country code (<code className="bg-gray-100 px-1 py-0.5 rounded text-[11px]">cf-ipcountry</code>) used solely to display regional INR or USD store pricing. We do not collect or store precise GPS location.
+              </li>
+            </ul>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Firebase Security Rules are used to restrict database access and help prevent unauthorized users from accessing or modifying protected information. Third-party APIs (such as YouTube or Soundcloud embedded players for recital links) operate under their respective privacy policies.
+              Third-party embedded players (such as YouTube or SoundCloud for recital links) operate under their own respective privacy policies.
             </p>
           </section>
 
@@ -279,7 +300,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               <h2>Data Security</h2>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              We take reasonable technical and organizational measures to protect your personal information from unauthorized access, loss, misuse, alteration, or disclosure. All network traffic between your browser and our platform is encrypted using HTTPS/TLS protocols, and database access is managed through Firebase Security Rules.
+              We take reasonable technical and organizational measures to protect your personal information from unauthorized access, loss, misuse, alteration, or disclosure. All network traffic between your browser and our platform is encrypted using HTTPS/TLS protocols, database access is managed through Firebase Security Rules, paid digital PDF files are kept in private server-side storage, and payment confirmations are verified using cryptographic HMAC-SHA256 signatures via Razorpay.
             </p>
           </section>
 
@@ -295,6 +316,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
             <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-600 pl-2">
               <li><strong>Account & Profile Data:</strong> Retained for as long as your account remains active.</li>
               <li><strong>User-Generated Content:</strong> Forum posts, comments, and recitals are retained until deleted by you or removed by moderators.</li>
+              <li><strong>Purchase &amp; Order Records:</strong> Retained as reasonably necessary for order fulfillment, email delivery troubleshooting, customer support, accounting, and applicable tax or legal obligations.</li>
               <li><strong>Server Logs:</strong> Technical logs may be retained for a limited period as reasonably necessary for security, troubleshooting, performance monitoring, and legal obligations.</li>
               <li><strong>Local Storage:</strong> Preference data remains in your browser until cleared manually or via browser cache cleanup.</li>
             </ul>
@@ -394,7 +416,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
           {/* Section 19: Last Updated */}
           <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2 font-medium">
             <span>FluteSangam • Official Privacy Policy</span>
-            <span>Last Updated: December 18, 2026</span>
+            <span>Last Updated: December 19, 2026</span>
           </div>
 
         </div>
