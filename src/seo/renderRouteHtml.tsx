@@ -90,6 +90,7 @@ import { TwinkleTwinkleLittleStarNotationView } from '../components/TwinkleTwink
 import { HedwigsThemeNotationView } from '../components/HedwigsThemeNotationView';
 import { KrishnaThemeOmgNotationView } from '../components/KrishnaThemeOmgNotationView';
 import { KesariyaNotationView } from '../components/KesariyaNotationView';
+import { AlankarsStoreView } from '../components/AlankarsStoreView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
 import NotFoundView from '../components/NotFoundView';
@@ -290,7 +291,8 @@ const AD_EXCLUDED_ROUTES = [
   '/privacy',
   '/terms-of-service',
   '/terms',
-  '/copyright-policy'
+  '/copyright-policy',
+  '/store'
 ];
 
 export function isAdExcludedRoute(routePath: string, is404?: boolean, robots?: string): boolean {
@@ -3594,6 +3596,58 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-12-13T00:00:00Z',
             'dateModified': '2026-12-13T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/store/100_alankars-pdf') {
+    const title = '100 Bansuri Alankars PDF | FluteSangam';
+    const description = 'Download 100 Bansuri Alankars PDF (20 pages, 60 Beginner + 40 Intermediate), with 6-hole fingering chart, curriculum roadmap, riyaz tips, and 30-day practice log.';
+    const canonicalUrl = `${DOMAIN}/store/100_alankars-pdf`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: AlankarsStoreView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': DOMAIN },
+              { '@type': 'ListItem', 'position': 2, 'name': 'Alankars', 'item': `${DOMAIN}/learn/alankaras` },
+              { '@type': 'ListItem', 'position': 3, 'name': '100 Bansuri Alankars PDF', 'item': canonicalUrl }
+            ]
+          },
+          {
+            '@type': 'Product',
+            '@id': `${canonicalUrl}#product`,
+            'name': '100 Bansuri Alankars PDF (FluteSangam)',
+            'description': description,
+            'image': `${DOMAIN}/assets/store/alankars-preview/page-1.png`,
+            'brand': { '@type': 'Brand', 'name': 'FluteSangam' },
+            'offers': [
+              {
+                '@type': 'Offer',
+                'url': canonicalUrl,
+                'priceCurrency': 'INR',
+                'price': '99',
+                'eligibleRegion': { '@type': 'Country', 'name': 'IN' },
+                'availability': 'https://schema.org/InStock'
+              },
+              {
+                '@type': 'Offer',
+                'url': canonicalUrl,
+                'priceCurrency': 'USD',
+                'price': '4.99',
+                'availability': 'https://schema.org/InStock'
+              }
+            ]
           }
         ]
       }

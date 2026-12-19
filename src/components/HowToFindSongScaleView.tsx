@@ -829,7 +829,7 @@ export const HowToFindSongScaleView: React.FC<HowToFindSongScaleViewProps> = ({ 
               <li><strong>Confirm Harmony:</strong> You notice underlying guitar/tanpura chords: <strong>G, C, D, and Em</strong>.</li>
             </ol>
             <div className="p-4 bg-amber-900/40 rounded-2xl border border-amber-500/30 text-amber-200 font-bold text-sm">
-              ✨ Conclusion: The song is definitively in G Major!
+              Conclusion: The song is definitively in G Major!
             </div>
             <p className="text-stone-400 text-xs italic">
               Notice: You did not rely on just one single note—you synthesized <em>Tonal center + melody + scale + harmony + resolution</em>.

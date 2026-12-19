@@ -107,6 +107,7 @@ const TwinkleTwinkleLittleStarNotationView = lazyWithRetry(() => import('./compo
 const HedwigsThemeNotationView = lazyWithRetry(() => import('./components/HedwigsThemeNotationView').then(m => ({ default: m.HedwigsThemeNotationView })));
 const KrishnaThemeOmgNotationView = lazyWithRetry(() => import('./components/KrishnaThemeOmgNotationView').then(m => ({ default: m.KrishnaThemeOmgNotationView })));
 const KesariyaNotationView = lazyWithRetry(() => import('./components/KesariyaNotationView').then(m => ({ default: m.KesariyaNotationView })));
+const AlankarsStoreView = lazyWithRetry(() => import('./components/AlankarsStoreView').then(m => ({ default: m.AlankarsStoreView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
@@ -269,6 +270,7 @@ export default function App() {
     if (cleanPath === '/notations/hedwigs-theme-flute-notes') return 'notation_hedwigs_theme';
     if (cleanPath === '/notations/krishna-theme-flute-notes') return 'notation_krishna_theme';
     if (cleanPath === '/notations/kesariya-flute-notes') return 'notation_kesariya';
+    if (cleanPath === '/store/100_alankars-pdf') return 'store_alankars_pdf';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
     
@@ -635,6 +637,10 @@ export default function App() {
       case 'notation_kesariya':
         title = 'Kesariya Flute Notes | Sargam & Western';
         description = "Learn Kesariya flute notes from Brahmastra with Sargam and Western notation. Play Arijit Singh's popular melody with octave markings and practical flute-playing tips.";
+        break;
+      case 'store_alankars_pdf':
+        title = '100 Bansuri Alankars PDF | FluteSangam';
+        description = 'Download 100 Bansuri Alankars PDF (20 pages, 60 Beginner + 40 Intermediate), with 6-hole fingering chart, curriculum roadmap, riyaz tips, and 30-day practice log.';
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';
@@ -1751,6 +1757,8 @@ export default function App() {
           <KrishnaThemeOmgNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_kesariya' ? (
           <KesariyaNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'store_alankars_pdf' ? (
+          <AlankarsStoreView currentUser={currentUser} onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (
           <MembersView 
             currentUser={currentUser} 

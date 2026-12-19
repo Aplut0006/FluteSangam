@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import Metronome from './Metronome';
 import AboutAuthorSection from './AboutAuthorSection';
+import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 import { AppView } from '../types';
 
 interface LearnAlankarasViewProps {
@@ -1445,6 +1446,11 @@ export default function LearnAlankarasView({ initialLevel, viewMode, onViewChang
             </div>
           </div>
 
+          <AlankarsPdfPromoCard
+            onViewChange={onViewChange}
+            contextLabel="100 Alankars PDF"
+          />
+
           {/* LEVEL SELECTOR CARDS (3 Tiers Summary) */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -1960,6 +1966,18 @@ export default function LearnAlankarasView({ initialLevel, viewMode, onViewChang
               </div>
             </div>
           </div>
+
+          {(selectedLevel === 'Beginner' || selectedLevel === 'Intermediate') && (
+            <AlankarsPdfPromoCard
+              onViewChange={onViewChange}
+              contextLabel={
+                selectedLevel === 'Beginner'
+                  ? '60 Beginner + 40 Intermediate PDF'
+                  : '40 Intermediate + 60 Beginner PDF'
+              }
+              compact
+            />
+          )}
 
           {/* Difficulty Level Switcher Tabs */}
           <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-bamboo-200 space-y-4">

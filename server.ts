@@ -20,6 +20,83 @@ async function startServer() {
     res.json({ status: "ok" });
   });
 
+  app.get("/api/razorpay/pricing", async (req, res) => {
+    try {
+      const { onRequestGet } = await import("./functions/api/razorpay/pricing");
+      const headers = new Headers();
+      if (req.headers["cf-ipcountry"]) {
+        headers.set("cf-ipcountry", String(req.headers["cf-ipcountry"]));
+      }
+      const query = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
+      const request = new Request(`http://localhost:${PORT}/api/razorpay/pricing${query}`, {
+        method: "GET",
+        headers,
+      });
+      const response = await onRequestGet({ request, env: process.env });
+      const text = await response.text();
+      res.status(response.status).type("application/json").send(text);
+    } catch {
+      res.status(500).json({ currency: "INR", amount: 9900, displayPrice: "₹99", receiptLabel: "₹99 INR", country: null });
+    }
+  });
+
+  app.post("/api/razorpay/create-order", async (req, res) => {
+    try {
+      const { onRequestPost } = await import("./functions/api/razorpay/create-order");
+      const headers = new Headers({ "content-type": "application/json" });
+      if (req.headers["cf-ipcountry"]) {
+        headers.set("cf-ipcountry", String(req.headers["cf-ipcountry"]));
+      }
+      const request = new Request(`http://localhost:${PORT}/api/razorpay/create-order`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(req.body || {}),
+      });
+      const response = await onRequestPost({ request, env: process.env });
+      const text = await response.text();
+      res.status(response.status).type("application/json").send(text);
+    } catch {
+      res.status(500).json({ success: false, error: "Internal server error" });
+    }
+  });
+
+  app.post("/api/razorpay/verify", async (req, res) => {
+    try {
+      const { onRequestPost } = await import("./functions/api/razorpay/verify");
+      const request = new Request(`http://localhost:${PORT}/api/razorpay/verify`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(req.body || {}),
+      });
+      const response = await onRequestPost({ request, env: process.env });
+      const text = await response.text();
+      res.status(response.status).type("application/json").send(text);
+    } catch {
+      res.status(500).json({ success: false, error: "Internal server error" });
+    }
+  });
+
+  app.post("/api/razorpay/webhook", express.raw({ type: "application/json" }), async (req, res) => {
+    try {
+      const { onRequestPost } = await import("./functions/api/razorpay/webhook");
+      const rawBody = Buffer.isBuffer(req.body) ? req.body.toString("utf8") : JSON.stringify(req.body || {});
+      const sig = String(req.headers["x-razorpay-signature"] || "");
+      const request = new Request(`http://localhost:${PORT}/api/razorpay/webhook`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-razorpay-signature": sig,
+        },
+        body: rawBody,
+      });
+      const response = await onRequestPost({ request, env: process.env });
+      const text = await response.text();
+      res.status(response.status).type("application/json").send(text);
+    } catch {
+      res.status(500).json({ ok: false, error: "Internal server error" });
+    }
+  });
+
   app.post("/api/request-song", (req, res) => {
     try {
       const { movieName, songName, description, email, name } = req.body || {};

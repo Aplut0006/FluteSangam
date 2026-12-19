@@ -15,6 +15,7 @@ export const VIEW_URLS: Record<string, string> = {
   'learn_common_mistakes': '/learn/common-flute-mistakes',
   'learn_ma_to_pa': '/learn/ma-to-pa-transition-on-flute',
   'alankar_generator': '/alankar-generator',
+  'store_alankars_pdf': '/store/100_alankars-pdf',
   'learn_raagas': '/learn/raagas',
   'raga_bhoopali': '/learn/raga-bhoopali',
   'raga_durga': '/learn/raga-durga',

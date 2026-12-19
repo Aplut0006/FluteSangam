@@ -379,7 +379,7 @@ export default function LearnChooseFluteView({ onBackToLearn, onViewChange }: Le
                 Every person's hands are different. Finger length, palm size, flexibility, and physical comfort all play an important role in choosing the right flute. If a recommended flute feels difficult to hold or cover properly, it's perfectly fine to choose another scale (such as E Bass or B Base) that suits your hands better.
               </p>
               <p className="text-xs sm:text-sm font-bold text-bamboo-900 pt-1">
-                ✨ Remember: The best flute is the one that allows you to play comfortably and enjoy your practice session every day.
+                Remember: The best flute is the one that allows you to play comfortably and enjoy your practice session every day.
               </p>
             </section>
 

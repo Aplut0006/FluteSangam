@@ -15,6 +15,7 @@ import {
 import { Link } from 'react-router-dom';
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
+import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 import { PUBLISHED_SONG_NOTATIONS } from '../data/songNotationsData';
 
 const REQUEST_SONG_SUBJECT = "Requesting Song Notation for:";
@@ -132,6 +133,12 @@ export const SongNotationsLibraryView: React.FC<SongNotationsLibraryViewProps> =
             </span>
           </div>
         </header>
+
+        <AlankarsPdfPromoCard
+          onViewChange={onViewChange}
+          contextLabel="Riyaz Workbook PDF"
+          compact
+        />
 
         {/* 3. Search Bar & Category Filter */}
         <section aria-label="Filter and search song notations" className="bg-white rounded-2xl p-3.5 sm:p-5 border border-amber-200/80 shadow-xs space-y-3 sm:space-y-4">
