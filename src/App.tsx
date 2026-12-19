@@ -11,6 +11,7 @@ import { lazyWithRetry } from './lib/lazyWithRetry';
 import ErrorBoundary from './components/ErrorBoundary';
 
 // Core Eagerly Loaded Layout Components
+import AlankarsOfferTopBanner from './components/AlankarsOfferTopBanner';
 import Navbar from './components/Navbar';
 import PostCard from './components/PostCard';
 import MobileBottomNav from './components/MobileBottomNav';
@@ -1460,6 +1461,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#fdfbf7] via-[#fff4e6] to-[#fdebd0] pb-24 md:pb-0" id="flutesangam-app-container">
+      {/* Top Animated Alankars Offer Banner */}
+      <AlankarsOfferTopBanner
+        currentView={currentView}
+        onViewChange={(view) => handleViewChange(view)}
+      />
+
       {/* Navbar Component */}
       <Navbar 
         currentUser={currentUser} 

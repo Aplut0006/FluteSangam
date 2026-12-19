@@ -134,3 +134,45 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(234, 88, 12, 0.45);
 }
+
+/* Top announcement banner animations */
+@keyframes offer-shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(350%) skewX(-18deg);
+  }
+}
+
+@keyframes offer-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.offer-banner-shimmer {
+  animation: offer-shimmer 4.5s ease-in-out infinite;
+}
+
+.offer-banner-marquee {
+  display: flex;
+  width: max-content;
+  animation: offer-marquee 18s linear infinite;
+}
+
+.offer-banner-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-banner-shimmer,
+  .offer-banner-marquee {
+    animation: none;
+  }
+}
+
