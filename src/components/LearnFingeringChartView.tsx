@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Volume2, RotateCcw, Info, Music, ChevronRight, BookOpen, CheckCircle2, ArrowLeft, Radio, Wind, CircleDot } from 'lucide-react';
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
+import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 
 interface LearnFingeringChartViewProps {
   onViewChange?: (view: AppView) => void;
@@ -422,6 +423,11 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
         </div>
       </div>
 
+      <AlankarsPdfPromoCard
+        onViewChange={onViewChange}
+        contextLabel="100 Alankars PDF"
+        compact
+      />
 
       {/* 1. STEP 1: Select Flute Scale */}
       <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xs border border-bamboo-100 space-y-3 sm:space-y-4">
