@@ -7401,6 +7401,199 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
     ]
+  },
+  {
+    id: 'jeene-laga-hoon-flute-notes',
+    slug: 'jeene-laga-hoon-flute-notes',
+    title: 'Jeene Laga Hoon Flute Notes',
+    category: 'Hindi/Bollywood',
+    movie: 'Ramaiya Vastavaiya (2013)',
+    singer: 'Atif Aslam & Shreya Ghoshal | Sachin-Jigar',
+    type: 'Romantic Bollywood Melody',
+    difficulty: 'Beginner',
+    suggestedFlute: 'A Middle / A Bass',
+    startingSwar: 'Madhya Re (R)',
+    highestSwar: 'Madhya Dha (D)',
+    mainChallenge: 'Smooth Mandra Dha (.D) and Mandra Ni (.N) dips, expressive Pa-to-Ma phrasing on the chorus (GD PM G), and steady breath during the humming outro loop',
+    practiceSpeed: '78 – 88 BPM (Warm, gentle romantic groove)',
+    notationFormats: 'Song Notation (Sargam & Western)',
+    description: "Learn Jeene Laga Hoon flute notes from Ramaiya Vastavaiya with Sargam and Western notation. Play Atif Aslam and Shreya Ghoshal's romantic melody with octave markings and practical flute-playing tips.",
+    status: 'Song Notation',
+    publishedDate: '2026-12-20',
+    updatedDate: '2026-12-20',
+    canonicalUrl: 'https://flutesangam.com/notations/jeene-laga-hoon-flute-notes',
+    h1: 'Jeene Laga Hoon Flute Notes – Sargam & Western Notation',
+    metaTitle: 'Jeene Laga Hoon Flute Notes | Sargam & Western',
+    metaDescription: "Learn Jeene Laga Hoon flute notes from Ramaiya Vastavaiya with Sargam and Western notation. Play Atif Aslam and Shreya Ghoshal's romantic melody with octave markings and practical flute-playing tips.",
+    intro: "Jeene Laga Hoon from Ramaiya Vastavaiya (2013), composed by Sachin-Jigar and sung by Atif Aslam and Shreya Ghoshal, is one of Bollywood's sweetest romantic ballads—perfect for playing on an A Middle or A Bass bansuri. Using pure Shuddha swaras from Mandra Pa (.P) and Mandra Dha (.D) up to Madhya Dha (D), it pairs tender, intimate verse lines with the soaring \"Jeene Laga Hoon\" chorus and a dreamy humming refrain. Below you will find word-aligned Sargam and Western notes, octave markings, and practical flute-playing tips.",
+    quickInfo: {
+      difficulty: 'Beginner',
+      melodyType: 'Romantic Bollywood Melody',
+      suggestedFlute: 'A Middle / A Bass',
+      startingSwar: 'Madhya Re (R)',
+      highestSwar: 'Madhya Dha (D)',
+      mainChallenge: 'Smooth Mandra (.P, .D, .N) dips, singing chorus legato (GD PM G), and steady humming refrain timing',
+      practiceSpeed: '78 – 88 BPM (Gentle romantic tempo)'
+    },
+    legend: [
+      { symbol: '.P, .D, .N', meaning: 'Lower octave notes (Mandra Saptak — dot before note; .P = .G, .D = .A, .N = .B)' },
+      { symbol: 'S R G M P D N', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A B)' },
+      { symbol: '—', meaning: 'Hold / sustain the preceding note smoothly' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Main Mera Dil Aur Tum Ho Yahaan',
+        sargamNotes: 'R   .DR   G   RG   M—   G   RG',
+        westernNotes: 'D   .AD   E   DE   F—   E   DE',
+        units: [
+          { lyric: 'Main', sargam: 'R', western: 'D' },
+          { lyric: 'Mera', sargam: '.DR', western: '.AD' },
+          { lyric: 'Dil', sargam: 'G', western: 'E' },
+          { lyric: 'Aur', sargam: 'RG', western: 'DE' },
+          { lyric: 'Tum', sargam: 'M—', western: 'F—' },
+          { lyric: 'Ho', sargam: 'G', western: 'E' },
+          { lyric: 'Yahaan', sargam: 'RG', western: 'DE' }
+        ],
+        guidance: 'Start softly on Re (R), dip smoothly into Mandra Dha (.D) before lifting cleanly back to Re on "Mera", and sustain Shuddha Ma (M—) warmly on "Tum".'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Phir Kyun Ho Palkein Jhukayein Wahan',
+        sargamNotes: 'R   .DR   G— R   GM—   GRR',
+        westernNotes: 'D   .AD   E— D   EF—   EDD',
+        units: [
+          { lyric: 'Phir', sargam: 'R', western: 'D' },
+          { lyric: 'Kyun Ho', sargam: '.DR', western: '.AD' },
+          { lyric: 'Palkein', sargam: 'G— R', western: 'E— D' },
+          { lyric: 'Jhukayein', sargam: 'GM—', western: 'EF—' },
+          { lyric: 'Wahan', sargam: 'GRR', western: 'EDD' }
+        ],
+        guidance: 'Keep the .DR leap gentle without extra air pressure, hold Ga (G—) smoothly before stepping to Re on "Palkein", and taper off softly on the double Re (GRR) at "Wahan".'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Tum Sa Haseen Pehle Dekha Nahin',
+        sargamNotes: 'R   .D   RG   RG   M—   G   RG',
+        westernNotes: 'D   .A   DE   DE   F—   E   DE',
+        units: [
+          { lyric: 'Tum', sargam: 'R', western: 'D' },
+          { lyric: 'Sa', sargam: '.D', western: '.A' },
+          { lyric: 'Haseen', sargam: 'RG', western: 'DE' },
+          { lyric: 'Pehle', sargam: 'RG', western: 'DE' },
+          { lyric: 'Dekha', sargam: 'M—', western: 'F—' },
+          { lyric: 'Nahin', sargam: 'G RG', western: 'E DE' }
+        ],
+        guidance: 'Echo Line 1 with an intimate tone, letting .D settle lightly on "Sa" before flowing smoothly up into RG and sustaining M— on "Dekha".'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Tum Isse Pehle The Jane Kahaan...',
+        sargamNotes: 'R   .DR   G—   RG   M—   G   RRG—',
+        westernNotes: 'D   .AD   E—   DE   F—   E   DDE—',
+        units: [
+          { lyric: 'Tum', sargam: 'R', western: 'D' },
+          { lyric: 'Isse', sargam: '.DR', western: '.AD' },
+          { lyric: 'Pehle', sargam: 'G—', western: 'E—' },
+          { lyric: 'The', sargam: 'RG', western: 'DE' },
+          { lyric: 'Jane', sargam: 'M—', western: 'F—' },
+          { lyric: 'Kahaan...', sargam: 'G RRG—', western: 'E DDE—' }
+        ],
+        guidance: 'Hold G— steadily on "Pehle", keep Shuddha Ma (M—) soft and pure, and let the final sustained Ga (RRG—) ring warmly before the chorus enters.'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Jeene Laga Hoon Pehle Se Zyada',
+        sargamNotes: 'GD   PM   G   GGD   P   MG',
+        westernNotes: 'EA   GF   E   EEA   G   FE',
+        units: [
+          { lyric: 'Jeene', sargam: 'GD', western: 'EA' },
+          { lyric: 'Laga', sargam: 'PM', western: 'GF' },
+          { lyric: 'Hoon', sargam: 'G', western: 'E' },
+          { lyric: 'Pehle', sargam: 'GGD', western: 'EEA' },
+          { lyric: 'Se', sargam: 'P', western: 'G' },
+          { lyric: 'Zyada', sargam: 'MG', western: 'FE' }
+        ],
+        guidance: 'Open up your airflow slightly as you jump from Ga to Madhya Dha (GD) on "Jeene", and keep the Pa-to-Shuddha-Ma (PM) descent velvety smooth.'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Pehle Se Zyada Tum Pe Marne Laga... aa',
+        sargamNotes: 'GGD   P   MG   GM   RGRM   GRS—   .N   R.D',
+        westernNotes: 'EEA   G   FE   EF   DEDF   EDC—   .B   D.A',
+        units: [
+          { lyric: 'Pehle', sargam: 'GGD', western: 'EEA' },
+          { lyric: 'Se', sargam: 'P', western: 'G' },
+          { lyric: 'Zyada', sargam: 'MG', western: 'FE' },
+          { lyric: 'Tum Pe', sargam: 'GM', western: 'EF' },
+          { lyric: 'Marne', sargam: 'RGRM', western: 'DEDF' },
+          { lyric: 'Laga... aa', sargam: 'GRS— .N R.D', western: 'EDC— .B D.A' }
+        ],
+        guidance: 'Practice the rolling phrase GM RGRM GRS— slowly first for even fingers, hold Sa (GRS—) cleanly, then relax onto .N R.D to glide into the humming refrain.'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'm mm m m m mm m m m mm m m m m— o oo o oo (play this line 2 times)',
+        sargamNotes: '.D   .NS .N   .P   .D   .NS .N   .P   .D   .NS .N   .P   .D   R— .N   .D   .NS .N   .P.D   (×2)',
+        westernNotes: '.A   .BC .B   .G   .A   .BC .B   .G   .A   .BC .B   .G   .A   D— .B   .A   .BC .B   .G.A   (×2)',
+        units: [
+          { lyric: 'm mm m m', sargam: '.D .NS .N .P', western: '.A .BC .B .G' },
+          { lyric: 'm mm m m', sargam: '.D .NS .N .P', western: '.A .BC .B .G' },
+          { lyric: 'm mm m m', sargam: '.D .NS .N .P', western: '.A .BC .B .G' },
+          { lyric: 'm m—', sargam: '.D R— .N', western: '.A D— .B' },
+          { lyric: 'o oo o oo', sargam: '.D .NS .N .P.D', western: '.A .BC .B .G.A' }
+        ],
+        guidance: 'Repeat this line 2 times in a gentle, lullaby-like flow. Seal all holes cleanly on low .P and .D with soft, warm breath so the Mandra octave never breaks.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: 'R .DR G RG M— G RG', lyric: 'Main Mera Dil Aur Tum Ho Yahaan' },
+      { phraseNumber: 2, notes: 'R .DR G— R GM— GRR', lyric: 'Phir Kyun Ho Palkein Jhukayein Wahan' },
+      { phraseNumber: 3, notes: 'R .D RG RG M— G RG', lyric: 'Tum Sa Haseen Pehle Dekha Nahin' },
+      { phraseNumber: 4, notes: 'R .DR G— RG M— G RRG—', lyric: 'Tum Isse Pehle The Jane Kahaan...' },
+      { phraseNumber: 5, notes: 'GD PM G GGD P MG', lyric: 'Jeene Laga Hoon Pehle Se Zyada' },
+      { phraseNumber: 6, notes: 'GGD P MG GM RGRM GRS— .N R.D', lyric: 'Pehle Se Zyada Tum Pe Marne Laga... aa' },
+      { phraseNumber: 7, notes: '.D .NS .N .P .D .NS .N .P .D .NS .N .P .D R— .N .D .NS .N .P.D   (play this line 2 times)', lyric: 'm mm m m m mm m m m mm m m m m— o oo o oo' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: 'D .AD E DE F— E DE', lyric: 'Main Mera Dil Aur Tum Ho Yahaan' },
+      { phraseNumber: 2, notes: 'D .AD E— D EF— EDD', lyric: 'Phir Kyun Ho Palkein Jhukayein Wahan' },
+      { phraseNumber: 3, notes: 'D .A DE DE F— E DE', lyric: 'Tum Sa Haseen Pehle Dekha Nahin' },
+      { phraseNumber: 4, notes: 'D .AD E— DE F— E DDE—', lyric: 'Tum Isse Pehle The Jane Kahaan...' },
+      { phraseNumber: 5, notes: 'EA GF E EEA G FE', lyric: 'Jeene Laga Hoon Pehle Se Zyada' },
+      { phraseNumber: 6, notes: 'EEA G FE EF DEDF EDC— .B D.A', lyric: 'Pehle Se Zyada Tum Pe Marne Laga... aa' },
+      { phraseNumber: 7, notes: '.A .BC .B .G .A .BC .B .G .A .BC .B .G .A D— .B .A .BC .B .G.A   (play this line 2 times)', lyric: 'm mm m m m mm m m m mm m m m m— o oo o oo' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Ease gently into .D on "Mera", rise smoothly to RG, and hold M— softly on "Tum".' },
+      { phraseNumber: 2, guidance: 'Hold G— cleanly before stepping to Re on "Palkein" and finish smoothly on GRR.' },
+      { phraseNumber: 3, guidance: 'Keep the tone tender and steady across R .D RG RG M— G RG.' },
+      { phraseNumber: 4, guidance: 'Hold the final sustained Ga (RRG—) smoothly to set up the chorus entrance.' },
+      { phraseNumber: 5, guidance: 'Connect GD PM G fluidly with leak-free finger placement on Pa and Shuddha Ma.' },
+      { phraseNumber: 6, guidance: 'Take GM RGRM GRS— slowly until crisp, then glide gently onto .N R.D.' },
+      { phraseNumber: 7, guidance: 'Play the humming refrain 2 times with relaxed Mandra Saptak breath support.' }
+    ],
+    practiceMethod: [
+      'Warm up on your A Middle or A Bass bansuri using pure Shuddha swaras from Mandra Pa (.P) up to Madhya Dha (D) with our Online Tanpura Drone.',
+      'Practice Lines 1–4 slowly at 65–70 BPM, keeping the R .DR transitions soft and relaxed so the jump from Mandra Dha (.D) back to Re (R) stays in tune.',
+      'Isolate the chorus (Lines 5–6): drill the Ga-to-Dha lift (GD), smooth Pa-to-Ma transitions (PM, MG), and the rolling phrase GM RGRM GRS— before linking them together.',
+      'Loop Line 7 (the humming refrain) cleanly twice with our Online Flute Metronome at 75 BPM, ensuring firm hole seals on Mandra .P and .D.',
+      'Play the full sequence smoothly from "Main Mera Dil" through the chorus and twice-repeated humming outro at 78–88 BPM.'
+    ],
+    commonMistakes: [
+      'Playing Tivra Ma (M^) instead of pure Shuddha Ma (M / F) in "Tum" (M—), "Laga" (PM), and "Marne" (RGRM)',
+      'Blowing too firmly on the Mandra octave humming refrain (.D .NS .N .P), making low .P and .D crack into the middle octave',
+      'Rushing the RGRM GRS— ornamental phrase in Line 6 instead of keeping every note evenly spaced',
+      'Letting air leak around the bottom holes when holding Madhya Pa (P) or dropping to Mandra Pa (.P) on a longer A Bass bansuri'
+    ],
+    usefulTools: [
+      { name: 'Ma to Pa Transition Guide', url: '/learn/ma-to-pa-transition-on-flute', viewKey: 'learn_ma_to_pa' },
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
+    ]
   }
 ];
 

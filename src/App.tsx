@@ -108,6 +108,7 @@ const TwinkleTwinkleLittleStarNotationView = lazyWithRetry(() => import('./compo
 const HedwigsThemeNotationView = lazyWithRetry(() => import('./components/HedwigsThemeNotationView').then(m => ({ default: m.HedwigsThemeNotationView })));
 const KrishnaThemeOmgNotationView = lazyWithRetry(() => import('./components/KrishnaThemeOmgNotationView').then(m => ({ default: m.KrishnaThemeOmgNotationView })));
 const KesariyaNotationView = lazyWithRetry(() => import('./components/KesariyaNotationView').then(m => ({ default: m.KesariyaNotationView })));
+const JeeneLagaHoonNotationView = lazyWithRetry(() => import('./components/JeeneLagaHoonNotationView').then(m => ({ default: m.JeeneLagaHoonNotationView })));
 const AlankarsStoreView = lazyWithRetry(() => import('./components/AlankarsStoreView').then(m => ({ default: m.AlankarsStoreView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
@@ -271,6 +272,7 @@ export default function App() {
     if (cleanPath === '/notations/hedwigs-theme-flute-notes') return 'notation_hedwigs_theme';
     if (cleanPath === '/notations/krishna-theme-flute-notes') return 'notation_krishna_theme';
     if (cleanPath === '/notations/kesariya-flute-notes') return 'notation_kesariya';
+    if (cleanPath === '/notations/jeene-laga-hoon-flute-notes') return 'notation_jeene_laga_hoon';
     if (cleanPath === '/store/100_alankars-pdf') return 'store_alankars_pdf';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
@@ -638,6 +640,10 @@ export default function App() {
       case 'notation_kesariya':
         title = 'Kesariya Flute Notes | Sargam & Western';
         description = "Learn Kesariya flute notes from Brahmastra with Sargam and Western notation. Play Arijit Singh's popular melody with octave markings and practical flute-playing tips.";
+        break;
+      case 'notation_jeene_laga_hoon':
+        title = 'Jeene Laga Hoon Flute Notes | Sargam & Western';
+        description = "Learn Jeene Laga Hoon flute notes from Ramaiya Vastavaiya with Sargam and Western notation. Play Atif Aslam and Shreya Ghoshal's romantic melody with octave markings and practical flute-playing tips.";
         break;
       case 'store_alankars_pdf':
         title = '100 Bansuri Alankars PDF | FluteSangam';
@@ -1699,6 +1705,8 @@ export default function App() {
                 handleViewChange('notation_krishna_theme');
               } else if (slug === 'kesariya-flute-notes') {
                 handleViewChange('notation_kesariya');
+              } else if (slug === 'jeene-laga-hoon-flute-notes') {
+                handleViewChange('notation_jeene_laga_hoon');
               }
             }}
           />
@@ -1764,6 +1772,8 @@ export default function App() {
           <KrishnaThemeOmgNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_kesariya' ? (
           <KesariyaNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_jeene_laga_hoon' ? (
+          <JeeneLagaHoonNotationView onViewChange={handleViewChange} />
         ) : currentView === 'store_alankars_pdf' ? (
           <AlankarsStoreView currentUser={currentUser} onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (

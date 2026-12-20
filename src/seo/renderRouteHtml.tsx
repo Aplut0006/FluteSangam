@@ -90,6 +90,7 @@ import { TwinkleTwinkleLittleStarNotationView } from '../components/TwinkleTwink
 import { HedwigsThemeNotationView } from '../components/HedwigsThemeNotationView';
 import { KrishnaThemeOmgNotationView } from '../components/KrishnaThemeOmgNotationView';
 import { KesariyaNotationView } from '../components/KesariyaNotationView';
+import { JeeneLagaHoonNotationView } from '../components/JeeneLagaHoonNotationView';
 import { AlankarsStoreView } from '../components/AlankarsStoreView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
@@ -3713,6 +3714,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-12-17T00:00:00Z',
             'dateModified': '2026-12-17T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/jeene-laga-hoon-flute-notes') {
+    const title = 'Jeene Laga Hoon Flute Notes | Sargam & Western';
+    const description = "Learn Jeene Laga Hoon flute notes from Ramaiya Vastavaiya with Sargam and Western notation. Play Atif Aslam and Shreya Ghoshal's romantic melody with octave markings and practical flute-playing tips.";
+    const canonicalUrl = `${DOMAIN}/notations/jeene-laga-hoon-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: JeeneLagaHoonNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Jeene Laga Hoon Flute Notes',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Jeene Laga Hoon Flute Notes – Sargam & Western Notation',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-12-20T00:00:00Z',
+            'dateModified': '2026-12-20T00:00:00Z'
           }
         ]
       }
