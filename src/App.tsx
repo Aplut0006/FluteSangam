@@ -1564,7 +1564,7 @@ export default function App() {
         ) : currentView === 'how_to_read_bansuri_notation' ? (
           <HowToReadBansuriNotationView onViewChange={handleViewChange} />
         ) : currentView === 'alankar_generator' ? (
-          <AlankarGeneratorView currentUser={currentUser} />
+          <AlankarGeneratorView currentUser={currentUser} onViewChange={handleViewChange} />
         ) : currentView === 'learn_raagas' ? (
           <LearnRaagasView onViewChange={handleViewChange} />
         ) : currentView === 'raga_bhoopali' ? (

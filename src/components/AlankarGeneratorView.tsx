@@ -5,7 +5,8 @@ import {
   ArrowUpRight, ArrowDownRight, BookmarkCheck, Trash2, Wind, Binary, Cpu, ChevronDown
 } from 'lucide-react';
 import * as Tone from 'tone';
-import { UserProfile } from '../types';
+import { AppView, UserProfile } from '../types';
+import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 import { 
   subscribeToSavedAlankars, 
   saveAlankarToFirestore, 
@@ -411,6 +412,7 @@ function generateProceduralAlankar(
 
 export interface AlankarGeneratorViewProps {
   currentUser?: UserProfile | null;
+  onViewChange?: (view: AppView) => void;
 }
 
 const INITIAL_ALANKARS: AlankarPattern[] = [
@@ -472,7 +474,7 @@ const INITIAL_ALANKARS: AlankarPattern[] = [
   }
 ];
 
-export default function AlankarGeneratorView({ currentUser }: AlankarGeneratorViewProps) {
+export default function AlankarGeneratorView({ currentUser, onViewChange }: AlankarGeneratorViewProps) {
   // Is user authenticated
   const isUserSignedIn = Boolean(currentUser?.uid);
   const userId = currentUser ? currentUser.uid : '';
@@ -913,6 +915,11 @@ Learn & practice on https://flutesangam.com`;
         </div>
       </div>
 
+      <AlankarsPdfPromoCard
+        onViewChange={onViewChange}
+        contextLabel="100 Alankars PDF"
+        compact
+      />
 
       {activeTab === 'saved' && isUserSignedIn ? (
         /* Saved Collection View */
