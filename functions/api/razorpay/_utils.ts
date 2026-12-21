@@ -268,7 +268,7 @@ export async function sendAlankarsPdfEmail(
 
     <p style="font-size: 15px; line-height: 1.6;">Namaste <strong>${safeName}</strong>,</p>
     <p style="font-size: 14px; line-height: 1.6;">
-      Your payment of <strong>${priceSpec.receiptHtml}</strong> has been verified successfully. Your full 20-page workbook (<strong>${escapeHtml(attachmentName)}</strong>) is attached directly to this email.
+      Your payment of <strong>${priceSpec.receiptHtml}</strong> has been verified successfully. Your full 30-page workbook (<strong>${escapeHtml(attachmentName)}</strong>) is attached directly to this email.
     </p>
 
     <div style="background: #fef3c7; border: 1px solid #fcd34d; border-radius: 12px; padding: 14px 16px; margin: 20px 0; font-size: 13px; color: #78350f;">

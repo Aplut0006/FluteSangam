@@ -647,7 +647,7 @@ export default function App() {
         break;
       case 'store_alankars_pdf':
         title = '100 Bansuri Alankars PDF | FluteSangam';
-        description = 'Download 100 Bansuri Alankars PDF (20 pages, 60 Beginner + 40 Intermediate), with 6-hole fingering chart, curriculum roadmap, riyaz tips, and 30-day practice log.';
+        description = 'Download 100 Bansuri Alankars PDF (30 pages, 60 Beginner + 40 Intermediate), with 6-hole fingering chart, curriculum roadmap, riyaz tips, and 30-day practice log.';
         break;
       case 'community_members':
         title = 'Community Members | FluteSangam';

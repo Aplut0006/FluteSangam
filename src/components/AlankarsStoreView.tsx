@@ -178,7 +178,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
         amount: orderData.amount,
         currency: orderData.currency || 'INR',
         name: 'FluteSangam',
-        description: `${ALANKARS_PDF_PRODUCT.headline} (20 Pages)`,
+        description: `${ALANKARS_PDF_PRODUCT.headline} (${ALANKARS_PDF_PRODUCT.totalPages} Pages)`,
         image: '/flutesangam_icon_compressed.png',
         order_id: orderData.orderId,
         prefill: {
@@ -312,7 +312,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed max-w-2xl">
                 {receipt.emailSent ? (
                   <>
-                    We have emailed <strong>{ALANKARS_PDF_PRODUCT.emailFilename}</strong> (20 pages, {ALANKARS_PDF_PRODUCT.fileSizeLabel}) to{' '}
+                    We have emailed <strong>{ALANKARS_PDF_PRODUCT.emailFilename}</strong> ({ALANKARS_PDF_PRODUCT.totalPages} pages, {ALANKARS_PDF_PRODUCT.fileSizeLabel}) to{' '}
                     <strong className="text-bamboo-950 underline decoration-amber-400">{receipt.email}</strong>. Please check your <strong>Inbox</strong> and{' '}
                     <strong>Spam / Promotions</strong> folder.
                   </>
@@ -410,7 +410,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
                 className="w-full h-auto object-contain block"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bamboo-950/85 via-bamboo-950/40 to-transparent p-2 sm:p-3 flex items-center justify-between text-white">
-                <span className="text-[10px] sm:text-[11px] font-bold">Page 1 of 20</span>
+                <span className="text-[10px] sm:text-[11px] font-bold">Page 1 of {ALANKARS_PDF_PRODUCT.totalPages}</span>
                 <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-black bg-amber-400 text-bamboo-950 px-1.5 sm:px-2 py-0.5 rounded-md group-hover:bg-amber-300 transition">
                   <ZoomIn className="w-3 h-3" /> Zoom
                 </span>
@@ -460,7 +460,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
                 <span className="text-[11px] text-gray-600 font-semibold mt-1 block">Beg. + Interm.</span>
               </div>
               <div className="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-center">
-                <span className="text-xl font-display font-black text-bamboo-950 block leading-none">20</span>
+                <span className="text-xl font-display font-black text-bamboo-950 block leading-none">{ALANKARS_PDF_PRODUCT.totalPages}</span>
                 <span className="text-[11px] text-gray-600 font-semibold mt-1 block">PDF Pages</span>
               </div>
               <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-xl p-3 text-center shadow-sm">
@@ -594,7 +594,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
               Free Sample Preview (Pages {UNLOCKED_PAGES.map((p) => p.pageNumber).join(', ')})
             </h2>
             <p className="text-xs sm:text-sm text-gray-600">
-              Tap any preview page to zoom to full A4 clarity. The remaining {ALANKARS_PDF_PRODUCT.totalPages - UNLOCKED_PAGES.length} pages are unlocked in your complete 20-page PDF after purchase.
+              Tap any preview page to zoom to full A4 clarity. The remaining {ALANKARS_PDF_PRODUCT.totalPages - UNLOCKED_PAGES.length} pages are unlocked in your complete {ALANKARS_PDF_PRODUCT.totalPages}-page PDF after purchase.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
@@ -610,7 +610,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
               onClick={scrollToCheckout}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-bamboo-900 to-amber-900 hover:from-bamboo-800 hover:to-amber-800 text-white font-bold text-xs transition cursor-pointer shadow-sm"
             >
-              Unlock All 20 Pages — {pricing.displayPrice}
+              Unlock All {ALANKARS_PDF_PRODUCT.totalPages} Pages — {pricing.displayPrice}
             </button>
           </div>
         </div>
@@ -621,7 +621,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 shrink-0">
-                  Page {activePreview.pageNumber} of 20
+                  Page {activePreview.pageNumber} of {ALANKARS_PDF_PRODUCT.totalPages}
                 </span>
                 <span className="text-[10px] sm:text-[11px] font-semibold text-amber-800 truncate">
                   {activePreview.section}
@@ -683,7 +683,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
           </div>
 
           {/* Unlocked Page Switcher Tabs */}
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+          <div className="grid grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2.5">
             {UNLOCKED_PAGES.map((page, idx) => {
               const isActive = idx === activePreviewIdx;
               return (
@@ -718,12 +718,12 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
           </div>
         </div>
 
-        {/* Complete 20-Page Map: Horizontal swipe strip on mobile, full grid on tablet/desktop */}
+        {/* Complete 30-Page Map: Horizontal swipe strip on mobile, full grid on tablet/desktop */}
         <div className="space-y-2.5 sm:space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-base sm:text-lg font-display font-bold text-bamboo-950 flex items-center gap-2">
               <FileText className="w-4 h-4 text-amber-700 shrink-0" />
-              All 20 Pages Overview
+              All {ALANKARS_PDF_PRODUCT.totalPages} Pages Overview
             </h3>
             <span className="text-[10px] sm:text-[11px] font-semibold text-gray-600 shrink-0">
               {UNLOCKED_PAGES.length} Free &bull; {ALANKARS_PDF_PRODUCT.totalPages - UNLOCKED_PAGES.length} Locked
@@ -731,7 +731,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
           </div>
 
           <p className="sm:hidden text-[11px] font-medium text-amber-800/90 flex items-center justify-between px-0.5">
-            <span>Swipe horizontally to browse all 20 pages &rarr;</span>
+            <span>Swipe horizontally to browse all {ALANKARS_PDF_PRODUCT.totalPages} pages &rarr;</span>
             <button
               type="button"
               onClick={scrollToRoadmap}
@@ -891,7 +891,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
             <Printer className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
             <div>
               <p className="font-display font-extrabold text-white text-base">Ready to transform your daily riyaz?</p>
-              <p className="text-xs sm:text-sm text-amber-100/90 mt-0.5">All 20 printable pages, 100 alankars &amp; the 30-Day Practice Log — just <strong className="text-amber-300">{pricing.displayPrice} one-time</strong>.</p>
+              <p className="text-xs sm:text-sm text-amber-100/90 mt-0.5">All {ALANKARS_PDF_PRODUCT.totalPages} printable pages, 100 alankars &amp; the 30-Day Practice Log — just <strong className="text-amber-300">{pricing.displayPrice} one-time</strong>.</p>
             </div>
           </div>
           <button
@@ -936,7 +936,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
           <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-100 space-y-1">
             <h3 className="font-bold text-bamboo-950">Can I print it for my music stand?</h3>
             <p className="text-gray-600 leading-relaxed">
-              Yes! The PDF is cleanly formatted for both mobile/tablet reading and personal home printing—including a dedicated 30-Day Riyaz Practice Log on Page 20.
+              Yes! The PDF is cleanly formatted for both mobile/tablet reading and personal home printing—including a dedicated 30-Day Riyaz Practice Log on Page {ALANKARS_PDF_PRODUCT.totalPages}.
             </p>
           </div>
         </div>
@@ -960,7 +960,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
             <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-gray-200 bg-amber-50 shrink-0">
               <div className="min-w-0">
                 <p className="text-sm font-bold text-bamboo-950 truncate">
-                  Page {lightboxPage.pageNumber} of 20 — {lightboxPage.title}
+                  Page {lightboxPage.pageNumber} of {ALANKARS_PDF_PRODUCT.totalPages} — {lightboxPage.title}
                 </p>
                 <p className="text-[11px] text-gray-600 truncate">Sample preview page &bull; Scroll down to inspect the full page</p>
               </div>

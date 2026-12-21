@@ -3605,7 +3605,7 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
 
   if (cleanPath === '/store/100_alankars-pdf') {
     const title = '100 Bansuri Alankars PDF | FluteSangam';
-    const description = 'Download 100 Bansuri Alankars PDF (20 pages, 60 Beginner + 40 Intermediate), with 6-hole fingering chart, curriculum roadmap, riyaz tips, and 30-day practice log.';
+    const description = 'Download 100 Bansuri Alankars PDF (30 pages, 60 Beginner + 40 Intermediate), with 6-hole fingering chart, curriculum roadmap, riyaz tips, and 30-day practice log.';
     const canonicalUrl = `${DOMAIN}/store/100_alankars-pdf`;
     return {
       title,
