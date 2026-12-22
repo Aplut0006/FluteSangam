@@ -18,6 +18,7 @@ import { RelatedSongsSection } from './RelatedSongsSection';
 import { PUBLISHED_SONG_NOTATIONS } from '../data/songNotationsData';
 import { NotationHeaderToolbar } from "./NotationHeaderToolbar";
 import { NotationLegendSection } from "./NotationLegendSection";
+import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 
 interface JingleBellsNotationViewProps {
   onViewChange?: (view: AppView) => void;
@@ -103,6 +104,12 @@ export const JingleBellsNotationView: React.FC<JingleBellsNotationViewProps> = (
             </div>
           </div>
         </header>
+
+        <AlankarsPdfPromoCard
+          onViewChange={onViewChange}
+          contextLabel="100 Alankars PDF"
+          compact
+        />
 
         {/* 3. Introduction */}
         <section aria-label="Introduction" className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-amber-200 shadow-sm space-y-3 sm:space-y-4">

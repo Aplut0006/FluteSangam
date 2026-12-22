@@ -18,6 +18,7 @@ import { RelatedSongsSection } from './RelatedSongsSection';
 import { PUBLISHED_SONG_NOTATIONS } from '../data/songNotationsData';
 import { NotationHeaderToolbar } from "./NotationHeaderToolbar";
 import { NotationLegendSection } from "./NotationLegendSection";
+import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 
 interface MahabharatKrishnaThemeNotationViewProps {
   onViewChange?: (view: AppView) => void;
@@ -111,7 +112,11 @@ export const MahabharatKrishnaThemeNotationView: React.FC<MahabharatKrishnaTheme
           </div>
         </header>
 
-
+        <AlankarsPdfPromoCard
+          onViewChange={onViewChange}
+          contextLabel="100 Alankars PDF"
+          compact
+        />
 
                 {/* Quick Action Toolbar: Quick Song Info Dropdown, Notation Guide jump button & Request Song */}
         <NotationHeaderToolbar

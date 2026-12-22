@@ -16,7 +16,7 @@ import {
   Activity
 } from 'lucide-react';
 import { AppView } from '../types';
-import { SupportQuietLine } from './SupportFluteSangam';
+import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 
 interface LearnTunerViewProps {
   onViewChange?: (view: AppView) => void;
@@ -382,6 +382,11 @@ export default function LearnTunerView({ onViewChange }: LearnTunerViewProps) {
         </div>
       </div>
 
+      <AlankarsPdfPromoCard
+        onViewChange={onViewChange}
+        contextLabel="100 Alankars PDF"
+        compact
+      />
 
       {/* Main Tuner Card - Speedometer Design */}
       <div className="bg-gradient-to-b from-white via-bamboo-50/30 to-amber-50/20 border border-bamboo-200/80 rounded-3xl p-4 sm:p-8 md:p-10 shadow-xl relative overflow-hidden">
@@ -890,8 +895,6 @@ export default function LearnTunerView({ onViewChange }: LearnTunerViewProps) {
           </div>
         </div>
       </div>
-
-      <SupportQuietLine />
 
       {/* Bottom Navigation Actions */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">

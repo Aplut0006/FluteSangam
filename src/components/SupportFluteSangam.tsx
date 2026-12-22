@@ -95,13 +95,13 @@ export const SupportQuietLine: React.FC<SupportQuietLineProps> = ({ variant = 'l
   return (
     <div className="pt-2 pb-1 text-center">
       <p className="text-xs text-gray-600 leading-relaxed">
-        Built and maintained solo to keep bansuri learning free.{' '}
+        Hope this tool helped your riyaz today.{' '}
         <button
           type="button"
           onClick={() => openTipModal()}
           className="inline-flex items-center gap-1 font-semibold text-amber-800 hover:text-amber-950 underline underline-offset-2 decoration-amber-500/60 transition cursor-pointer"
         >
-          <span>Support FluteSangam with a chai</span>
+          <span>Buy me a chai</span>
           <Coffee className="w-3.5 h-3.5 text-amber-700 shrink-0" aria-hidden="true" />
         </button>
       </p>
