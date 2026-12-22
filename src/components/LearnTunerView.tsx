@@ -16,6 +16,7 @@ import {
   Activity
 } from 'lucide-react';
 import { AppView } from '../types';
+import { SupportQuietLine } from './SupportFluteSangam';
 
 interface LearnTunerViewProps {
   onViewChange?: (view: AppView) => void;
@@ -889,6 +890,8 @@ export default function LearnTunerView({ onViewChange }: LearnTunerViewProps) {
           </div>
         </div>
       </div>
+
+      <SupportQuietLine />
 
       {/* Bottom Navigation Actions */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">

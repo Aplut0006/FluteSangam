@@ -4,6 +4,7 @@ import { Music, ChevronRight, Film, Mic, Layers, ArrowRight } from 'lucide-react
 import { AppView } from '../types';
 import { VIEW_URLS } from '../routes';
 import { PUBLISHED_SONG_NOTATIONS, SongNotationItem } from '../data/songNotationsData';
+import { SupportNotationCard } from './SupportFluteSangam';
 
 export interface RelatedSongsSectionProps {
   currentSlug: string;
@@ -61,10 +62,12 @@ export const RelatedSongsSection: React.FC<RelatedSongsSectionProps> = ({
   };
 
   return (
-    <section 
-      aria-label="Related Song Notations" 
-      className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-amber-200/90 shadow-sm space-y-4 sm:space-y-6"
-    >
+    <div className="space-y-4 sm:space-y-6">
+      <SupportNotationCard onViewChange={onViewChange} />
+      <section 
+        aria-label="Related Song Notations" 
+        className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-amber-200/90 shadow-sm space-y-4 sm:space-y-6"
+      >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3 sm:pb-4">
         <div className="space-y-1">
           <div className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-900 text-[11px] font-bold uppercase tracking-wider">
@@ -160,7 +163,8 @@ export const RelatedSongsSection: React.FC<RelatedSongsSectionProps> = ({
           );
         })}
       </div>
-    </section>
+      </section>
+    </div>
   );
 };
 

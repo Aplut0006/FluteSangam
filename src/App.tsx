@@ -18,6 +18,7 @@ import FlutePracticeFaqSection from './components/FlutePracticeFaqSection';
 import AboutAuthorSection from './components/AboutAuthorSection';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import Footer from './components/Footer';
+import { TipModalProvider } from './components/TipModalContext';
 
 // Lazy-Loaded Route & Secondary View Components with Retry & Error Protection
 const AuthModal = lazyWithRetry(() => import('./components/AuthModal'));
@@ -1465,7 +1466,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#fdfbf7] via-[#fff4e6] to-[#fdebd0] pb-24 md:pb-0" id="flutesangam-app-container">
+    <TipModalProvider>
+      <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#fdfbf7] via-[#fff4e6] to-[#fdebd0] pb-24 md:pb-0" id="flutesangam-app-container">
       {/* Navbar Component */}
       <Navbar 
         currentUser={currentUser} 
@@ -1982,6 +1984,7 @@ export default function App() {
         unreadCount={unreadCount}
         isHidden={authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || !!selectedImageUrl}
       />
-    </div>
+      </div>
+    </TipModalProvider>
   );
 }

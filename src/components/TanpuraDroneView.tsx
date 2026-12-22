@@ -36,6 +36,7 @@ import {
   calculateSaFrequency 
 } from '../utils/tanpuraSynth';
 import { AppView } from '../types';
+import { SupportQuietLine } from './SupportFluteSangam';
 
 interface TanpuraDroneViewProps {
   onViewChange?: (view: AppView) => void;
@@ -958,6 +959,8 @@ export const TanpuraDroneView: React.FC<TanpuraDroneViewProps> = ({ onViewChange
             </Link>
           </div>
         </section>
+
+        <SupportQuietLine />
 
       </div>
 

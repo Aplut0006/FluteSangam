@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { AppView } from '../types';
+import { SupportQuietLine } from './SupportFluteSangam';
 
 interface FooterProps {
   onViewChange?: (view: AppView) => void;
@@ -260,7 +261,8 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
         </div>
 
         {/* Bottom copyright & mission statement */}
-        <div className="pt-6 border-t border-bamboo-700/60 text-center space-y-2">
+        <div className="pt-6 border-t border-bamboo-700/60 text-center space-y-2.5">
+          <SupportQuietLine variant="dark" />
           <p className="text-xs text-bamboo-300/80 max-w-xl mx-auto leading-relaxed">
             FluteSangam is a free learning platform for flute and Bansuri players. Learn step-by-step with beginner guides, alankars, ragas, fingering charts, practice routines, and connect with flute learners worldwide.
           </p>

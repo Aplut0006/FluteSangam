@@ -53,6 +53,16 @@ export const ALANKARS_PRODUCT = {
   defaultSenderName: 'FluteSangam',
 } as const;
 
+export const TIP_PRODUCT_ID = 'creator_support_tip';
+
+export const TIP_LIMITS: Record<
+  StoreCurrency,
+  { minMinor: number; maxMinor: number; minLabel: string; maxLabel: string }
+> = {
+  INR: { minMinor: 2000, maxMinor: 500000, minLabel: '₹20', maxLabel: '₹5,000' },
+  USD: { minMinor: 100, maxMinor: 10000, minLabel: '$1', maxLabel: '$100' },
+};
+
 export function getCountryFromRequest(request: Request): string | null {
   const raw = request.headers.get('cf-ipcountry')?.trim().toUpperCase();
   if (!raw || raw.length !== 2 || raw === 'XX' || raw === 'T1') {
