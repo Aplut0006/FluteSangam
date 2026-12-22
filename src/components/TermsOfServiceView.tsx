@@ -206,7 +206,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
             </p>
             <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-gray-600 pl-2">
               <li>
-                <strong>Regional Pricing &amp; Currency:</strong> Prices are displayed based on your approximate country detected via Cloudflare edge routing—currently <strong>₹99 INR</strong> for customers in India and <strong>$4.99 USD</strong> for customers outside India (subject to any foreign-exchange fees or taxes charged by your card issuer or bank). The final payable amount and currency are confirmed at checkout before you authorize payment.
+                <strong>Regional Pricing &amp; Currency:</strong> Prices are displayed based on your approximate country detected via Cloudflare edge routing—currently <strong>₹79 INR</strong> for customers in India and <strong>$3.99 USD</strong> for customers outside India during our Christmas &amp; New Year Sale (20% off the regular ₹99 INR / $4.99 USD price; subject to any foreign-exchange fees or taxes charged by your card issuer or bank). The final payable amount and currency are confirmed at checkout before you authorize payment.
               </li>
               <li>
                 <strong>Payment Processing (Razorpay):</strong> All payments are processed securely by <strong>Razorpay</strong> (supporting UPI, debit/credit cards, NetBanking, wallets, and eligible international cards). Payment orders and confirmations are verified server-side. FluteSangam never receives or stores your raw card numbers, CVVs, banking passwords, or UPI PINs.

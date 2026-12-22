@@ -387,10 +387,14 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
         {/* Top Offer Ribbon */}
         <div className="bg-gradient-to-r from-[#2b1407] via-[#4d240c] to-[#2b1407] text-amber-100 px-4 py-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] sm:text-xs font-bold tracking-wide text-center">
           <span className="inline-flex items-center gap-1.5 text-amber-300 uppercase tracking-wider">
-            Special Launch Offer
+            {pricing.saleLabel} &bull; {pricing.discountPercent}% Off
           </span>
           <span className="hidden sm:inline text-amber-500/70">&bull;</span>
-          <span>100 Unique Alankars for <strong className="text-white">{pricing.displayPrice}</strong> ({pricing.perExercise})</span>
+          <span>
+            100 Unique Alankars:{' '}
+            <span className="line-through text-amber-200/70 mr-1">{pricing.originalDisplayPrice}</span>
+            <strong className="text-white">{pricing.displayPrice}</strong> ({pricing.perExercise})
+          </span>
           <span className="hidden md:inline text-amber-500/70">&bull;</span>
           <span className="text-emerald-300">Instant Email Delivery</span>
         </div>
@@ -464,8 +468,11 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
                 <span className="text-[11px] text-gray-600 font-semibold mt-1 block">PDF Pages</span>
               </div>
               <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-xl p-3 text-center shadow-sm">
-                <span className="text-xl font-display font-black block leading-none">{pricing.displayPrice}</span>
-                <span className="text-[11px] text-amber-100 font-semibold mt-1 block">{pricing.perAlankarShort}</span>
+                <div className="flex items-baseline justify-center gap-1 leading-none">
+                  <span className="text-xs font-bold text-amber-100/85 line-through">{pricing.originalDisplayPrice}</span>
+                  <span className="text-xl font-display font-black">{pricing.displayPrice}</span>
+                </div>
+                <span className="text-[11px] text-amber-50 font-bold mt-1 block">{pricing.discountPercent}% Off &bull; {pricing.saleShortLabel === '20% Off' ? 'Xmas & NY' : pricing.perAlankarShort}</span>
               </div>
             </div>
 
@@ -488,9 +495,10 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div>
                   <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded">
-                    Complete Edition &bull; Lifetime Copy
+                    {pricing.saleLabel} &bull; {pricing.discountPercent}% Off
                   </span>
-                  <div className="flex items-baseline gap-2 mt-1">
+                  <div className="flex items-baseline gap-2 mt-1 flex-wrap">
+                    <span className="text-lg sm:text-xl font-display font-bold text-gray-500 line-through leading-none">{pricing.originalDisplayPrice}</span>
                     <span className="text-3xl sm:text-4xl font-display font-black text-bamboo-950 leading-none">{pricing.displayPrice}</span>
                     <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
                       {pricing.currency} &bull; One-Time Payment
@@ -891,7 +899,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
             <Printer className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
             <div>
               <p className="font-display font-extrabold text-white text-base">Ready to transform your daily riyaz?</p>
-              <p className="text-xs sm:text-sm text-amber-100/90 mt-0.5">All {ALANKARS_PDF_PRODUCT.totalPages} printable pages, 100 alankars &amp; the 30-Day Practice Log — just <strong className="text-amber-300">{pricing.displayPrice} one-time</strong>.</p>
+              <p className="text-xs sm:text-sm text-amber-100/90 mt-0.5">All {ALANKARS_PDF_PRODUCT.totalPages} printable pages, 100 alankars &amp; the 30-Day Practice Log — <span className="line-through text-amber-200/70">{pricing.originalDisplayPrice}</span> <strong className="text-amber-300">{pricing.displayPrice} one-time</strong> ({pricing.discountPercent}% off {pricing.saleLabel}).</p>
             </div>
           </div>
           <button

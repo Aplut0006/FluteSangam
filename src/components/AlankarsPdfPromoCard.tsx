@@ -64,13 +64,23 @@ export const AlankarsPdfPromoCard: React.FC<AlankarsPdfPromoCardProps> = ({
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-300 via-amber-300 to-orange-300 text-bamboo-950 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded leading-none shadow-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 animate-pulse" />
-              <span className="sm:hidden">Offer</span>
-              <span className="hidden sm:inline">{contextLabel || 'Special Offer'}</span>
+              <span className="sm:hidden">{pricing.saleShortLabel}</span>
+              <span className="hidden sm:inline">{pricing.saleLabel} &bull; {pricing.saleShortLabel}</span>
             </span>
+            {contextLabel && (
+              <span className="hidden lg:inline-flex items-center text-[9px] font-bold uppercase tracking-wider text-amber-200/90 border border-amber-300/35 bg-white/5 px-1.5 py-0.5 rounded leading-none">
+                {contextLabel}
+              </span>
+            )}
             <h2 className="text-[13px] sm:text-base font-display font-black text-white leading-snug tracking-tight">
               100 Bansuri Alankars PDF{' '}
-              <span className="text-yellow-300 drop-shadow-[0_1px_8px_rgba(253,224,71,0.45)] whitespace-nowrap">
-                — Just {pricing.displayPrice}
+              <span className="whitespace-nowrap inline-flex items-baseline gap-1.5">
+                <span className="text-amber-200/75 line-through font-bold text-[11px] sm:text-xs">
+                  {pricing.originalDisplayPrice}
+                </span>
+                <span className="text-yellow-300 drop-shadow-[0_1px_8px_rgba(253,224,71,0.45)]">
+                  {pricing.displayPrice}
+                </span>
               </span>
             </h2>
           </div>
@@ -83,11 +93,16 @@ export const AlankarsPdfPromoCard: React.FC<AlankarsPdfPromoCardProps> = ({
         {/* Compact right price + shining CTA button */}
         <div className="shrink-0 flex items-center gap-2.5 sm:gap-3">
           <div className="hidden md:flex flex-col items-end leading-none">
-            <span className="text-xl font-display font-black text-yellow-300 drop-shadow-[0_1px_10px_rgba(253,224,71,0.4)]">
-              {pricing.displayPrice}
-            </span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-xs font-bold text-amber-200/70 line-through">
+                {pricing.originalDisplayPrice}
+              </span>
+              <span className="text-xl font-display font-black text-yellow-300 drop-shadow-[0_1px_10px_rgba(253,224,71,0.4)]">
+                {pricing.displayPrice}
+              </span>
+            </div>
             <span className="text-[10px] text-emerald-300 font-bold mt-0.5">
-              {pricing.perAlankarShort}
+              {pricing.discountPercent}% Off &bull; {pricing.perAlankarShort}
             </span>
           </div>
 

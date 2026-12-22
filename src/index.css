@@ -146,27 +146,8 @@ body {
   }
 }
 
-@keyframes offer-marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
 .offer-banner-shimmer {
   animation: offer-shimmer 4.5s ease-in-out infinite;
-}
-
-.offer-banner-marquee {
-  display: flex;
-  width: max-content;
-  animation: offer-marquee 18s linear infinite;
-}
-
-.offer-banner-marquee:hover {
-  animation-play-state: paused;
 }
 
 @keyframes promo-card-glow {
@@ -197,7 +178,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .offer-banner-shimmer,
-  .offer-banner-marquee,
   .promo-card-glow,
   .promo-btn-shine {
     animation: none;

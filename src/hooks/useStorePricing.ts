@@ -5,6 +5,10 @@ export interface StorePricingState {
   currency: StoreCurrency;
   amount: number;
   displayPrice: string;
+  originalDisplayPrice: string;
+  discountPercent: number;
+  saleLabel: string;
+  saleShortLabel: string;
   receiptLabel: string;
   perAlankarShort: string;
   perAlankarLong: string;
@@ -15,17 +19,21 @@ export interface StorePricingState {
   ready: boolean;
 }
 
-const SESSION_CACHE_KEY = 'fs_store_pricing_v1';
+const SESSION_CACHE_KEY = 'fs_store_pricing_v2';
 
 const PRICING_BY_CURRENCY: Record<StoreCurrency, Omit<StorePricingState, 'country' | 'ready'>> = {
   INR: {
     currency: 'INR',
     amount: ALANKARS_PDF_PRODUCT.pricing.INR.amount,
     displayPrice: ALANKARS_PDF_PRODUCT.pricing.INR.displayPrice,
+    originalDisplayPrice: ALANKARS_PDF_PRODUCT.pricing.INR.originalDisplayPrice,
+    discountPercent: ALANKARS_PDF_PRODUCT.sale.discountPercent,
+    saleLabel: ALANKARS_PDF_PRODUCT.sale.label,
+    saleShortLabel: ALANKARS_PDF_PRODUCT.sale.shortLabel,
     receiptLabel: ALANKARS_PDF_PRODUCT.pricing.INR.receiptLabel,
-    perAlankarShort: '₹0.99 / Alankar',
+    perAlankarShort: '₹0.79 / Alankar',
     perAlankarLong: 'Less than ₹1 per Alankar',
-    perExercise: 'Less than ₹1 per exercise',
+    perExercise: 'Just ₹0.79 per exercise',
     paymentMethodsNote:
       'Pay with UPI, GPay, PhonePe, Paytm, Cards or NetBanking. Your PDF is emailed automatically right after payment.',
     isUsd: false,
@@ -34,10 +42,14 @@ const PRICING_BY_CURRENCY: Record<StoreCurrency, Omit<StorePricingState, 'countr
     currency: 'USD',
     amount: ALANKARS_PDF_PRODUCT.pricing.USD.amount,
     displayPrice: ALANKARS_PDF_PRODUCT.pricing.USD.displayPrice,
+    originalDisplayPrice: ALANKARS_PDF_PRODUCT.pricing.USD.originalDisplayPrice,
+    discountPercent: ALANKARS_PDF_PRODUCT.sale.discountPercent,
+    saleLabel: ALANKARS_PDF_PRODUCT.sale.label,
+    saleShortLabel: ALANKARS_PDF_PRODUCT.sale.shortLabel,
     receiptLabel: ALANKARS_PDF_PRODUCT.pricing.USD.receiptLabel,
-    perAlankarShort: '$0.05 / Alankar',
-    perAlankarLong: 'Just $0.05 per Alankar',
-    perExercise: 'Just 5¢ per exercise',
+    perAlankarShort: '$0.04 / Alankar',
+    perAlankarLong: 'Just $0.04 per Alankar',
+    perExercise: 'Just 4¢ per exercise',
     paymentMethodsNote:
       'Pay securely with International Credit or Debit Cards (Visa, Mastercard, Amex). Your PDF is emailed automatically right after payment.',
     isUsd: true,
