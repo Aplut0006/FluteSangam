@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { auth } from './lib/firebase';
-import { seedDatabaseIfEmpty, subscribeToPosts, getUserProfile, getUserProfileByEmail, subscribeToUnreadMessages, subscribeToAllUsers, getPost, createUserProfile, generateUniqueUsername, markUserAsDeletedInFirestore, deletePost } from './lib/db';
+import { seedDatabaseIfEmpty, subscribeToPosts, getUserProfile, getUserProfileByEmail, subscribeToUnreadMessages, getPost, createUserProfile, generateUniqueUsername, markUserAsDeletedInFirestore, deletePost } from './lib/db';
 import { STATIC_INITIAL_POSTS } from './data/mockPosts';
 import { VIEW_URLS } from './routes';
 import { UserProfile, Post, AppView } from './types';
@@ -308,7 +308,12 @@ export default function App() {
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [selectedProfileUserId, setSelectedProfileUserId] = useState<string | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [allUsersList, setAllUsersList] = useState<UserProfile[]>([]);
+  const currentViewRef = useRef<AppView>(currentView);
+  const senderProfileCacheRef = useRef<Map<string, UserProfile>>(new Map());
+  const notificationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    currentViewRef.current = currentView;
+  }, [currentView]);
   const [chatTargetUser, setChatTargetUser] = useState<{
     uid: string;
     displayName: string;
@@ -1249,12 +1254,11 @@ export default function App() {
     handleViewChange('chats');
   };
 
-  // 1. Initial Auth and database seeding
+  // 1. Initial Auth check (runs once on mount)
   useEffect(() => {
     let unsubscribeAuth: (() => void) | null = null;
-    let unsubscribePosts: (() => void) | null = null;
 
-    const initAuthAndDb = async () => {
+    const initAuth = async () => {
       // Dynamically import firebase/auth so it is not in the critical bundle
       try {
         const { onAuthStateChanged, signOut } = await import('firebase/auth');
@@ -1307,73 +1311,79 @@ export default function App() {
       } catch (err) {
         console.warn("Auth initialization warning:", err);
       }
-
-      // Subscribe to real-time posts immediately without blocking
-      try {
-        unsubscribePosts = subscribeToPosts((loadedPosts) => {
-          if (loadedPosts && loadedPosts.length > 0) {
-            const mergedMap = new Map<string, Post>();
-            for (const p of loadedPosts) {
-              mergedMap.set(p.id, p);
-            }
-            for (const sp of STATIC_INITIAL_POSTS) {
-              if (!mergedMap.has(sp.id)) {
-                mergedMap.set(sp.id, sp);
-              }
-            }
-            setPosts(Array.from(mergedMap.values()));
-          } else {
-            // Keep STATIC_INITIAL_POSTS visible and seed in background
-            seedDatabaseIfEmpty().catch(() => {});
-          }
-        });
-      } catch (err) {
-        console.warn("Posts subscription warning:", err);
-      }
     };
 
-    initAuthAndDb();
+    initAuth();
 
     return () => {
       if (unsubscribeAuth) unsubscribeAuth();
-      if (unsubscribePosts) unsubscribePosts();
     };
   }, []);
 
-  // 2. Real-time notifications and unread counts subscription
+  // 1b. Subscribe to community posts ONLY when viewing the Community feed
   useEffect(() => {
-    if (!currentUser) {
+    if (currentView !== 'community') return;
+
+    let unsubscribePosts: (() => void) | null = null;
+    try {
+      unsubscribePosts = subscribeToPosts((loadedPosts) => {
+        if (loadedPosts && loadedPosts.length > 0) {
+          const mergedMap = new Map<string, Post>();
+          for (const p of loadedPosts) {
+            mergedMap.set(p.id, p);
+          }
+          for (const sp of STATIC_INITIAL_POSTS) {
+            if (!mergedMap.has(sp.id)) {
+              mergedMap.set(sp.id, sp);
+            }
+          }
+          setPosts(Array.from(mergedMap.values()));
+        } else {
+          // Keep STATIC_INITIAL_POSTS visible and seed in background
+          seedDatabaseIfEmpty().catch(() => {});
+        }
+      }, 30);
+    } catch (err) {
+      console.warn("Posts subscription warning:", err);
+    }
+
+    return () => {
+      if (unsubscribePosts) unsubscribePosts();
+    };
+  }, [currentView]);
+
+  // 2. Real-time unread message counts subscription (attached once per signed-in user)
+  useEffect(() => {
+    const uid = currentUser?.uid;
+    if (!uid) {
       setUnreadCount(0);
       return;
     }
 
-    // Subscribe to all users list so we can lookup profiles for notification names
-    const unsubscribeUsers = subscribeToAllUsers((users) => {
-      setAllUsersList(users);
-    });
+    let isActive = true;
 
     // Subscribe to unread messages destined for the current user
-    const unsubscribeUnread = subscribeToUnreadMessages(currentUser.uid, (unreadMsgs) => {
+    const unsubscribeUnread = subscribeToUnreadMessages(uid, (unreadMsgs) => {
       setUnreadCount(unreadMsgs.length);
 
       // If we are currently in chats view, we don't want to show notifications/toasts
-      if (currentView === 'chats') {
+      if (currentViewRef.current === 'chats') {
         unreadMsgs.forEach(m => notifiedMessageIdsRef.current.add(m.id));
         return;
       }
 
       // Check if there is any new unread message that hasn't been notified yet
       const newUnread = unreadMsgs.find(m => !notifiedMessageIdsRef.current.has(m.id));
-      if (newUnread) {
-        // Mark it as notified
-        notifiedMessageIdsRef.current.add(newUnread.id);
+      if (!newUnread) return;
 
-        // Look up sender's name and photo
-        const sender = allUsersList.find(u => u.uid === newUnread.senderId);
+      // Mark it as notified immediately so duplicate snapshots never re-trigger
+      notifiedMessageIdsRef.current.add(newUnread.id);
+
+      const showToast = (sender?: UserProfile | null) => {
+        if (!isActive || currentViewRef.current === 'chats') return;
         const senderName = sender?.displayName || "Fellow Flutist";
         const senderPhoto = sender?.photoURL || "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix";
 
-        // Show toast
         setActiveNotification({
           id: newUnread.id,
           senderName,
@@ -1383,18 +1393,41 @@ export default function App() {
           targetUser: sender || { uid: newUnread.senderId, displayName: senderName, photoURL: senderPhoto }
         });
 
-        // Automatically hide the notification after 5 seconds
-        const timer = setTimeout(() => {
+        if (notificationTimerRef.current) {
+          clearTimeout(notificationTimerRef.current);
+        }
+        notificationTimerRef.current = setTimeout(() => {
           setActiveNotification(prev => prev?.id === newUnread.id ? null : prev);
         }, 5000);
+      };
+
+      // Look up sender profile from cache first, or fetch just that single document once
+      const cachedSender = senderProfileCacheRef.current.get(newUnread.senderId);
+      if (cachedSender) {
+        showToast(cachedSender);
+      } else {
+        getUserProfile(newUnread.senderId)
+          .then((profile) => {
+            if (profile) {
+              senderProfileCacheRef.current.set(newUnread.senderId, profile);
+            }
+            showToast(profile);
+          })
+          .catch(() => {
+            showToast(null);
+          });
       }
     });
 
     return () => {
-      unsubscribeUsers();
+      isActive = false;
       unsubscribeUnread();
+      if (notificationTimerRef.current) {
+        clearTimeout(notificationTimerRef.current);
+        notificationTimerRef.current = null;
+      }
     };
-  }, [currentUser, currentView, allUsersList.length]);
+  }, [currentUser?.uid]);
 
   // Filter posts based on search query, category, and raga filter
   const filteredPosts = posts.filter(post => {

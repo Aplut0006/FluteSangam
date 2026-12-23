@@ -347,11 +347,11 @@ export async function deleteUserAccount(uid: string): Promise<void> {
   }
 }
 
-// Posts subscription (Real-time updates!)
-export function subscribeToPosts(callback: (posts: Post[]) => void) {
+// Posts subscription (Real-time updates, bounded)
+export function subscribeToPosts(callback: (posts: Post[]) => void, limitCount = 30) {
   const postsCol = collection(db, 'posts');
-  // Order by createdAt descending
-  const q = query(postsCol, orderBy('createdAt', 'desc'));
+  // Order by createdAt descending with a hard limit to avoid unbounded reads
+  const q = query(postsCol, orderBy('createdAt', 'desc'), limit(limitCount));
   
   return onSnapshot(q, (snapshot) => {
     const posts: Post[] = [];
