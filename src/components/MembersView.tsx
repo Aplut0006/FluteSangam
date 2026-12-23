@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { UserProfile } from '../types';
-import { subscribeToAllUsers } from '../lib/db';
+import { getUsersOnce } from '../lib/db';
 import { 
   Search, 
   Users, 
@@ -59,15 +59,19 @@ export default function MembersView({
   }, []);
 
   useEffect(() => {
-    if (!currentUser) {
+    const uid = currentUser?.uid;
+    if (!uid) {
       setUsers([]);
       return;
     }
-    const unsubscribe = subscribeToAllUsers((loadedUsers) => {
-      setUsers(loadedUsers);
+    let active = true;
+    getUsersOnce(100).then((loadedUsers) => {
+      if (active) setUsers(loadedUsers);
     });
-    return () => unsubscribe();
-  }, [currentUser]);
+    return () => {
+      active = false;
+    };
+  }, [currentUser?.uid]);
 
   if (!currentUser) {
     return (

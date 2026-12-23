@@ -28,14 +28,15 @@ export default function NotificationsDropdown({ currentUser, onSelectPost }: Not
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!currentUser) return;
-    const unsubscribe = subscribeToNotifications(currentUser.uid, (data) => {
+    const uid = currentUser?.uid;
+    if (!uid) return;
+    const unsubscribe = subscribeToNotifications(uid, (data) => {
       setNotifications(data);
-    });
+    }, 25);
     return () => {
       if (unsubscribe) unsubscribe();
     };
-  }, [currentUser]);
+  }, [currentUser?.uid]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {

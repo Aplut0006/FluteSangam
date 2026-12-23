@@ -12,7 +12,8 @@ import {
   arrayUnion, 
   arrayRemove, 
   increment,
-  deleteDoc
+  deleteDoc,
+  limit
 } from 'firebase/firestore';
 import { 
   Music, 
@@ -223,7 +224,7 @@ export const NotationRequestsView: React.FC<NotationRequestsViewProps> = ({ curr
 
   // Real-time subscription for all requests
   useEffect(() => {
-    const q = query(collection(db, 'songRequests'), orderBy('createdAt', 'desc'));
+    const q = query(collection(db, 'songRequests'), orderBy('createdAt', 'desc'), limit(50));
     const unsubscribe = onSnapshot(
       q, 
       (snapshot) => {
@@ -251,7 +252,8 @@ export const NotationRequestsView: React.FC<NotationRequestsViewProps> = ({ curr
     setLoadingNotations(true);
     const q = query(
       collection(db, 'songRequests', selectedRequest.id, 'notations'),
-      orderBy('createdAt', 'desc')
+      orderBy('createdAt', 'desc'),
+      limit(50)
     );
     const unsubscribe = onSnapshot(
       q,

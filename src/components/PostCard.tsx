@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Post, Comment, UserProfile } from '../types';
-import { toggleLikePost, subscribeToComments, subscribeToLatestComments, deletePost } from '../lib/db';
+import { toggleLikePost, getLatestCommentsOnce, deletePost } from '../lib/db';
 import { 
   Heart, 
   MessageSquare, 
@@ -49,27 +49,24 @@ export default function PostCard({
   // Sync state if initialPost changes
   useEffect(() => {
     setPost(initialPost);
+    setCommentsCount(initialPost.commentsCount || 0);
   }, [initialPost]);
 
-  // Real-time comments count sync
+  // One-time fetch for latest 2 comment previews (skip if post has 0 comments)
   useEffect(() => {
-    const unsubscribe = subscribeToComments(post.id, (loadedComments) => {
-      setCommentsCount(loadedComments.length);
+    let active = true;
+    const count = initialPost.commentsCount || 0;
+    if (count === 0) {
+      setLatestComments([]);
+      return;
+    }
+    getLatestCommentsOnce(post.id, 2).then((loadedComments) => {
+      if (active) setLatestComments(loadedComments);
     });
     return () => {
-      if (unsubscribe) unsubscribe();
+      active = false;
     };
-  }, [post.id]);
-
-  // Real-time latest 2 comments
-  useEffect(() => {
-    const unsubscribe = subscribeToLatestComments(post.id, 2, (loadedComments) => {
-      setLatestComments(loadedComments);
-    });
-    return () => {
-      if (unsubscribe) unsubscribe();
-    };
-  }, [post.id]);
+  }, [post.id, initialPost.commentsCount]);
 
   const hasLiked = currentUser ? post.likes.includes(currentUser.uid) : false;
 

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { UserProfile, DirectMessage } from '../types';
 import { 
   subscribeToAllUserMessages, 
-  subscribeToAllUsers,
+  getUsersOnce,
   sendDirectMessage, 
   deleteDirectMessage, 
   editDirectMessage, 
@@ -88,19 +88,24 @@ export default function ChatSection({
 
   const isBlocked = (activeTargetUser && currentUser?.blockedUsers) ? currentUser.blockedUsers.includes(activeTargetUser.uid) : false;
 
-  // 1. Subscribe to all user profiles
+  // 1. Fetch user profiles once (bounded)
   useEffect(() => {
-    if (!currentUser) return;
-    const unsubscribe = subscribeToAllUsers((users) => {
-      setAllUsers(users);
+    const uid = currentUser?.uid;
+    if (!uid) return;
+    let active = true;
+    getUsersOnce(100).then((users) => {
+      if (active) setAllUsers(users);
     });
-    return () => unsubscribe();
-  }, [currentUser]);
+    return () => {
+      active = false;
+    };
+  }, [currentUser?.uid]);
 
-  // 2. Subscribe to all direct messages involving the current user
+  // 2. Subscribe to recent direct messages involving the current user (bounded)
   useEffect(() => {
-    if (!currentUser) return;
-    const unsubscribe = subscribeToAllUserMessages(currentUser.uid, (msgs) => {
+    const uid = currentUser?.uid;
+    if (!uid) return;
+    const unsubscribe = subscribeToAllUserMessages(uid, (msgs) => {
       // Sort messages ascending by creation date
       const sortedMsgs = [...msgs].sort((a, b) => {
         const timeA = a.createdAt?.getTime?.() || new Date(a.createdAt).getTime() || 0;
@@ -108,16 +113,21 @@ export default function ChatSection({
         return timeA - timeB;
       });
       setAllMessages(sortedMsgs);
-    });
+    }, 100);
     return () => unsubscribe();
   }, [currentUser?.uid]);
 
-  // 3. Mark messages as read when active chat changes or new messages arrive in the active chat
+  // 3. Mark messages as read ONLY when the active chat actually has unread incoming messages
   useEffect(() => {
-    if (activeChatId && currentUser) {
-      markChatMessagesAsRead(activeChatId, currentUser.uid);
+    const uid = currentUser?.uid;
+    if (!activeChatId || !uid) return;
+    const hasUnreadInActiveChat = allMessages.some(
+      (m) => m.chatId === activeChatId && m.receiverId === uid && m.read === false
+    );
+    if (hasUnreadInActiveChat) {
+      markChatMessagesAsRead(activeChatId, uid);
     }
-  }, [activeChatId, allMessages.length, currentUser]);
+  }, [activeChatId, allMessages, currentUser?.uid]);
 
   // 4. Handle initial external target user from post card clicks
   useEffect(() => {

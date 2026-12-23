@@ -456,9 +456,9 @@ export async function addNotification(notification: Omit<AppNotification, 'id' |
   }
 }
 
-export function subscribeToNotifications(userId: string, callback: (notifications: AppNotification[]) => void) {
+export function subscribeToNotifications(userId: string, callback: (notifications: AppNotification[]) => void, limitCount = 25) {
   const notifCol = collection(db, 'notifications');
-  const q = query(notifCol, where('recipientId', '==', userId));
+  const q = query(notifCol, where('recipientId', '==', userId), limit(limitCount));
   
   return onSnapshot(q, (snapshot) => {
     const notifications: AppNotification[] = [];
@@ -632,6 +632,39 @@ export function subscribeToLatestComments(postId: string, limitCount: number, ca
   }, (error) => {
     console.error("Error subscribing to latest comments:", error);
   });
+}
+
+// One-time bounded fetch for latest comment previews (avoids live listeners on feed cards)
+export async function getLatestCommentsOnce(postId: string, limitCount = 2): Promise<Comment[]> {
+  try {
+    const commentsCol = collection(db, 'posts', postId, 'comments');
+    const q = query(commentsCol, orderBy('createdAt', 'desc'), limit(limitCount));
+    const snapshot = await getDocs(q);
+    const comments: Comment[] = [];
+    snapshot.forEach((docSnap) => {
+      const data = docSnap.data();
+      comments.push({
+        id: docSnap.id,
+        postId,
+        authorId: data.authorId,
+        authorName: data.authorName,
+        authorPhoto: data.authorPhoto,
+        authorUsername: data.authorUsername,
+        text: data.text,
+        createdAt: data.createdAt ? data.createdAt.toDate() : new Date(),
+        likes: data.likes || [],
+        dislikes: data.dislikes || [],
+        imageUrl: data.imageUrl,
+        parentId: data.parentId,
+        replyToName: data.replyToName,
+        replyToText: data.replyToText
+      });
+    });
+    return comments.reverse();
+  } catch (error) {
+    console.error("Error fetching latest comments:", error);
+    return [];
+  }
 }
 
 export async function addComment(
@@ -876,15 +909,16 @@ export async function sendDirectMessage(
   }
 }
 
-// Subscribe to all direct messages involving a specific user (either as sender or receiver)
-export function subscribeToAllUserMessages(userId: string, callback: (messages: any[]) => void) {
+// Subscribe to all direct messages involving a specific user (either as sender or receiver, bounded)
+export function subscribeToAllUserMessages(userId: string, callback: (messages: any[]) => void, limitCount = 100) {
   const dmCol = collection(db, 'direct_messages');
   const q = query(
     dmCol,
     or(
       where('senderId', '==', userId),
       where('receiverId', '==', userId)
-    )
+    ),
+    limit(limitCount)
   );
   
   return onSnapshot(q, (snapshot) => {
@@ -931,11 +965,12 @@ export function subscribeToUnreadMessages(userId: string, callback: (messages: a
   });
 }
 
-// Subscribe to all user profiles in the database
-export function subscribeToAllUsers(callback: (users: UserProfile[]) => void) {
+// Subscribe to user profiles in the database (bounded, read-only without hidden writes)
+export function subscribeToAllUsers(callback: (users: UserProfile[]) => void, limitCount = 100) {
   const usersCol = collection(db, 'users');
+  const q = query(usersCol, limit(limitCount));
 
-  return onSnapshot(usersCol, (snapshot) => {
+  return onSnapshot(q, (snapshot) => {
     const users: UserProfile[] = [];
     snapshot.forEach((docSnap) => {
       const data = docSnap.data() as UserProfile;
@@ -949,9 +984,12 @@ export function subscribeToAllUsers(callback: (users: UserProfile[]) => void) {
         return;
       }
       if (!data.isDeleted && data.status !== 'deleted') {
-        const normalized = normalizeUserProfileBio(data, docSnap.id);
+        const displayBio = data.bio === 'Joined FluteSangam via Google Sign-In.'
+          ? formatMemberSinceBio(data.joinedAt)
+          : data.bio;
         users.push({
-          ...normalized,
+          ...data,
+          bio: displayBio,
           uid: docSnap.id
         });
       }
@@ -962,6 +1000,42 @@ export function subscribeToAllUsers(callback: (users: UserProfile[]) => void) {
     console.error("Error subscribing to all users:", error);
     callback([]);
   });
+}
+
+// One-time bounded fetch for user profiles (avoids live collection listeners and hidden writes)
+export async function getUsersOnce(limitCount = 100): Promise<UserProfile[]> {
+  try {
+    const usersCol = collection(db, 'users');
+    const q = query(usersCol, limit(limitCount));
+    const snapshot = await getDocs(q);
+    const users: UserProfile[] = [];
+    snapshot.forEach((docSnap) => {
+      const data = docSnap.data() as UserProfile;
+      if (
+        data.displayName &&
+        REMOVED_NON_REAL_AUTHORS.includes(data.displayName)
+      ) {
+        return;
+      }
+      if (docSnap.id && REMOVED_NON_REAL_AUTHOR_IDS.includes(docSnap.id)) {
+        return;
+      }
+      if (!data.isDeleted && data.status !== 'deleted') {
+        const displayBio = data.bio === 'Joined FluteSangam via Google Sign-In.'
+          ? formatMemberSinceBio(data.joinedAt)
+          : data.bio;
+        users.push({
+          ...data,
+          bio: displayBio,
+          uid: docSnap.id
+        });
+      }
+    });
+    return users;
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    return [];
+  }
 }
 
 // Mark messages as read for a given chat and receiver
