@@ -66,6 +66,7 @@ const RagaTilangView = lazyWithRetry(() => import('./components/RagaTilangView')
 const RagaShivranjaniView = lazyWithRetry(() => import('./components/RagaShivranjaniView'));
 const RagaJaunpuriView = lazyWithRetry(() => import('./components/RagaJaunpuriView'));
 const FluteNoteKeyConverterView = lazyWithRetry(() => import('./components/FluteNoteKeyConverterView'));
+const FluteNoteDetectorView = lazyWithRetry(() => import('./components/FluteNoteDetectorView'));
 const TanpuraDroneView = lazyWithRetry(() => import('./components/TanpuraDroneView'));
 const MetronomeView = lazyWithRetry(() => import('./components/MetronomeView'));
 const HowToFindSongScaleView = lazyWithRetry(() => import('./components/HowToFindSongScaleView'));
@@ -397,6 +398,10 @@ export default function App() {
         title = 'Flute Note & Key Converter | Swara to Western Notes | FluteSangam';
         description = 'Convert Indian flute swaras to Western notes, translate Western notes to swaras, and explore note relationships across different flute keys with FluteSangam’s interactive converter.';
         break;
+      case 'flute_note_detector':
+        title = 'Flute Note Detector – Live Notes & Pitch | FluteSangam';
+        description = 'Play your flute or bansuri and see every note live in order—Sargam, Western notes, octave, and frequency (Hz). Free online tool using your mic.';
+        break;
       case 'tanpura':
         title = 'Online Tanpura for Riyaz & Flute | FluteSangam';
         description = "Use FluteSangam's online Tanpura for your daily flute and bansuri practice. Play a steady drone to master your sargam, alankars, and ragas.";
@@ -727,6 +732,8 @@ export default function App() {
       currentView === 'contact_us'
     ) {
       modDate = '2026-11-07T00:00:00Z';
+    } else if (currentView === 'flute_note_detector') {
+      modDate = '2026-12-23T00:00:00Z';
     } else if (currentView.startsWith('raga_')) {
       modDate = '2026-11-13T00:00:00Z';
     } else if (currentView === 'learn_raagas' || currentView === 'learn_scales_octaves') {
@@ -883,6 +890,8 @@ export default function App() {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Online Flute Metronome', 'item': 'https://flutesangam.com/tools/metronome' });
     } else if (currentView === 'note_key_converter') {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Flute Note & Key Converter', 'item': 'https://flutesangam.com/tools/flute-note-key-converter' });
+    } else if (currentView === 'flute_note_detector') {
+      breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Flute Note Detector', 'item': 'https://flutesangam.com/tools/flute-note-detector' });
     } else if (currentView === 'flute_faq') {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Flute FAQ', 'item': 'https://flutesangam.com/faq' });
       if (location.pathname.startsWith('/faq/')) {
@@ -1542,6 +1551,8 @@ export default function App() {
           <LearnChooseFluteView onViewChange={handleViewChange} />
         ) : currentView === 'learn_tuner' ? (
           <LearnTunerView onViewChange={handleViewChange} />
+        ) : currentView === 'flute_note_detector' ? (
+          <FluteNoteDetectorView onViewChange={handleViewChange} />
         ) : currentView === 'tanpura' ? (
           <TanpuraDroneView onViewChange={handleViewChange} onBackToHomepage={() => handleViewChange('home')} />
         ) : currentView === 'metronome' ? (

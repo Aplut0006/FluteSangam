@@ -42,6 +42,7 @@ import RagaTilangView from '../components/RagaTilangView';
 import RagaShivranjaniView from '../components/RagaShivranjaniView';
 import RagaJaunpuriView from '../components/RagaJaunpuriView';
 import FluteNoteKeyConverterView from '../components/FluteNoteKeyConverterView';
+import FluteNoteDetectorView from '../components/FluteNoteDetectorView';
 import TanpuraDroneView from '../components/TanpuraDroneView';
 import MetronomeView from '../components/MetronomeView';
 import HowToFindSongScaleView from '../components/HowToFindSongScaleView';
@@ -955,6 +956,107 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
                 '@type': 'ListItem',
                 'position': 3,
                 'name': 'Online Tanpura Drone',
+                'item': canonicalUrl
+              }
+            ]
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/tools/flute-note-detector') {
+    const title = 'Flute Note Detector – Live Notes & Pitch | FluteSangam';
+    const description = 'Play your flute or bansuri and see every note live in order—Sargam, Western notes, octave, and frequency (Hz). Free online tool using your mic.';
+    const canonicalUrl = `${DOMAIN}/tools/flute-note-detector`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: FluteNoteDetectorView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'WebApplication',
+            '@id': `${canonicalUrl}#app`,
+            'name': 'FluteSangam Flute Note Detector',
+            'applicationCategory': 'MusicApplication',
+            'operatingSystem': 'All',
+            'browserRequirements': 'Requires Web Audio API and microphone permission',
+            'offers': {
+              '@type': 'Offer',
+              'price': '0',
+              'priceCurrency': 'USD'
+            },
+            'description': description,
+            'featureList': [
+              'Live flute and bansuri note detection logging every played note in order',
+              'Switch between Both, Sargam, and Western note display modes',
+              'Clear octave labels (Lower, Middle, Higher and Mandra, Madhya, Taar) with live frequency (Hz)',
+              '19 flute scale presets (C Bass to G High, default C Middle = C5)',
+              'Live 3-octave scale map, tuning meter, and one-click Copy Sargam / Copy Western'
+            ]
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            'mainEntity': [
+              {
+                '@type': 'Question',
+                'name': 'Why do I need to pick my flute scale (Sa) first?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Every bansuri has a different tonic (Sa). On a standard C Natural Middle flute (~19 inches), Madhya Sa sounds at C5 (523.3 Hz) and Mandra Pa is G4 (392.0 Hz). On a G Bass flute (~25.5 inches), Madhya Sa sounds at G4 (392.0 Hz). Choosing your flute scale lets the detector map your pitch to the exact Sargam note and octave (Mandra, Madhya, or Taar).'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'What do the dots and apostrophes in the Sargam display mean?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Following standard Hindustani notation used across FluteSangam, a dot before a note (.P, .D, .N) marks the Mandra Saptak (lower octave). Plain letters (S, R, G, M, P, D, N) mark the Madhya Saptak (middle octave). An apostrophe after a note (S\', R\', G\') marks the Taar Saptak (higher octave).'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'Does Flute Note Detector record or upload my microphone audio?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'No. All pitch analysis happens 100% locally inside your web browser using the Web Audio API. Your audio is never recorded, stored, or sent to any server.'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'How can I get the most accurate note detection on bansuri?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Sit in a quiet room (switch sensitivity to Noisy Room if a fan is running), hold your device 1 to 2 feet away from the flute, and blow clean steady notes. Breathy air sounds or playing along with loud music can make pitch detection jump.'
+                }
+              }
+            ]
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Practice Tools',
+                'item': `${DOMAIN}/learn`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Flute Note Detector',
                 'item': canonicalUrl
               }
             ]

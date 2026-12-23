@@ -3,7 +3,7 @@ import { UserProfile, AppView } from '../types';
 import { VIEW_URLS } from '../routes';
 import { auth } from '../lib/firebase';
 import { updateUserProfile, isEmailTaken, isPhoneTaken, isUsernameTaken, deleteUserAccount } from '../lib/db';
-import { Music, LogOut, User, Globe, Edit3, Check, X, ShieldAlert, MapPin, Feather, Phone, Mail, Camera, Upload, MessageSquare, Wind, BookOpen, ChevronDown, Users, Zap, Menu, Info, Radio, Trash2, Sliders, CircleDot, HelpCircle, Clock } from 'lucide-react';
+import { Music, LogOut, User, Globe, Edit3, Check, X, ShieldAlert, MapPin, Feather, Phone, Mail, Camera, Upload, MessageSquare, Wind, BookOpen, ChevronDown, Users, Zap, Menu, Info, Radio, Trash2, Sliders, CircleDot, HelpCircle, Clock, Mic } from 'lucide-react';
 import { CARTOON_AVATARS } from '../constants/avatars';
 import NotificationsDropdown from './NotificationsDropdown';
 
@@ -338,17 +338,32 @@ export default function Navbar({
             <button
               onClick={() => setShowToolsDropdown(!showToolsDropdown)}
               className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'alankar_generator' || currentView === 'note_key_converter'
+                currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'alankar_generator' || currentView === 'note_key_converter'
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'text-amber-950 bg-amber-100/70 hover:bg-amber-200/80 border border-amber-300/60'
               }`}
             >
-              <Radio className={`w-3.5 h-3.5 ${currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'alankar_generator' || currentView === 'note_key_converter' ? 'text-white' : 'text-amber-700 animate-pulse'}`} />
+              <Radio className={`w-3.5 h-3.5 ${currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'alankar_generator' || currentView === 'note_key_converter' ? 'text-white' : 'text-amber-700 animate-pulse'}`} />
               <span>Practice Tools</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-70" />
             </button>
             
             <div className={`${showToolsDropdown ? 'block' : 'hidden'} absolute top-full mt-2 left-0 w-64 bg-white rounded-xl shadow-xl border border-bamboo-100 py-1.5 z-50 overflow-hidden`}>
+                <a
+                  href={VIEW_URLS['flute_note_detector'] || '/tools/flute-note-detector'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onViewChange?.('flute_note_detector');
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-4 py-2.5 text-xs font-bold text-amber-950 bg-amber-50/80 hover:bg-amber-100 transition border-b border-bamboo-100 cursor-pointer flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    <Mic className="w-3.5 h-3.5 text-amber-600" />
+                    <span>Flute Note Detector</span>
+                  </span>
+                  <span className="text-[9px] bg-emerald-100 text-emerald-900 font-black px-1.5 py-0.5 rounded-full">New</span>
+                </a>
                 <a
                   href={VIEW_URLS['note_key_converter'] || '/tools/flute-note-key-converter'}
                   onClick={(e) => {
@@ -362,7 +377,6 @@ export default function Navbar({
                     <Music className="w-3.5 h-3.5 text-amber-600" />
                     <span>Note &amp; Key Converter</span>
                   </span>
-                  <span className="text-[9px] bg-emerald-100 text-emerald-900 font-black px-1.5 py-0.5 rounded-full">New</span>
                 </a>
                 <a
                   href={VIEW_URLS['learn_tuner'] || '/tuner'}
@@ -809,6 +823,30 @@ export default function Navbar({
               <span className="text-[10px] text-gray-500 font-medium">Quick Access</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
+              <a
+                href={VIEW_URLS['flute_note_detector'] || '/tools/flute-note-detector'}
+                onClick={(e) => { e.preventDefault(); onViewChange?.('flute_note_detector'); setShowMobileMenu(false); }}
+                className={`w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[58px] sm:min-h-[62px] border rounded-xl transition cursor-pointer text-left ${
+                  currentView === 'flute_note_detector'
+                    ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
+                    : 'bg-amber-50/90 border-amber-300/80 hover:bg-amber-100/80'
+                }`}
+              >
+                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                  currentView === 'flute_note_detector' ? 'bg-white/20 text-white' : 'bg-amber-600 text-white'
+                }`}>
+                  <Mic className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'flute_note_detector' ? 'text-white' : 'text-bamboo-950'}`}>
+                    Note Detector
+                  </div>
+                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'flute_note_detector' ? 'text-amber-100' : 'text-gray-600'}`}>
+                    Live Notes &amp; Octave
+                  </div>
+                </div>
+              </a>
+
               <a
                 href={VIEW_URLS['note_key_converter'] || '/converter'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('note_key_converter'); setShowMobileMenu(false); }}

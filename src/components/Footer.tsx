@@ -159,6 +159,11 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
                 </Link>
               </li>
               <li>
+                <Link to="/tools/flute-note-detector" onClick={(e) => handleLinkClick('flute_note_detector', e)} className="hover:text-amber-300 transition font-bold text-amber-300">
+                  Flute Note Detector
+                </Link>
+              </li>
+              <li>
                 <Link to="/tuner" onClick={(e) => handleLinkClick('learn_tuner', e)} className="hover:text-amber-300 transition">
                   Online Flute Tuner (440Hz)
                 </Link>
