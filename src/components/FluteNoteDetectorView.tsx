@@ -181,11 +181,11 @@ function getSaptakMeta(offset: number): {
       name: 'Ati-Mandra Saptak',
       shortLabel: 'Ati-Mandra',
       subtitle: 'Very Low',
-      darkBadgeClass: 'bg-slate-800 text-slate-100 border-slate-500',
-      classicCardClass: 'bg-[#edf0f5] border-slate-400 border-t-[4px] border-t-slate-700 text-slate-950',
-      liveBorderClass: 'border-slate-400/70',
-      liveAccentBar: 'bg-slate-400',
-      liveOctaveText: 'text-slate-200',
+      darkBadgeClass: 'bg-slate-100 text-slate-800 border-slate-300',
+      classicCardClass: 'bg-slate-50 border-slate-300 border-t-[4px] border-t-slate-600 text-slate-900',
+      liveBorderClass: 'border-slate-400',
+      liveAccentBar: 'bg-slate-600',
+      liveOctaveText: 'text-slate-700',
       dotClass: 'bg-slate-600',
       activeCellClass: 'bg-slate-700 text-white shadow-sm',
     };
@@ -195,13 +195,13 @@ function getSaptakMeta(offset: number): {
       name: 'Mandra Saptak',
       shortLabel: 'Mandra',
       subtitle: 'Lower',
-      darkBadgeClass: 'bg-indigo-950 text-indigo-100 border-indigo-400/70',
-      classicCardClass: 'bg-[#eef2ff] border-indigo-300 border-t-[4px] border-t-indigo-700 text-indigo-950',
-      liveBorderClass: 'border-indigo-400/80',
-      liveAccentBar: 'bg-indigo-400',
-      liveOctaveText: 'text-indigo-200',
-      dotClass: 'bg-indigo-700',
-      activeCellClass: 'bg-indigo-700 text-white shadow-sm',
+      darkBadgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+      classicCardClass: 'bg-indigo-50/75 border-indigo-200 border-t-[4px] border-t-indigo-600 text-indigo-950',
+      liveBorderClass: 'border-indigo-400',
+      liveAccentBar: 'bg-indigo-600',
+      liveOctaveText: 'text-indigo-700',
+      dotClass: 'bg-indigo-600',
+      activeCellClass: 'bg-indigo-600 text-white shadow-sm',
     };
   }
   if (offset === 0) {
@@ -209,13 +209,13 @@ function getSaptakMeta(offset: number): {
       name: 'Madhya Saptak',
       shortLabel: 'Madhya',
       subtitle: 'Middle',
-      darkBadgeClass: 'bg-emerald-950 text-emerald-100 border-emerald-400/70',
-      classicCardClass: 'bg-[#ecfdf5] border-emerald-300 border-t-[4px] border-t-emerald-700 text-emerald-950',
-      liveBorderClass: 'border-emerald-400/80',
-      liveAccentBar: 'bg-emerald-400',
-      liveOctaveText: 'text-emerald-200',
-      dotClass: 'bg-emerald-700',
-      activeCellClass: 'bg-emerald-700 text-white shadow-sm',
+      darkBadgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      classicCardClass: 'bg-emerald-50/75 border-emerald-200 border-t-[4px] border-t-emerald-600 text-emerald-950',
+      liveBorderClass: 'border-emerald-400',
+      liveAccentBar: 'bg-emerald-600',
+      liveOctaveText: 'text-emerald-700',
+      dotClass: 'bg-emerald-600',
+      activeCellClass: 'bg-emerald-600 text-white shadow-sm',
     };
   }
   if (offset === 1) {
@@ -223,12 +223,12 @@ function getSaptakMeta(offset: number): {
       name: 'Taar Saptak',
       shortLabel: 'Taar',
       subtitle: 'Higher',
-      darkBadgeClass: 'bg-amber-950 text-amber-100 border-amber-400/80',
-      classicCardClass: 'bg-[#fffbeb] border-amber-400 border-t-[4px] border-t-amber-600 text-amber-950',
-      liveBorderClass: 'border-amber-400/90',
-      liveAccentBar: 'bg-amber-400',
-      liveOctaveText: 'text-amber-200',
-      dotClass: 'bg-amber-600',
+      darkBadgeClass: 'bg-amber-50 text-amber-900 border-amber-300',
+      classicCardClass: 'bg-amber-50/80 border-amber-300 border-t-[4px] border-t-amber-500 text-amber-950',
+      liveBorderClass: 'border-amber-400',
+      liveAccentBar: 'bg-amber-500',
+      liveOctaveText: 'text-amber-700',
+      dotClass: 'bg-amber-500',
       activeCellClass: 'bg-amber-600 text-white shadow-sm',
     };
   }
@@ -236,13 +236,13 @@ function getSaptakMeta(offset: number): {
     name: 'Ati-Taar Saptak',
     shortLabel: 'Ati-Taar',
     subtitle: 'Very High',
-    darkBadgeClass: 'bg-rose-950 text-rose-100 border-rose-400/80',
-    classicCardClass: 'bg-[#fff1f2] border-rose-300 border-t-[4px] border-t-rose-700 text-rose-950',
-    liveBorderClass: 'border-rose-400/80',
-    liveAccentBar: 'bg-rose-400',
-    liveOctaveText: 'text-rose-200',
-    dotClass: 'bg-rose-700',
-    activeCellClass: 'bg-rose-700 text-white shadow-sm',
+    darkBadgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
+    classicCardClass: 'bg-rose-50/80 border-rose-200 border-t-[4px] border-t-rose-600 text-rose-950',
+    liveBorderClass: 'border-rose-400',
+    liveAccentBar: 'bg-rose-600',
+    liveOctaveText: 'text-rose-700',
+    dotClass: 'bg-rose-600',
+    activeCellClass: 'bg-rose-600 text-white shadow-sm',
   };
 }
 
@@ -903,67 +903,67 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
   const legendItems =
     displayMode === 'sargam'
       ? [
-          { label: 'Mandra', dotClass: 'bg-indigo-700' },
-          { label: 'Madhya', dotClass: 'bg-emerald-700' },
-          { label: 'Taar', dotClass: 'bg-amber-600' },
+          { label: 'Mandra', dotClass: 'bg-indigo-600' },
+          { label: 'Madhya', dotClass: 'bg-emerald-600' },
+          { label: 'Taar', dotClass: 'bg-amber-500' },
         ]
       : [
-          { label: 'Lower', dotClass: 'bg-indigo-700' },
-          { label: 'Middle', dotClass: 'bg-emerald-700' },
-          { label: 'Higher', dotClass: 'bg-amber-600' },
+          { label: 'Lower', dotClass: 'bg-indigo-600' },
+          { label: 'Middle', dotClass: 'bg-emerald-600' },
+          { label: 'Higher', dotClass: 'bg-amber-500' },
         ];
 
   return (
     <div className="max-w-5xl mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-9 space-y-4 sm:space-y-8">
       {/* Classic Minimal Header */}
       <header className="text-center space-y-1 sm:space-y-2 max-w-2xl mx-auto px-1">
-        <div className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold tracking-wider text-[#8a3a0f]">
+        <div className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold tracking-wider text-amber-700">
           <Mic className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           <span>Live Flute Tool</span>
         </div>
-        <h1 className="text-xl sm:text-4xl font-display font-extrabold text-[#23110a] tracking-tight leading-tight text-balance">
+        <h1 className="text-xl sm:text-4xl font-display font-extrabold text-stone-900 tracking-tight leading-tight text-balance">
           Flute Note Detector
         </h1>
-        <p className="text-[11.5px] sm:text-base text-stone-700 leading-snug sm:leading-relaxed">
+        <p className="text-[11.5px] sm:text-base text-stone-600 leading-snug sm:leading-relaxed">
           Play notes on your flute or bansuri and watch every note appear clearly in Sargam or Western notation.
         </p>
       </header>
 
-      {/* Main Classic Mahogany & Parchment Console */}
+      {/* Main Classic White & Warm Amber Console */}
       <section
         aria-label="Live Flute Note Detector"
-        className="rounded-xl sm:rounded-3xl border-2 border-[#3b2116]/40 shadow-[0_14px_38px_-18px_rgba(35,17,10,0.45)] overflow-hidden bg-[#e8dcc8]"
+        className="rounded-2xl sm:rounded-3xl border border-stone-200/90 shadow-lg overflow-hidden bg-white"
       >
-        {/* Top Polished Mahogany Control Bar */}
-        <div className="bg-[#23110a] text-stone-100 p-2.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-end justify-between gap-2 sm:gap-3.5 border-b border-amber-500/35">
-          <div className="grid grid-cols-1 sm:flex sm:flex-row sm:items-end gap-2 sm:gap-3.5 flex-1">
+        {/* Top Classic Control Bar */}
+        <div className="bg-stone-50 text-stone-900 p-3 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-end justify-between gap-2.5 sm:gap-4 border-b border-stone-200">
+          <div className="grid grid-cols-1 sm:flex sm:flex-row sm:items-end gap-2.5 sm:gap-4 flex-1">
             {/* Flute Scale Selector */}
             <div className="flex-1 sm:max-w-[245px]">
-              <label htmlFor="flute-scale-select" className="block text-[10px] sm:text-[11px] font-semibold tracking-wide text-amber-300 mb-1">
+              <label htmlFor="flute-scale-select" className="block text-[11px] font-bold tracking-wide text-stone-700 mb-1">
                 Flute Scale (Sa)
               </label>
               <select
                 id="flute-scale-select"
                 value={selectedScaleId}
                 onChange={e => setSelectedScaleId(e.target.value)}
-                className="w-full h-[36px] sm:h-[40px] bg-[#361c12] border border-amber-400/35 rounded-lg sm:rounded-xl px-2.5 sm:px-3 text-xs sm:text-sm font-semibold text-stone-50 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+                className="w-full h-[38px] sm:h-[40px] bg-white border border-stone-300 rounded-xl px-3 text-xs sm:text-sm font-semibold text-stone-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 cursor-pointer"
               >
-                <optgroup label="Medium Flutes (Most Common)" className="text-[#23110a] bg-white">
+                <optgroup label="Medium Flutes (Most Common)" className="text-stone-900 bg-white">
                   {FLUTE_SCALES.filter(s => s.category === 'Medium').map(s => (
                     <option key={s.id} value={s.id}>{s.label}</option>
                   ))}
                 </optgroup>
-                <optgroup label="Bass Flutes (Standard)" className="text-[#23110a] bg-white">
+                <optgroup label="Bass Flutes (Standard)" className="text-stone-900 bg-white">
                   {FLUTE_SCALES.filter(s => s.category === 'Bass').map(s => (
                     <option key={s.id} value={s.id}>{s.label}</option>
                   ))}
                 </optgroup>
-                <optgroup label="High Flutes" className="text-[#23110a] bg-white">
+                <optgroup label="High Flutes" className="text-stone-900 bg-white">
                   {FLUTE_SCALES.filter(s => s.category === 'High').map(s => (
                     <option key={s.id} value={s.id}>{s.label}</option>
                   ))}
                 </optgroup>
-                <optgroup label="Deep / Extra-Long Bass Flutes" className="text-[#23110a] bg-white">
+                <optgroup label="Deep / Extra-Long Bass Flutes" className="text-stone-900 bg-white">
                   {FLUTE_SCALES.filter(s => s.category === 'Deep Bass').map(s => (
                     <option key={s.id} value={s.id}>{s.label}</option>
                   ))}
@@ -974,19 +974,19 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
             {/* Room Sensitivity Selector + Mic Button row on mobile */}
             <div className="flex items-end gap-2 sm:flex-1 sm:max-w-[245px]">
               <div className="flex-1">
-                <span className="block text-[10px] sm:text-[11px] font-semibold tracking-wide text-amber-300 mb-1">
+                <span className="block text-[11px] font-bold tracking-wide text-stone-700 mb-1">
                   Room Sensitivity
                 </span>
-                <div className="grid grid-cols-3 bg-[#361c12] border border-amber-400/30 rounded-lg sm:rounded-xl p-0.5 sm:p-1 gap-0.5 sm:gap-1">
+                <div className="grid grid-cols-3 bg-stone-200/75 border border-stone-200 rounded-xl p-0.5 sm:p-1 gap-0.5 sm:gap-1">
                   {(['quiet', 'normal', 'noisy'] as SensitivityLevel[]).map(level => (
                     <button
                       key={level}
                       type="button"
                       onClick={() => setSensitivity(level)}
-                      className={`py-1.5 px-1.5 sm:px-2 rounded-md sm:rounded-lg text-[10.5px] sm:text-xs font-bold transition whitespace-nowrap cursor-pointer ${
+                      className={`py-1.5 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                         sensitivity === level
-                          ? 'bg-amber-400 text-[#1e0d07] shadow-xs'
-                          : 'text-stone-200 hover:text-white hover:bg-white/10'
+                          ? 'bg-white text-stone-900 shadow-xs'
+                          : 'text-stone-600 hover:text-stone-900 hover:bg-white/60'
                       }`}
                     >
                       {level === 'quiet' ? 'Quiet' : level === 'normal' ? 'Normal' : 'Noisy'}
@@ -999,10 +999,10 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
               <button
                 type="button"
                 onClick={handleToggleListening}
-                className={`sm:hidden h-[34px] inline-flex items-center justify-center gap-1.5 px-3.5 rounded-lg text-xs font-extrabold transition shadow-md whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98] ${
+                className={`sm:hidden h-[36px] inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs font-bold transition shadow-sm whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98] ${
                   isListening
-                    ? 'bg-rose-600 hover:bg-rose-500 text-white'
-                    : 'bg-amber-400 hover:bg-amber-300 text-[#1e0d07]'
+                    ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                    : 'bg-amber-600 hover:bg-amber-700 text-white'
                 }`}
               >
                 {isListening ? (
@@ -1024,10 +1024,10 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
           <button
             type="button"
             onClick={handleToggleListening}
-            className={`hidden sm:inline-flex w-auto min-h-[40px] items-center justify-center gap-2 px-6 py-2 rounded-xl text-sm font-extrabold transition shadow-md whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`hidden sm:inline-flex w-auto min-h-[40px] items-center justify-center gap-2 px-6 py-2 rounded-xl text-sm font-bold transition shadow-sm whitespace-nowrap shrink-0 cursor-pointer ${
               isListening
-                ? 'bg-rose-600 hover:bg-rose-500 text-white'
-                : 'bg-amber-400 hover:bg-amber-300 text-[#1e0d07]'
+                ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                : 'bg-amber-600 hover:bg-amber-700 text-white'
             }`}
           >
             {isListening ? (
@@ -1046,89 +1046,88 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
 
         {/* Error Alert */}
         {micError && (
-          <div className="mx-2.5 sm:mx-6 mt-2.5 sm:mt-4 p-2.5 sm:p-3.5 rounded-lg sm:rounded-xl bg-rose-50 border border-rose-400 text-rose-950 text-[11px] sm:text-sm font-medium leading-relaxed">
+          <div className="mx-3 sm:mx-6 mt-3 sm:mt-4 p-3 sm:p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm font-medium leading-relaxed">
             {micError}
           </div>
         )}
 
         {/* Stage Header Bar: Live note first (compact) on mobile; dead-center on desktop */}
-        <div className="bg-[#f4ecdd] border-b border-[#bfa988] px-2.5 py-2.5 sm:px-6 sm:py-4">
-          <div className="flex flex-col md:grid md:grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-3.5">
+        <div className="bg-white border-b border-stone-200 px-3 py-3 sm:px-6 sm:py-4">
+          <div className="flex flex-col md:grid md:grid-cols-[1fr_auto_1fr] items-center gap-3 md:gap-4">
             {/* Compact Center Live Main Note */}
             <div
               aria-live="polite"
               aria-label="Current main note being played"
-              className={`w-full md:w-auto md:order-2 mx-auto rounded-xl sm:rounded-2xl bg-[#23110a] border-2 px-3.5 py-1.5 sm:px-5 sm:py-2.5 md:min-w-[205px] text-center shadow-sm sm:shadow-md transition-colors relative overflow-hidden ${
-                saptakStyle ? saptakStyle.liveBorderClass : 'border-[#7a5b3e]'
+              className={`w-full md:w-auto md:order-2 mx-auto rounded-xl sm:rounded-2xl bg-stone-50 border-2 px-4 py-2 sm:px-5 sm:py-2.5 md:min-w-[205px] text-center shadow-xs transition-colors relative overflow-hidden ${
+                saptakStyle ? saptakStyle.liveBorderClass : 'border-stone-200'
               }`}
             >
               {saptakStyle && (
                 <div className={`absolute inset-x-0 top-0 h-1 ${saptakStyle.liveAccentBar}`} />
               )}
               {detected && detectedOctaveLabel && saptakStyle ? (
-                <div className="flex items-center justify-center gap-2.5 md:flex-col md:gap-0">
+                <div className="flex items-center justify-center gap-3 md:flex-col md:gap-0">
                   <div className="flex items-baseline justify-center gap-2">
                     {showSargam && (
-                      <span className="text-2xl sm:text-4xl font-display font-black text-amber-50 leading-none tracking-tight tabular-nums">
+                      <span className="text-2xl sm:text-4xl font-display font-black text-stone-900 leading-none tracking-tight tabular-nums">
                         {detected.sargamDisplay}
                       </span>
                     )}
                     {displayMode === 'both' && (
-                      <span className="text-sm sm:text-xl font-light text-amber-300/60 leading-none" aria-hidden="true">·</span>
+                      <span className="text-sm sm:text-xl font-light text-stone-400 leading-none" aria-hidden="true">·</span>
                     )}
                     {showWestern && (
                       <span
                         className={`font-display font-black leading-none tracking-tight tabular-nums ${
                           displayMode === 'western'
-                            ? 'text-2xl sm:text-4xl text-emerald-300'
-                            : 'text-lg sm:text-2xl text-emerald-300'
+                            ? 'text-2xl sm:text-4xl text-emerald-700'
+                            : 'text-lg sm:text-2xl text-emerald-700'
                         }`}
                       >
                         {detected.westernNote}
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center justify-center gap-1 md:mt-1.5 leading-none">
-                    <span className={`text-[10px] sm:text-[11px] font-bold tracking-wide ${saptakStyle.liveOctaveText}`}>
+                  <div className="flex items-center justify-center gap-1.5 md:mt-1.5 leading-none">
+                    <span className={`text-[10.5px] sm:text-[11px] font-bold tracking-wide ${saptakStyle.liveOctaveText}`}>
                       {detectedOctaveLabel}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] text-stone-400" aria-hidden="true">·</span>
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-stone-200 tabular-nums">
+                    <span className="text-[10.5px] sm:text-[11px] text-stone-400" aria-hidden="true">·</span>
+                    <span className="text-[10.5px] sm:text-[11px] font-semibold text-stone-600 tabular-nums">
                       {detected.freq.toFixed(0)} Hz
                     </span>
                   </div>
                 </div>
               ) : (
                 <div className="flex items-center justify-center gap-2 md:flex-col md:gap-0 py-0.5">
-                  <span className="text-xl sm:text-3xl font-display font-extrabold text-amber-200/70 leading-none">
+                  <span className="text-xl sm:text-3xl font-display font-extrabold text-stone-400 leading-none">
                     —
                   </span>
-                  <span className="text-[10.5px] sm:text-[11px] font-medium text-stone-300 md:mt-1 leading-none whitespace-nowrap">
+                  <span className="text-[11px] font-medium text-stone-500 md:mt-1 leading-none whitespace-nowrap">
                     {isListening ? 'Play a note' : 'Mic is off'}
                   </span>
                 </div>
               )}
             </div>
 
-            {/* Mobile combined row: Title/count on left + Mode toggle on right; split on desktop */}
-            <div className="w-full md:contents flex items-center justify-between gap-2">
-              {/* Heading + unboxed count */}
-              <div className="md:order-1 flex items-center justify-start gap-1.5 sm:gap-2 min-w-0">
-                <h2 className="text-xs sm:text-xl font-display font-extrabold text-[#23110a] tracking-tight whitespace-nowrap">
+            {/* Clean mobile layout: Heading + padded note count on their own clean row, switcher cleanly below; split on desktop */}
+            <div className="w-full md:contents flex flex-col gap-2.5">
+              {/* Heading + cleanly padded note count badge */}
+              <div className="md:order-1 flex items-center justify-between md:justify-start gap-2.5 px-0.5">
+                <h2 className="text-sm sm:text-xl font-display font-extrabold text-stone-900 tracking-tight whitespace-nowrap">
                   All Notes Played
                 </h2>
-                <span className="text-stone-400 text-xs" aria-hidden="true">·</span>
-                <span className="text-[11px] sm:text-sm font-semibold text-stone-700 tabular-nums whitespace-nowrap">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] sm:text-xs font-bold text-amber-900 tabular-nums whitespace-nowrap">
                   {history.length} {history.length === 1 ? 'note' : 'notes'}
                 </span>
               </div>
 
               {/* Right: Both / Sargam / Western View Switcher */}
-              <div className="md:order-3 flex items-center justify-end shrink-0">
+              <div className="md:order-3 flex items-center justify-center md:justify-end shrink-0">
                 <div
                   role="tablist"
                   aria-label="Notation Display Mode"
-                  className="inline-flex items-center bg-[#ddd0b8] border border-[#b59d7a] rounded-lg sm:rounded-xl p-0.5 sm:p-1 gap-0.5"
+                  className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center bg-stone-100 border border-stone-200 rounded-xl p-1 gap-1"
                 >
                   {([
                     { id: 'both', label: 'Both' },
@@ -1141,10 +1140,10 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                       role="tab"
                       aria-selected={displayMode === opt.id}
                       onClick={() => setDisplayMode(opt.id)}
-                      className={`px-2 py-1 sm:px-3 sm:py-1.5 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-bold transition whitespace-nowrap cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                         displayMode === opt.id
-                          ? 'bg-[#23110a] text-amber-200 shadow-xs'
-                          : 'text-[#3b2116] hover:bg-[#efe6d6]'
+                          ? 'bg-white text-stone-900 shadow-xs'
+                          : 'text-stone-600 hover:text-stone-900 hover:bg-white/60'
                       }`}
                     >
                       {opt.label}
@@ -1156,14 +1155,14 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
           </div>
         </div>
 
-        {/* HERO STAGE: Warm Parchment Playing Desk */}
-        <div className="p-2.5 sm:p-6 space-y-2.5 sm:space-y-4 bg-[#e8dcc8]">
-          {/* Compact Action & Octave Legend Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
-            <div className="flex items-center justify-center sm:justify-start gap-3 sm:gap-4 text-[10.5px] sm:text-xs font-bold text-[#3b2116]">
+        {/* HERO STAGE: Clean White Playing Desk */}
+        <div className="p-3 sm:p-6 space-y-3 sm:space-y-4 bg-white">
+          {/* Action & Octave Legend Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+            <div className="flex items-center justify-center sm:justify-start gap-3.5 sm:gap-4 text-[11px] sm:text-xs font-semibold text-stone-700">
               {legendItems.map(item => (
-                <span key={item.label} className="inline-flex items-center gap-1 whitespace-nowrap">
-                  <span className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-xs ${item.dotClass}`} />
+                <span key={item.label} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span className={`w-2.5 h-2.5 rounded-xs ${item.dotClass}`} />
                   <span>{item.label}</span>
                 </span>
               ))}
@@ -1173,13 +1172,13 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
               <button
                 type="button"
                 onClick={() => setIsLoggingPaused(p => !p)}
-                className={`inline-flex items-center justify-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-md sm:rounded-lg text-[10.5px] sm:text-xs font-bold border transition whitespace-nowrap cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold border transition whitespace-nowrap cursor-pointer ${
                   isLoggingPaused
-                    ? 'bg-amber-200 text-[#23110a] border-amber-500 hover:bg-amber-300'
-                    : 'bg-[#f9f4eb] text-[#23110a] border-[#b59d7a] hover:bg-white'
+                    ? 'bg-amber-100 text-amber-950 border-amber-400 hover:bg-amber-200'
+                    : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-50'
                 }`}
               >
-                {isLoggingPaused ? <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+                {isLoggingPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                 <span>{isLoggingPaused ? 'Resume' : 'Pause'}</span>
               </button>
               {showSargam && (
@@ -1187,9 +1186,9 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                   type="button"
                   disabled={history.length === 0}
                   onClick={() => handleCopySequence('sargam')}
-                  className="inline-flex items-center justify-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-md sm:rounded-lg text-[10.5px] sm:text-xs font-bold bg-[#23110a] text-amber-100 hover:bg-[#3b1d12] disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap cursor-pointer"
                 >
-                  {copiedMode === 'sargam' ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-300" /> : <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+                  {copiedMode === 'sargam' ? <Check className="w-3.5 h-3.5 text-emerald-200" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedMode === 'sargam' ? 'Copied' : (<><span className="hidden sm:inline">Copy </span>Sargam</>)}</span>
                 </button>
               )}
@@ -1198,9 +1197,9 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                   type="button"
                   disabled={history.length === 0}
                   onClick={() => handleCopySequence('western')}
-                  className="inline-flex items-center justify-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-md sm:rounded-lg text-[10.5px] sm:text-xs font-bold bg-[#065f46] text-white hover:bg-[#047857] disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap cursor-pointer"
                 >
-                  {copiedMode === 'western' ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+                  {copiedMode === 'western' ? <Check className="w-3.5 h-3.5 text-emerald-200" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedMode === 'western' ? 'Copied' : (<><span className="hidden sm:inline">Copy </span>Western</>)}</span>
                 </button>
               )}
@@ -1208,30 +1207,30 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                 type="button"
                 disabled={history.length === 0}
                 onClick={handleClearHistory}
-                className="inline-flex items-center justify-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-md sm:rounded-lg text-[10.5px] sm:text-xs font-bold bg-[#f9f4eb] text-rose-800 border border-rose-300 hover:bg-rose-50 disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 disabled:opacity-40 disabled:cursor-not-allowed transition whitespace-nowrap cursor-pointer"
                 aria-label="Clear played notes"
               >
-                <Trash2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <Trash2 className="w-3.5 h-3.5" />
                 <span>Clear</span>
               </button>
             </div>
           </div>
 
-          {/* Compact Note Tiles Grid (4-col Both / 5-col single on mobile; spacious wrap on desktop) */}
+          {/* Note Tiles Grid (4-col Both / 5-col single on mobile; wrap on desktop) */}
           {history.length === 0 ? (
-            <div className="rounded-xl sm:rounded-2xl border-2 border-dashed border-[#a68f6d] bg-[#f4ecdd] min-h-[126px] sm:min-h-[190px] flex flex-col items-center justify-center p-4 sm:p-6 text-center space-y-1.5 sm:space-y-2.5">
-              <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-[#23110a] text-amber-300 flex items-center justify-center shadow-xs">
+            <div className="rounded-xl sm:rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50/70 min-h-[130px] sm:min-h-[190px] flex flex-col items-center justify-center p-4 sm:p-6 text-center space-y-2 sm:space-y-2.5">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
                 <Music className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="text-sm sm:text-lg font-display font-extrabold text-[#23110a]">
+              <p className="text-sm sm:text-lg font-display font-extrabold text-stone-900">
                 Your played notes will appear here
               </p>
-              <p className="text-[11px] sm:text-sm text-stone-700 max-w-md leading-snug sm:leading-relaxed">
-                Press <strong className="text-[#23110a]">Start Mic</strong> and play notes on your flute—each main note logs in order.
+              <p className="text-[11px] sm:text-sm text-stone-600 max-w-md leading-snug sm:leading-relaxed">
+                Press <strong className="text-stone-900">Start Mic</strong> and play notes on your flute—each main note logs in order.
               </p>
             </div>
           ) : (
-            <div className="min-h-[126px] sm:min-h-[190px] rounded-xl sm:rounded-2xl bg-[#d9cbb3]/70 border border-[#b59d7a] p-2 sm:p-5">
+            <div className="min-h-[130px] sm:min-h-[190px] rounded-xl sm:rounded-2xl bg-stone-50 border border-stone-200 p-2.5 sm:p-5">
               <div
                 className={`grid ${
                   displayMode === 'both' ? 'grid-cols-4' : 'grid-cols-5'
@@ -1243,7 +1242,7 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                   return (
                     <div
                       key={item.id}
-                      className={`rounded-lg sm:rounded-xl border border-t-[3px] sm:border-t-[4px] px-1 py-1.5 sm:px-4 sm:py-3 text-center transition shadow-xs sm:shadow-sm ${style.classicCardClass} ${
+                      className={`rounded-lg sm:rounded-xl border border-t-[3px] sm:border-t-[4px] px-1.5 py-2 sm:px-4 sm:py-3 text-center transition shadow-2xs sm:shadow-xs ${style.classicCardClass} ${
                         displayMode === 'both' ? 'sm:min-w-[92px]' : 'sm:min-w-[84px]'
                       }`}
                       title={
@@ -1254,19 +1253,19 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                             : `#${idx + 1}: ${item.sargam} / ${item.westernNote} (${octaveWord})`
                       }
                     >
-                      <div className="text-[8.5px] sm:text-[10px] font-bold text-stone-600 tabular-nums leading-none mb-1 sm:mb-1.5">
+                      <div className="text-[9px] sm:text-[10px] font-bold text-stone-500 tabular-nums leading-none mb-1 sm:mb-1.5">
                         #{idx + 1}
                       </div>
 
                       {displayMode === 'both' && (
                         <>
-                          <div className="text-lg sm:text-3xl font-display font-black leading-none text-[#1c0e08]">
+                          <div className="text-lg sm:text-3xl font-display font-black leading-none text-stone-900">
                             {item.sargam}
                           </div>
-                          <div className="text-[10px] sm:text-sm font-extrabold text-emerald-900 leading-tight mt-0.5 sm:mt-1.5">
+                          <div className="text-[10px] sm:text-sm font-extrabold text-emerald-800 leading-tight mt-1 sm:mt-1.5">
                             {item.westernNote}
                           </div>
-                          <div className="text-[8.5px] sm:text-[10px] font-bold text-stone-700 leading-none mt-0.5 truncate">
+                          <div className="text-[8.5px] sm:text-[10px] font-semibold text-stone-600 leading-none mt-0.5 truncate">
                             {octaveWord}
                           </div>
                         </>
@@ -1274,10 +1273,10 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
 
                       {displayMode === 'sargam' && (
                         <>
-                          <div className="text-lg sm:text-4xl font-display font-black leading-none text-[#1c0e08]">
+                          <div className="text-lg sm:text-4xl font-display font-black leading-none text-stone-900">
                             {item.sargam}
                           </div>
-                          <div className="text-[8.5px] sm:text-[10px] font-bold text-stone-700 leading-none mt-1 sm:mt-1.5 truncate">
+                          <div className="text-[8.5px] sm:text-[10px] font-semibold text-stone-600 leading-none mt-1 sm:mt-1.5 truncate">
                             {octaveWord}
                           </div>
                         </>
@@ -1285,10 +1284,10 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
 
                       {displayMode === 'western' && (
                         <>
-                          <div className="text-lg sm:text-4xl font-display font-black leading-none text-emerald-950">
+                          <div className="text-lg sm:text-4xl font-display font-black leading-none text-emerald-900">
                             {item.westernNote}
                           </div>
-                          <div className="text-[8.5px] sm:text-[10px] font-bold text-stone-700 leading-none mt-1 sm:mt-1.5 truncate">
+                          <div className="text-[8.5px] sm:text-[10px] font-semibold text-stone-600 leading-none mt-1 sm:mt-1.5 truncate">
                             {octaveWord}
                           </div>
                         </>
@@ -1301,22 +1300,22 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
           )}
         </div>
 
-        {/* Bottom Mahogany Secondary Readout & Tuning Strip */}
-        <div className="bg-[#2a140d] text-stone-100 border-t border-amber-500/35 px-2.5 py-2.5 sm:px-6 sm:py-4">
+        {/* Bottom Classic Secondary Readout & Tuning Strip */}
+        <div className="bg-stone-50 text-stone-800 border-t border-stone-200 px-3 py-3 sm:px-6 sm:py-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4">
             {/* Smaller Secondary Readouts */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-5">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-5">
               {showSargam && (
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-amber-300/90 whitespace-nowrap">
+                  <span className="text-[11px] font-semibold text-stone-600 whitespace-nowrap">
                     Sargam
                   </span>
-                  <div className="flex items-baseline gap-1 bg-[#3c1e14] border border-amber-400/30 rounded-md sm:rounded-lg px-2 py-1 sm:px-3 sm:py-1.5 min-w-[46px] sm:min-w-[68px] justify-center">
-                    <span className="text-sm sm:text-lg font-display font-extrabold text-amber-50 leading-none">
+                  <div className="flex items-baseline gap-1 bg-white border border-amber-200 rounded-lg px-2.5 py-1 sm:px-3 sm:py-1.5 min-w-[48px] sm:min-w-[68px] justify-center shadow-2xs">
+                    <span className="text-sm sm:text-lg font-display font-extrabold text-stone-900 leading-none">
                       {detected ? detected.sargamDisplay : '—'}
                     </span>
                     {detected && (
-                      <span className="hidden sm:inline text-[11px] font-medium text-amber-200/80 leading-none">
+                      <span className="hidden sm:inline text-[11px] font-medium text-amber-800 leading-none">
                         {detected.swaraShort}
                       </span>
                     )}
@@ -1326,11 +1325,11 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
 
               {showWestern && (
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-300/90 whitespace-nowrap">
+                  <span className="text-[11px] font-semibold text-stone-600 whitespace-nowrap">
                     Western
                   </span>
-                  <div className="flex items-baseline gap-1 bg-[#142d25] border border-emerald-400/30 rounded-md sm:rounded-lg px-2 py-1 sm:px-3 sm:py-1.5 min-w-[46px] sm:min-w-[68px] justify-center">
-                    <span className="text-sm sm:text-lg font-display font-extrabold text-emerald-100 leading-none">
+                  <div className="flex items-baseline gap-1 bg-white border border-emerald-200 rounded-lg px-2.5 py-1 sm:px-3 sm:py-1.5 min-w-[48px] sm:min-w-[68px] justify-center shadow-2xs">
+                    <span className="text-sm sm:text-lg font-display font-extrabold text-emerald-800 leading-none">
                       {detected ? detected.westernNote : '—'}
                     </span>
                   </div>
@@ -1339,10 +1338,10 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
 
               {detected && detectedOctaveLabel && saptakStyle && (
                 <div className="inline-flex items-center gap-1.5 sm:gap-2">
-                  <span className={`inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border text-[10px] sm:text-[11px] font-bold ${saptakStyle.darkBadgeClass}`}>
+                  <span className={`inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md border text-[10.5px] sm:text-[11px] font-bold ${saptakStyle.darkBadgeClass}`}>
                     {detectedOctaveLabel}
                   </span>
-                  <span className="text-[11px] sm:text-xs font-semibold text-stone-200 tabular-nums whitespace-nowrap">
+                  <span className="text-[11px] sm:text-xs font-semibold text-stone-700 tabular-nums whitespace-nowrap">
                     {detected.freq.toFixed(0)} Hz
                   </span>
                 </div>
@@ -1351,20 +1350,20 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
 
             {/* Subtle Inline Tuning & Signal Meters */}
             <div className="flex items-center gap-3 sm:gap-5 w-full md:w-auto md:min-w-[270px]">
-              <div className="flex-1 space-y-0.5 sm:space-y-1">
-                <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-stone-300">
+              <div className="flex-1 space-y-1">
+                <div className="flex items-center justify-between text-[10.5px] sm:text-[11px] font-semibold text-stone-600">
                   <span>{detected ? (isInTune ? 'In Tune' : detected.cents < 0 ? 'Flat' : 'Sharp') : 'Tuning'}</span>
-                  <span className={`tabular-nums ${detected ? (isInTune ? 'text-emerald-300' : 'text-amber-300') : ''}`}>
+                  <span className={`tabular-nums font-bold ${detected ? (isInTune ? 'text-emerald-700' : 'text-amber-700') : ''}`}>
                     {detected ? `${detected.cents > 0 ? `+${detected.cents}` : detected.cents}¢` : '0¢'}
                   </span>
                 </div>
-                <div className="relative h-2 rounded-full bg-[#452418] overflow-hidden border border-white/10">
-                  <div className="absolute inset-y-0 left-[40%] right-[40%] bg-emerald-400/25" />
-                  <div className="absolute inset-y-0 left-1/2 -translate-x-px w-px bg-stone-300/70" />
+                <div className="relative h-2 rounded-full bg-stone-200 overflow-hidden border border-stone-300/60">
+                  <div className="absolute inset-y-0 left-[40%] right-[40%] bg-emerald-500/20" />
+                  <div className="absolute inset-y-0 left-1/2 -translate-x-px w-px bg-stone-400" />
                   {detected && (
                     <div
                       className={`absolute top-0 bottom-0 w-2 -ml-1 rounded-full transition-all duration-75 ${
-                        isInTune ? 'bg-emerald-400' : 'bg-amber-400'
+                        isInTune ? 'bg-emerald-600' : 'bg-amber-600'
                       }`}
                       style={{ left: `${centsPercent}%` }}
                     />
@@ -1372,17 +1371,17 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                 </div>
               </div>
 
-              <div className="w-20 sm:w-24 shrink-0 space-y-0.5 sm:space-y-1">
-                <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-stone-300">
+              <div className="w-20 sm:w-24 shrink-0 space-y-1">
+                <div className="flex items-center justify-between text-[10.5px] sm:text-[11px] font-semibold text-stone-600">
                   <span className="inline-flex items-center gap-1">
-                    <Volume2 className="w-3 h-3 text-amber-300" />
+                    <Volume2 className="w-3 h-3 text-amber-700" />
                     Signal
                   </span>
-                  <span className="tabular-nums">{isListening ? `${inputLevel}%` : 'Off'}</span>
+                  <span className="tabular-nums font-bold">{isListening ? `${inputLevel}%` : 'Off'}</span>
                 </div>
-                <div className="h-2 rounded-full bg-[#452418] overflow-hidden border border-white/10">
+                <div className="h-2 rounded-full bg-stone-200 overflow-hidden border border-stone-300/60">
                   <div
-                    className="h-full rounded-full bg-amber-400 transition-all duration-75"
+                    className="h-full rounded-full bg-amber-500 transition-all duration-75"
                     style={{ width: `${isListening ? inputLevel : 0}%` }}
                   />
                 </div>
@@ -1390,10 +1389,10 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
             </div>
           </div>
 
-          <div className="mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] sm:text-[11px] text-stone-300">
-            <span>Flute: <strong className="text-amber-200">{selectedScale.shortLabel}</strong><span className="hidden sm:inline text-stone-300"> ({selectedScale.label})</span></span>
+          <div className="mt-2.5 pt-2.5 border-t border-stone-200 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10.5px] sm:text-[11px] text-stone-600">
+            <span>Flute: <strong className="text-stone-900">{selectedScale.shortLabel}</strong><span className="hidden sm:inline text-stone-500"> ({selectedScale.label})</span></span>
             <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 shrink-0" />
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               <span>Private in browser</span>
             </span>
           </div>
@@ -1401,15 +1400,15 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
       </section>
 
       {/* Classic 3-Octave Reference Strip */}
-      <section className="bg-[#f7f1e6] rounded-xl sm:rounded-2xl border border-[#b59d7a] shadow-xs p-3 sm:p-6 space-y-2.5 sm:space-y-3">
+      <section className="bg-white rounded-2xl border border-stone-200 shadow-xs p-3 sm:p-6 space-y-2.5 sm:space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <h2 className="text-sm sm:text-lg font-display font-extrabold text-[#23110a]">
+          <h2 className="text-sm sm:text-lg font-display font-extrabold text-stone-900">
             Live Scale Map ({selectedScale.shortLabel})
           </h2>
-          <span className="text-xs text-stone-700 font-medium hidden sm:inline">
+          <span className="text-xs text-stone-600 font-medium hidden sm:inline">
             Highlights each note as you play
           </span>
-          <span className="text-[10px] text-stone-600 font-medium sm:hidden">
+          <span className="text-[10.5px] text-stone-500 font-medium sm:hidden">
             Swipe sideways
           </span>
         </div>
@@ -1423,9 +1422,9 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
               return (
                 <div key={row.offset} className="flex items-center gap-2 sm:gap-2.5">
                   <div className="w-16 sm:w-20 shrink-0">
-                    <div className="text-[10.5px] sm:text-xs font-extrabold text-[#23110a] leading-tight">{primaryLabel}</div>
+                    <div className="text-[10.5px] sm:text-xs font-extrabold text-stone-900 leading-tight">{primaryLabel}</div>
                     {displayMode === 'both' && (
-                      <div className="text-[9.5px] sm:text-[10px] font-medium text-stone-600 leading-tight">{secondaryLabel}</div>
+                      <div className="text-[9.5px] sm:text-[10px] font-medium text-stone-500 leading-tight">{secondaryLabel}</div>
                     )}
                   </div>
                   <div className="flex-1 grid grid-cols-12 gap-0.5 sm:gap-1">
@@ -1441,8 +1440,8 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                             isActive
                               ? `${rowStyle.activeCellClass} border-transparent scale-105 z-10`
                               : swara.type === 'Komal' || swara.type === 'Teevra'
-                                ? 'bg-[#e6dac6] border-[#c4b195] text-stone-700'
-                                : 'bg-[#fffdf9] border-[#b59d7a] text-[#23110a]'
+                                ? 'bg-stone-100 border-stone-200 text-stone-600'
+                                : 'bg-white border-stone-300 text-stone-900'
                           }`}
                         >
                           {showSargam && (
@@ -1452,7 +1451,7 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                             <div
                               className={`${
                                 showSargam ? 'text-[9px] sm:text-[10px] mt-0.5 sm:mt-1 font-semibold' : 'text-[10px] sm:text-[11px] font-extrabold'
-                              } leading-none ${isActive ? 'text-white font-bold' : showSargam ? 'text-stone-600' : ''}`}
+                              } leading-none ${isActive ? 'text-white font-bold' : showSargam ? 'text-stone-500' : ''}`}
                             >
                               {cellWestern}
                             </div>
@@ -1469,19 +1468,19 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
       </section>
 
       {/* How to Use Guide */}
-      <section aria-labelledby="how-to-use-heading" className="bg-[#f7f1e6] rounded-2xl border border-[#b59d7a] p-4 sm:p-6 space-y-4">
+      <section aria-labelledby="how-to-use-heading" className="bg-white rounded-2xl border border-stone-200 shadow-xs p-4 sm:p-6 space-y-4">
         <div className="space-y-1">
-          <h2 id="how-to-use-heading" className="text-base sm:text-lg font-display font-extrabold text-[#23110a]">
+          <h2 id="how-to-use-heading" className="text-base sm:text-lg font-display font-extrabold text-stone-900">
             How to Use the Flute Note Detector
           </h2>
-          <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+          <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
             Follow these quick steps for the most accurate note and octave detection on any Western flute or bansuri.
           </p>
         </div>
 
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 text-xs sm:text-sm text-stone-600 leading-relaxed">
           <li className="space-y-1">
-            <h3 className="font-display font-extrabold text-[#23110a]">
+            <h3 className="font-display font-extrabold text-stone-900">
               1. Choose the Correct Flute Scale
             </h3>
             <p>
@@ -1490,16 +1489,16 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
           </li>
 
           <li className="space-y-1">
-            <h3 className="font-display font-extrabold text-[#23110a]">
+            <h3 className="font-display font-extrabold text-stone-900">
               2. Pick Room Sensitivity
             </h3>
             <p>
-              In a very silent room, choose <strong className="text-[#23110a]">Quiet</strong>. If you have a fan, AC, or background chatter nearby, choose <strong className="text-[#23110a]">Noisy</strong>. Otherwise, leave it on <strong className="text-[#23110a]">Normal</strong>.
+              In a very silent room, choose <strong className="text-stone-900">Quiet</strong>. If you have a fan, AC, or background chatter nearby, choose <strong className="text-stone-900">Noisy</strong>. Otherwise, leave it on <strong className="text-stone-900">Normal</strong>.
             </p>
           </li>
 
           <li className="space-y-1">
-            <h3 className="font-display font-extrabold text-[#23110a]">
+            <h3 className="font-display font-extrabold text-stone-900">
               3. Stay Close to the Mic
             </h3>
             <p>
@@ -1508,7 +1507,7 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
           </li>
 
           <li className="space-y-1">
-            <h3 className="font-display font-extrabold text-[#23110a]">
+            <h3 className="font-display font-extrabold text-stone-900">
               4. Blow Slowly &amp; Clearly
             </h3>
             <p>
@@ -1517,16 +1516,16 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
           </li>
 
           <li className="space-y-1">
-            <h3 className="font-display font-extrabold text-[#23110a]">
+            <h3 className="font-display font-extrabold text-stone-900">
               5. Read &amp; Copy Your Notes
             </h3>
             <p>
-              Tap <strong className="text-[#23110a]">Start Mic</strong> and switch between <strong className="text-[#23110a]">Both</strong>, <strong className="text-[#23110a]">Sargam</strong> (Mandra, Madhya, Taar), or <strong className="text-[#23110a]">Western</strong> (Lower, Middle, Higher). Every played note logs in order and can be copied with one click.
+              Tap <strong className="text-stone-900">Start Mic</strong> and switch between <strong className="text-stone-900">Both</strong>, <strong className="text-stone-900">Sargam</strong> (Mandra, Madhya, Taar), or <strong className="text-stone-900">Western</strong> (Lower, Middle, Higher). Every played note logs in order and can be copied with one click.
             </p>
           </li>
 
           <li className="space-y-1">
-            <h3 className="font-display font-extrabold text-[#23110a]">
+            <h3 className="font-display font-extrabold text-stone-900">
               6. Pause Background Audio
             </h3>
             <p>
@@ -1538,66 +1537,66 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
 
       {/* Related Practice Tools */}
       <section className="space-y-3">
-        <h2 className="text-base sm:text-lg font-display font-extrabold text-[#23110a]">
+        <h2 className="text-base sm:text-lg font-display font-extrabold text-stone-900">
           More Free Flute Practice Tools
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           <button
             type="button"
             onClick={() => onViewChange?.('learn_tuner')}
-            className="text-left group min-h-[68px] bg-[#f7f1e6] hover:bg-[#efe4d0] active:bg-[#e7d8be] border border-[#b59d7a] hover:border-[#8a6539] rounded-2xl p-4 transition cursor-pointer flex items-start justify-between gap-3"
+            className="text-left group min-h-[68px] bg-white hover:bg-amber-50/50 active:bg-amber-50 border border-stone-200 hover:border-amber-300 rounded-2xl p-4 shadow-2xs transition cursor-pointer flex items-start justify-between gap-3"
           >
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#23110a]">
-                <Radio className="w-4 h-4 text-amber-700" />
+              <div className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                <Radio className="w-4 h-4 text-amber-600" />
                 <span>Online Flute Tuner</span>
               </div>
-              <p className="text-xs text-stone-700">Precision A=440Hz needle tuner for fine-tuning each note.</p>
+              <p className="text-xs text-stone-600">Precision A=440Hz needle tuner for fine-tuning each note.</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-stone-500 group-hover:text-[#8a3a0f] shrink-0 mt-0.5 transition" />
+            <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-amber-700 shrink-0 mt-0.5 transition" />
           </button>
 
           <button
             type="button"
             onClick={() => onViewChange?.('tanpura')}
-            className="text-left group min-h-[68px] bg-[#f7f1e6] hover:bg-[#efe4d0] active:bg-[#e7d8be] border border-[#b59d7a] hover:border-[#8a6539] rounded-2xl p-4 transition cursor-pointer flex items-start justify-between gap-3"
+            className="text-left group min-h-[68px] bg-white hover:bg-amber-50/50 active:bg-amber-50 border border-stone-200 hover:border-amber-300 rounded-2xl p-4 shadow-2xs transition cursor-pointer flex items-start justify-between gap-3"
           >
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#23110a]">
-                <Radio className="w-4 h-4 text-emerald-700" />
+              <div className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                <Radio className="w-4 h-4 text-emerald-600" />
                 <span>Tanpura Drone</span>
               </div>
-              <p className="text-xs text-stone-700">Steady Pa-Sa / Ma-Sa drone to train your ear while practicing.</p>
+              <p className="text-xs text-stone-600">Steady Pa-Sa / Ma-Sa drone to train your ear while practicing.</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-stone-500 group-hover:text-[#8a3a0f] shrink-0 mt-0.5 transition" />
+            <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-amber-700 shrink-0 mt-0.5 transition" />
           </button>
 
           <button
             type="button"
             onClick={() => onViewChange?.('note_key_converter')}
-            className="text-left group min-h-[68px] bg-[#f7f1e6] hover:bg-[#efe4d0] active:bg-[#e7d8be] border border-[#b59d7a] hover:border-[#8a6539] rounded-2xl p-4 transition cursor-pointer flex items-start justify-between gap-3"
+            className="text-left group min-h-[68px] bg-white hover:bg-amber-50/50 active:bg-amber-50 border border-stone-200 hover:border-amber-300 rounded-2xl p-4 shadow-2xs transition cursor-pointer flex items-start justify-between gap-3"
           >
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#23110a]">
-                <Music className="w-4 h-4 text-indigo-700" />
+              <div className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                <Music className="w-4 h-4 text-indigo-600" />
                 <span>Note &amp; Key Converter</span>
               </div>
-              <p className="text-xs text-stone-700">Convert Sargam notations between any two bansuri scales.</p>
+              <p className="text-xs text-stone-600">Convert Sargam notations between any two bansuri scales.</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-stone-500 group-hover:text-[#8a3a0f] shrink-0 mt-0.5 transition" />
+            <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-amber-700 shrink-0 mt-0.5 transition" />
           </button>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="bg-[#f7f1e6] rounded-2xl border border-[#b59d7a] p-4 sm:p-6 space-y-3 sm:space-y-4">
+      <section className="bg-white rounded-2xl border border-stone-200 shadow-xs p-4 sm:p-6 space-y-3 sm:space-y-4">
         <div className="flex items-center gap-2">
-          <HelpCircle className="w-5 h-5 text-amber-700" />
-          <h2 className="text-base sm:text-lg font-display font-extrabold text-[#23110a]">
+          <HelpCircle className="w-5 h-5 text-amber-600" />
+          <h2 className="text-base sm:text-lg font-display font-extrabold text-stone-900">
             Frequently Asked Questions
           </h2>
         </div>
-        <div className="divide-y divide-[#d4c3a7]">
+        <div className="divide-y divide-stone-200">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openFaqIndex === idx;
             return (
@@ -1606,12 +1605,12 @@ export const FluteNoteDetectorView: React.FC<FluteNoteDetectorViewProps> = ({ on
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  className="w-full min-h-[44px] sm:min-h-0 flex items-center justify-between gap-3 text-left text-sm font-bold text-[#23110a] hover:text-[#8a3a0f] transition cursor-pointer py-1.5 sm:py-0"
+                  className="w-full min-h-[44px] sm:min-h-0 flex items-center justify-between gap-3 text-left text-sm font-bold text-stone-900 hover:text-amber-700 transition cursor-pointer py-1.5 sm:py-0"
                 >
                   <span>{item.q}</span>
-                  <ChevronDown className={`w-4 h-4 shrink-0 text-stone-600 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 shrink-0 text-stone-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
-                <p className={`mt-1.5 sm:mt-2 pb-2 sm:pb-0 text-xs sm:text-sm text-stone-700 leading-relaxed pr-4 sm:pr-6 ${isOpen ? 'block' : 'hidden'}`}>
+                <p className={`mt-1.5 sm:mt-2 pb-2 sm:pb-0 text-xs sm:text-sm text-stone-600 leading-relaxed pr-4 sm:pr-6 ${isOpen ? 'block' : 'hidden'}`}>
                   {item.a}
                 </p>
               </div>
