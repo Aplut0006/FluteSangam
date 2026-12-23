@@ -1952,7 +1952,7 @@ export default function App() {
 
           <FluteSangamChatbot 
             onViewChange={handleViewChange}
-            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'notation_requests'}
+            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'notation_requests' || currentView === 'flute_note_detector' || currentView === 'note_key_converter'}
             onOpenChange={setIsChatbotOpen}
           />
 
