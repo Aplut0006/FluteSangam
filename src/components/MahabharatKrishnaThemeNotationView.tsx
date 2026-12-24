@@ -175,9 +175,8 @@ export const MahabharatKrishnaThemeNotationView: React.FC<MahabharatKrishnaTheme
                 {/* Smartphone optimized grid: 2 cols on mobile, 3 on sm, 4 on md */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 sm:gap-2 text-center text-xs">
                   {phrase.units.map((unit, uIdx) => (
-                    <div key={uIdx} className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-2.5 border border-amber-200/80 shadow-3xs flex flex-col justify-center min-h-[54px] sm:min-h-[58px]">
-                      <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate px-0.5">{unit.lyric}</div>
-                      <div className="font-mono font-bold text-amber-950 text-xs sm:text-base mt-0.5 tracking-tight break-words">{unit.sargam}</div>
+                    <div key={uIdx} className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-2.5 border border-amber-200/80 shadow-3xs flex flex-col items-center justify-center min-h-[46px] sm:min-h-[52px]">
+                      <div className="font-mono font-bold text-amber-950 text-xs sm:text-base tracking-tight break-words">{unit.sargam}</div>
                     </div>
                   ))}
                 </div>
@@ -259,9 +258,8 @@ export const MahabharatKrishnaThemeNotationView: React.FC<MahabharatKrishnaTheme
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 sm:gap-2 text-center text-xs">
                   {phrase.units.map((unit, uIdx) => (
-                    <div key={uIdx} className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-2.5 border border-slate-200 shadow-3xs flex flex-col justify-center min-h-[54px] sm:min-h-[58px]">
-                      <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate px-0.5">{unit.lyric}</div>
-                      <div className="font-mono font-bold text-slate-900 text-xs sm:text-base mt-0.5 tracking-tight break-words">{unit.western}</div>
+                    <div key={uIdx} className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-2.5 border border-slate-200 shadow-3xs flex flex-col items-center justify-center min-h-[46px] sm:min-h-[52px]">
+                      <div className="font-mono font-bold text-slate-900 text-xs sm:text-base tracking-tight break-words">{unit.western}</div>
                     </div>
                   ))}
                 </div>

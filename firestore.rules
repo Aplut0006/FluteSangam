@@ -1,80 +1,145 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Helper to check if user is signed in
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper: check if user is signed in
     function isSignedIn() {
       return request.auth != null;
     }
 
-    // Helper to check if request is from the owner of the document
+    // Helper: check if request is from the document owner
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    // Helper to check if user is admin
+    // Helper: check if request is from verified admin account
     function isAdmin() {
-      return isSignedIn() && request.auth.token.email == 'aplut0006@gmail.com';
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'aplut0006@gmail.com';
     }
 
-    // Users collection
+    // Helper: path ID format guard to prevent oversized/malformed IDs
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Users collection (directory/chat requires signed-in reads; blocks unauthenticated scraping)
     match /users/{userId} {
-      allow read: if true;
-      allow create, update: if true;
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if isSignedIn();
+      allow create: if isValidId(userId) && (isOwner(userId) || isAdmin())
+        && (!request.resource.data.keys().hasAny(['uid']) || request.resource.data.uid == userId || isAdmin());
+      allow update: if isValidId(userId) && (isOwner(userId) || isAdmin())
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'isAdmin']);
       allow delete: if false;
 
-      // Saved Alankars subcollection for cross-device persistence
+      // Saved Alankars subcollection (strictly owner-only)
       match /saved_alankars/{alankarId} {
-        allow read, write: if true;
+        allow get, create, update, delete: if isOwner(userId) && isValidId(userId) && isValidId(alankarId);
+        allow list: if isOwner(userId) && isValidId(userId);
       }
     }
 
-    // Song requests collection
+    // Direct messages (strictly sender/receiver only)
+    match /direct_messages/{messageId} {
+      allow get: if isSignedIn() && isValidId(messageId)
+        && (resource.data.senderId == request.auth.uid || resource.data.receiverId == request.auth.uid);
+      allow list: if isSignedIn()
+        && (resource.data.senderId == request.auth.uid || resource.data.receiverId == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(messageId)
+        && request.resource.data.keys().hasAll(['chatId', 'senderId', 'receiverId', 'text', 'createdAt', 'read'])
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.receiverId is string
+        && request.resource.data.chatId is string
+        && request.resource.data.text is string && request.resource.data.text.size() <= 5000
+        && request.resource.data.read == false;
+      allow update: if isSignedIn() && isValidId(messageId) && (
+        // Sender can edit message text/editedAt
+        (resource.data.senderId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt'])
+          && request.resource.data.text is string && request.resource.data.text.size() <= 5000) ||
+        // Receiver can mark message as read
+        (resource.data.receiverId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+          && request.resource.data.read == true)
+      );
+      allow delete: if isSignedIn() && isValidId(messageId)
+        && resource.data.senderId == request.auth.uid;
+    }
+
+    // Posts collection (publicly readable even when logged out; authenticated writes)
+    match /posts/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if true;
+      allow create: if isSignedIn() && isValidId(postId)
+        && request.resource.data.authorId == request.auth.uid;
+      allow update: if isValidId(postId) && (
+        isAdmin() ||
+        (isSignedIn() && resource.data.authorId == request.auth.uid
+          && request.resource.data.authorId == resource.data.authorId) ||
+        (isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'likeCount', 'commentsCount']))
+      );
+      allow delete: if isValidId(postId) && (isAdmin() || (isSignedIn() && resource.data.authorId == request.auth.uid));
+
+      // Comments subcollection (publicly readable even when logged out; authenticated writes)
+      match /comments/{commentId} {
+        allow get: if isValidId(postId) && isValidId(commentId);
+        allow list: if isValidId(postId);
+        allow create: if isSignedIn() && isValidId(postId) && isValidId(commentId)
+          && request.resource.data.authorId == request.auth.uid;
+        allow update: if isValidId(postId) && isValidId(commentId) && (
+          isAdmin() ||
+          (isSignedIn() && resource.data.authorId == request.auth.uid
+            && request.resource.data.authorId == resource.data.authorId) ||
+          (isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'dislikes']))
+        );
+        allow delete: if isValidId(postId) && isValidId(commentId)
+          && (isAdmin() || (isSignedIn() && resource.data.authorId == request.auth.uid));
+      }
+    }
+
+    // Notifications collection (strictly scoped to recipient for read/update/delete, sender for create)
+    match /notifications/{notificationId} {
+      allow get: if isSignedIn() && isValidId(notificationId)
+        && resource.data.recipientId == request.auth.uid;
+      allow list: if isSignedIn()
+        && resource.data.recipientId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(notificationId)
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.recipientId is string;
+      allow update, delete: if isSignedIn() && isValidId(notificationId)
+        && resource.data.recipientId == request.auth.uid;
+    }
+
+    // Legacy song requests collection (publicly readable; authenticated writes)
     match /songRequests/{requestId} {
-      allow read: if true;
-      allow create: if true;
-      allow update: if true; // For liking requests & updating status when notation added
-      allow delete: if isAdmin() || (isSignedIn() && (
+      allow get: if isValidId(requestId);
+      allow list: if true;
+      allow create, update: if isSignedIn() && isValidId(requestId);
+      allow delete: if isValidId(requestId) && (isAdmin() || (isSignedIn() && (
         (resource.data.keys().hasAll(['userId']) && resource.data.userId == request.auth.uid) ||
-        (resource.data.keys().hasAll(['userEmail']) && request.auth.token.keys().hasAll(['email']) && resource.data.userEmail.lower() == request.auth.token.email.lower())
-      ));
+        (resource.data.keys().hasAll(['userEmail']) && request.auth.token.email_verified == true
+          && request.auth.token.keys().hasAll(['email'])
+          && resource.data.userEmail.lower() == request.auth.token.email.lower())
+      )));
 
       // Submitted notations subcollection
       match /notations/{notationId} {
-        allow read: if true;
-        allow create: if true;
-        allow update: if true; // For liking individual submitted notations
-        allow delete: if isAdmin() || (isSignedIn() && (
+        allow get: if isValidId(requestId) && isValidId(notationId);
+        allow list: if isValidId(requestId);
+        allow create, update: if isSignedIn() && isValidId(requestId) && isValidId(notationId);
+        allow delete: if isValidId(requestId) && isValidId(notationId) && (isAdmin() || (isSignedIn() && (
           (resource.data.keys().hasAll(['authorId']) && resource.data.authorId == request.auth.uid) ||
-          (resource.data.keys().hasAll(['authorEmail']) && request.auth.token.keys().hasAll(['email']) && resource.data.authorEmail.lower() == request.auth.token.email.lower())
-        ));
+          (resource.data.keys().hasAll(['authorEmail']) && request.auth.token.email_verified == true
+            && request.auth.token.keys().hasAll(['email'])
+            && resource.data.authorEmail.lower() == request.auth.token.email.lower())
+        )));
       }
-    }
-
-    // Direct messages
-    match /direct_messages/{messageId} {
-      allow read, create, update, delete: if true;
-    }
-
-    // Posts collection
-    match /posts/{postId} {
-      allow read: if true;
-      allow create: if true;
-      allow update: if isSignedIn(); // For liking posts
-      allow delete: if isAdmin() || (isSignedIn() && resource.data.authorId == request.auth.uid);
-
-      // Comments subcollection
-      match /comments/{commentId} {
-        allow read: if true;
-        allow create: if true;
-        allow update: if isSignedIn();
-        allow delete: if isAdmin() || (isSignedIn() && resource.data.authorId == request.auth.uid);
-      }
-    }
-
-    // Notifications collection
-    match /notifications/{notificationId} {
-      allow read, create: if isSignedIn();
-      allow update, delete: if isSignedIn() && resource.data.recipientId == request.auth.uid;
     }
   }
 }
