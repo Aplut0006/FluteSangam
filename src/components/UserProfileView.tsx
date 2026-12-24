@@ -44,12 +44,12 @@ export default function UserProfileView({
         setLoading(false);
       }
     }
-    if (userId && currentUser) {
+    if (userId && currentUser?.uid) {
       loadProfile();
     } else {
       setLoading(false);
     }
-  }, [userId, currentUser]);
+  }, [userId, currentUser?.uid]);
 
   if (!currentUser) {
     return (

@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { auth } from './lib/firebase';
-import { seedDatabaseIfEmpty, subscribeToPosts, getUserProfile, getUserProfileByEmail, subscribeToUnreadMessages, getPost, createUserProfile, generateUniqueUsername, markUserAsDeletedInFirestore, deletePost } from './lib/db';
+import { seedDatabaseIfEmpty, getPostsPage, getUserProfile, getUserProfileByEmail, subscribeToUnreadMessages, getPost, createUserProfile, generateUniqueUsername, markUserAsDeletedInFirestore, deletePost } from './lib/db';
+import type { QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { STATIC_INITIAL_POSTS } from './data/mockPosts';
 import { VIEW_URLS } from './routes';
 import { UserProfile, Post, AppView } from './types';
@@ -201,6 +202,10 @@ export default function App() {
   };
   const [posts, setPosts] = useState<Post[]>(STATIC_INITIAL_POSTS);
   const [loading, setLoading] = useState(false);
+  const [hasMorePosts, setHasMorePosts] = useState(false);
+  const [loadingMorePosts, setLoadingMorePosts] = useState(false);
+  const postsLastDocRef = useRef<QueryDocumentSnapshot<DocumentData> | null>(null);
+  const postsFetchedAtRef = useRef<number>(0);
   
   // Search & Filter state
   const [searchQuery, setSearchQuery] = useState('');
@@ -1320,13 +1325,23 @@ export default function App() {
     };
   }, []);
 
-  // 1b. Subscribe to community posts ONLY when viewing the Community feed
+  // 1b. One-time cached paginated fetch for community posts (5-min cache avoids repeat reads on navigation)
+  const POSTS_CACHE_TTL_MS = 5 * 60 * 1000;
   useEffect(() => {
     if (currentView !== 'community') return;
+    if (postsFetchedAtRef.current > 0 && Date.now() - postsFetchedAtRef.current < POSTS_CACHE_TTL_MS) {
+      return;
+    }
 
-    let unsubscribePosts: (() => void) | null = null;
-    try {
-      unsubscribePosts = subscribeToPosts((loadedPosts) => {
+    let isActive = true;
+    setLoading(postsFetchedAtRef.current === 0);
+
+    getPostsPage(10, null)
+      .then(({ posts: loadedPosts, lastDoc, hasMore }) => {
+        if (!isActive) return;
+        postsFetchedAtRef.current = Date.now();
+        postsLastDocRef.current = lastDoc;
+        setHasMorePosts(hasMore);
         if (loadedPosts && loadedPosts.length > 0) {
           const mergedMap = new Map<string, Post>();
           for (const p of loadedPosts) {
@@ -1342,15 +1357,41 @@ export default function App() {
           // Keep STATIC_INITIAL_POSTS visible and seed in background
           seedDatabaseIfEmpty().catch(() => {});
         }
-      }, 30);
-    } catch (err) {
-      console.warn("Posts subscription warning:", err);
-    }
+      })
+      .catch((err) => {
+        console.warn("Posts fetch warning:", err);
+      })
+      .finally(() => {
+        if (isActive) setLoading(false);
+      });
 
     return () => {
-      if (unsubscribePosts) unsubscribePosts();
+      isActive = false;
     };
   }, [currentView]);
+
+  const handleLoadMorePosts = async () => {
+    if (loadingMorePosts || !hasMorePosts || !postsLastDocRef.current) return;
+    setLoadingMorePosts(true);
+    try {
+      const { posts: nextPosts, lastDoc, hasMore } = await getPostsPage(10, postsLastDocRef.current);
+      postsLastDocRef.current = lastDoc;
+      setHasMorePosts(hasMore);
+      if (nextPosts.length > 0) {
+        setPosts((prev) => {
+          const mergedMap = new Map<string, Post>();
+          for (const p of prev) mergedMap.set(p.id, p);
+          for (const p of nextPosts) mergedMap.set(p.id, p);
+          return Array.from(mergedMap.values());
+        });
+        setVisiblePostsCount((prev) => prev + nextPosts.length);
+      }
+    } catch (err) {
+      console.warn("Load more posts warning:", err);
+    } finally {
+      setLoadingMorePosts(false);
+    }
+  };
 
   // 2. Real-time unread message counts subscription (attached once per signed-in user)
   useEffect(() => {
@@ -1891,6 +1932,9 @@ export default function App() {
             onOpenImage={(url) => setSelectedImageUrl(url)}
             onViewChange={handleViewChange}
             onSelectRagaDiscussion={handleSelectRagaDiscussion}
+            hasMorePosts={hasMorePosts}
+            loadingMorePosts={loadingMorePosts}
+            onLoadMorePosts={handleLoadMorePosts}
           />
         ) : (
           <div className="space-y-8 sm:space-y-12">
@@ -1934,6 +1978,14 @@ export default function App() {
               }}
               currentUser={currentUser}
               postToEdit={editingPost}
+              onPostSaved={(savedPost, isEdit) => {
+                if (isEdit) {
+                  setPosts((prev) => prev.map((p) => (p.id === savedPost.id ? savedPost : p)));
+                  setSelectedPost((prev) => (prev && prev.id === savedPost.id ? savedPost : prev));
+                } else {
+                  setPosts((prev) => [savedPost, ...prev.filter((p) => p.id !== savedPost.id)]);
+                }
+              }}
             />
           )}
 

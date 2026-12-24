@@ -63,10 +63,10 @@ export async function seedDatabaseIfEmpty() {
       // ignore
     }
 
-    // 3. Seed posts if empty
+    // 3. Seed posts if empty (bounded to 1 doc to avoid scanning the full collection)
     try {
       const postsCol = collection(db, 'posts');
-      const q = query(postsCol);
+      const q = query(postsCol, limit(1));
       const snapshot = await getDocs(q);
       
       if (snapshot.empty) {
@@ -162,13 +162,13 @@ export async function getUserProfileByEmail(email: string): Promise<UserProfile 
   const cleanEmail = email.trim().toLowerCase();
   try {
     const usersCol = collection(db, 'users');
-    const q = query(usersCol, where('email', '==', cleanEmail));
+    const q = query(usersCol, where('email', '==', cleanEmail), limit(1));
     const snap = await getDocs(q);
     if (!snap.empty) {
       return normalizeUserProfileBio(snap.docs[0].data() as UserProfile, snap.docs[0].id);
     }
     // Fallback: search with original casing
-    const snapExact = await getDocs(query(usersCol, where('email', '==', email.trim())));
+    const snapExact = await getDocs(query(usersCol, where('email', '==', email.trim()), limit(1)));
     if (!snapExact.empty) {
       return normalizeUserProfileBio(snapExact.docs[0].data() as UserProfile, snapExact.docs[0].id);
     }
@@ -295,15 +295,7 @@ export async function updateUserProfile(uid: string, updates: Partial<UserProfil
           ops.push(commentDoc.ref);
         });
       } catch (err) {
-        console.warn("collectionGroup query for comments failed, falling back to manual search", err);
-        const allPostsSnapshot = await getDocs(collection(db, 'posts'));
-        for (const postDoc of allPostsSnapshot.docs) {
-          const postCommentsQ = query(collection(db, `posts/${postDoc.id}/comments`), where('authorId', '==', uid));
-          const postCommentsSnap = await getDocs(postCommentsQ);
-          postCommentsSnap.forEach((commentDoc) => {
-            ops.push(commentDoc.ref);
-          });
-        }
+        console.warn("collectionGroup query for comments skipped (avoiding full-collection scan):", err);
       }
 
       // Execute in chunks of 500
@@ -352,8 +344,51 @@ export async function deleteUserAccount(uid: string): Promise<void> {
   }
 }
 
+export interface PostsPageResult {
+  posts: Post[];
+  lastDoc: QueryDocumentSnapshot<DocumentData> | null;
+  hasMore: boolean;
+}
+
+// One-time cursor-paginated fetch for community posts (avoids live collection listeners and reads only 1 page at a time)
+export async function getPostsPage(
+  pageSize = 10,
+  cursorDoc: QueryDocumentSnapshot<DocumentData> | null = null
+): Promise<PostsPageResult> {
+  try {
+    const postsCol = collection(db, 'posts');
+    const q = cursorDoc
+      ? query(postsCol, orderBy('createdAt', 'desc'), startAfter(cursorDoc), limit(pageSize + 1))
+      : query(postsCol, orderBy('createdAt', 'desc'), limit(pageSize + 1));
+
+    const snapshot = await getDocs(q);
+    const hasMore = snapshot.docs.length > pageSize;
+    const pageDocs = hasMore ? snapshot.docs.slice(0, pageSize) : snapshot.docs;
+    const lastDoc = pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null;
+
+    const posts: Post[] = [];
+    pageDocs.forEach((docSnap) => {
+      const data = docSnap.data();
+      if (isRemovedNonRealPost({ id: docSnap.id, authorName: data.authorName, authorId: data.authorId })) {
+        return;
+      }
+      posts.push({
+        ...data,
+        videoUrl: data.videoUrl,
+        id: docSnap.id,
+        createdAt: data.createdAt ? data.createdAt.toDate() : new Date()
+      } as Post);
+    });
+
+    return { posts, lastDoc, hasMore };
+  } catch (error) {
+    console.error("Error fetching posts page:", error);
+    return { posts: [], lastDoc: null, hasMore: false };
+  }
+}
+
 // Posts subscription (Real-time updates, bounded)
-export function subscribeToPosts(callback: (posts: Post[]) => void, limitCount = 30) {
+export function subscribeToPosts(callback: (posts: Post[]) => void, limitCount = 10) {
   const postsCol = collection(db, 'posts');
   // Order by createdAt descending with a hard limit to avoid unbounded reads
   const q = query(postsCol, orderBy('createdAt', 'desc'), limit(limitCount));
@@ -363,7 +398,6 @@ export function subscribeToPosts(callback: (posts: Post[]) => void, limitCount =
     snapshot.forEach((docSnap) => {
       const data = docSnap.data();
       if (isRemovedNonRealPost({ id: docSnap.id, authorName: data.authorName, authorId: data.authorId })) {
-        deleteDoc(docSnap.ref).catch(() => {});
         return;
       }
       posts.push({
@@ -576,9 +610,9 @@ export async function toggleLikePost(
 }
 
 // Comments functions
-export function subscribeToComments(postId: string, callback: (comments: Comment[]) => void) {
+export function subscribeToComments(postId: string, callback: (comments: Comment[]) => void, limitCount = 50) {
   const commentsCol = collection(db, 'posts', postId, 'comments');
-  const q = query(commentsCol, orderBy('createdAt', 'asc'));
+  const q = query(commentsCol, orderBy('createdAt', 'asc'), limit(limitCount));
   
   return onSnapshot(q, (snapshot) => {
     const comments: Comment[] = [];
@@ -795,7 +829,7 @@ export async function isEmailTaken(email: string, excludeUid?: string): Promise<
   try {
     if (!email || !email.trim()) return false;
     const usersCol = collection(db, 'users');
-    const q = query(usersCol, where('email', '==', email.trim().toLowerCase()));
+    const q = query(usersCol, where('email', '==', email.trim().toLowerCase()), limit(2));
     const snapshot = await getDocs(q);
     if (snapshot.empty) return false;
     if (excludeUid) {
@@ -813,7 +847,7 @@ export async function isPhoneTaken(phone: string, excludeUid?: string): Promise<
     const cleanedPhone = phone.trim().replace(/\s+/g, '');
     if (!cleanedPhone) return false;
     const usersCol = collection(db, 'users');
-    const q = query(usersCol, where('phoneNumber', '==', cleanedPhone));
+    const q = query(usersCol, where('phoneNumber', '==', cleanedPhone), limit(2));
     const snapshot = await getDocs(q);
     if (snapshot.empty) return false;
     if (excludeUid) {
@@ -832,7 +866,7 @@ export async function isUsernameTaken(username: string, excludeUid?: string): Pr
     const cleaned = username.trim().toLowerCase();
     if (!cleaned) return false;
     const usersCol = collection(db, 'users');
-    const q = query(usersCol, where('username', '==', cleaned));
+    const q = query(usersCol, where('username', '==', cleaned), limit(2));
     const snapshot = await getDocs(q);
     if (snapshot.empty) return false;
     if (excludeUid) {
@@ -868,9 +902,9 @@ export async function generateUniqueUsername(baseName: string): Promise<string> 
 }
 
 // Subscribe to direct messages between users
-export function subscribeToDirectMessages(chatId: string, callback: (messages: any[]) => void) {
+export function subscribeToDirectMessages(chatId: string, callback: (messages: any[]) => void, limitCount = 50) {
   const dmCol = collection(db, 'direct_messages');
-  const q = query(dmCol, where('chatId', '==', chatId), orderBy('createdAt', 'asc'));
+  const q = query(dmCol, where('chatId', '==', chatId), orderBy('createdAt', 'asc'), limit(limitCount));
   
   return onSnapshot(q, (snapshot) => {
     const messages: any[] = [];
@@ -944,13 +978,14 @@ export function subscribeToAllUserMessages(userId: string, callback: (messages: 
   });
 }
 
-// Subscribe to unread messages for a specific receiver
-export function subscribeToUnreadMessages(userId: string, callback: (messages: any[]) => void) {
+// Subscribe to unread messages for a specific receiver (bounded)
+export function subscribeToUnreadMessages(userId: string, callback: (messages: any[]) => void, limitCount = 50) {
   const dmCol = collection(db, 'direct_messages');
   const q = query(
     dmCol,
     where('receiverId', '==', userId),
-    where('read', '==', false)
+    where('read', '==', false),
+    limit(limitCount)
   );
   
   return onSnapshot(q, (snapshot) => {
@@ -1191,7 +1226,7 @@ export async function getUserByUsername(username: string): Promise<UserProfile |
     const cleaned = username.trim().toLowerCase();
     if (!cleaned) return null;
     const usersCol = collection(db, 'users');
-    const q = query(usersCol, where('username', '==', cleaned));
+    const q = query(usersCol, where('username', '==', cleaned), limit(1));
     const snapshot = await getDocs(q);
     if (snapshot.empty) return null;
     return snapshot.docs[0].data() as UserProfile;
@@ -1207,12 +1242,12 @@ export function getDirectChatId(uid1: string, uid2: string): string {
 }
 
 // Saved Alankars Firestore Management (Cross-device sync)
-export function subscribeToSavedAlankars(userId: string, callback: (alankars: any[]) => void) {
+export function subscribeToSavedAlankars(userId: string, callback: (alankars: any[]) => void, limitCount = 50) {
   if (!userId) {
     callback([]);
     return () => {};
   }
-  const colRef = collection(db, 'users', userId, 'saved_alankars');
+  const colRef = query(collection(db, 'users', userId, 'saved_alankars'), limit(limitCount));
 
   return onSnapshot(colRef, (snapshot) => {
     const list: any[] = [];

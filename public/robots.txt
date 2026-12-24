@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /community
+Disallow: /feed
 Disallow: /chats
 Disallow: /profile
 Disallow: /members
@@ -10,6 +12,8 @@ Disallow: /post
 
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /community
+Disallow: /feed
 Disallow: /chats
 Disallow: /profile
 Disallow: /post/
@@ -19,6 +23,8 @@ Disallow: /search
 
 User-agent: AdsBot-Google
 Allow: /
+Disallow: /community
+Disallow: /feed
 Disallow: /chats
 Disallow: /profile
 Disallow: /post/
@@ -28,6 +34,8 @@ Disallow: /search
 
 User-agent: AdsBot-Google-Mobile
 Allow: /
+Disallow: /community
+Disallow: /feed
 Disallow: /chats
 Disallow: /profile
 Disallow: /post/
@@ -37,6 +45,8 @@ Disallow: /search
 
 User-agent: Google-Display-Ads-Bot
 Allow: /
+Disallow: /community
+Disallow: /feed
 Disallow: /chats
 Disallow: /profile
 Disallow: /post/
@@ -47,6 +57,8 @@ Disallow: /search
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /community
+Disallow: /feed
 Disallow: /chats
 Disallow: /profile
 Disallow: /members

@@ -44,6 +44,9 @@ interface CommunityFeedViewProps {
   onOpenImage: (imageUrl: string) => void;
   onViewChange: (view: AppView) => void;
   onSelectRagaDiscussion?: (ragaName: string) => void;
+  hasMorePosts?: boolean;
+  loadingMorePosts?: boolean;
+  onLoadMorePosts?: () => void;
 }
 
 export const CommunityFeedView: React.FC<CommunityFeedViewProps> = ({
@@ -68,7 +71,10 @@ export const CommunityFeedView: React.FC<CommunityFeedViewProps> = ({
   onDeletePost,
   onOpenImage,
   onViewChange,
-  onSelectRagaDiscussion
+  onSelectRagaDiscussion,
+  hasMorePosts = false,
+  loadingMorePosts = false,
+  onLoadMorePosts
 }) => {
   React.useEffect(() => {
     document.title = 'Flute Community & Practice Discussions | FluteSangam';
@@ -289,18 +295,31 @@ export const CommunityFeedView: React.FC<CommunityFeedViewProps> = ({
                 ))}
 
                 {/* Pagination Load More */}
-                {filteredPosts.length > visiblePostsCount && (
+                {(filteredPosts.length > visiblePostsCount || hasMorePosts) && (
                   <div className="flex flex-col items-center justify-center pt-4 pb-2 text-center" id="load-more-posts-container">
                     <button
-                      onClick={() => setVisiblePostsCount(prev => prev + 10)}
-                      className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer group"
+                      onClick={() => {
+                        if (filteredPosts.length > visiblePostsCount) {
+                          setVisiblePostsCount(prev => prev + 10);
+                        } else if (onLoadMorePosts && hasMorePosts && !loadingMorePosts) {
+                          onLoadMorePosts();
+                        }
+                      }}
+                      disabled={loadingMorePosts}
+                      className="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-60 text-white font-bold text-xs rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer group"
                       id="load-more-posts-btn"
                     >
                       <ChevronDown className="w-4 h-4 text-white group-hover:translate-y-0.5 transition-transform" />
-                      <span>Load More Discussions ({filteredPosts.length - visiblePostsCount} remaining)</span>
+                      <span>
+                        {loadingMorePosts
+                          ? 'Loading more discussions...'
+                          : filteredPosts.length > visiblePostsCount
+                            ? `Load More Discussions (${filteredPosts.length - visiblePostsCount} remaining)`
+                            : 'Load More Discussions'}
+                      </span>
                     </button>
                     <span className="text-[11px] text-slate-500 font-medium mt-2">
-                      Showing {Math.min(visiblePostsCount, filteredPosts.length)} of {filteredPosts.length} posts
+                      Showing {Math.min(visiblePostsCount, filteredPosts.length)}{hasMorePosts ? '+' : ` of ${filteredPosts.length}`} posts
                     </span>
                   </div>
                 )}

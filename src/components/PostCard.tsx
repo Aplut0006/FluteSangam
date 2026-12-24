@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Post, Comment, UserProfile } from '../types';
-import { toggleLikePost, getLatestCommentsOnce, deletePost } from '../lib/db';
+import { Post, UserProfile } from '../types';
+import { toggleLikePost, deletePost } from '../lib/db';
 import { 
   Heart, 
   MessageSquare, 
@@ -9,8 +9,7 @@ import {
   Video,
   ArrowRight,
   Edit2,
-  Trash2,
-  MessageCircle
+  Trash2
 } from 'lucide-react';
 
 interface PostCardProps {
@@ -40,7 +39,6 @@ export default function PostCard({
 }: PostCardProps) {
   const [post, setPost] = useState<Post>(initialPost);
   const [commentsCount, setCommentsCount] = useState(post.commentsCount || 0);
-  const [latestComments, setLatestComments] = useState<Comment[]>([]);
 
   const userEmail = (currentUser?.email || '').toLowerCase().trim();
   const isAdmin = userEmail === 'aplut0006@gmail.com';
@@ -52,22 +50,6 @@ export default function PostCard({
     setCommentsCount(initialPost.commentsCount || 0);
   }, [initialPost]);
 
-  // One-time fetch for latest 2 comment previews (skip if post has 0 comments)
-  useEffect(() => {
-    let active = true;
-    const count = initialPost.commentsCount || 0;
-    if (count === 0) {
-      setLatestComments([]);
-      return;
-    }
-    getLatestCommentsOnce(post.id, 2).then((loadedComments) => {
-      if (active) setLatestComments(loadedComments);
-    });
-    return () => {
-      active = false;
-    };
-  }, [post.id, initialPost.commentsCount]);
-
   const hasLiked = currentUser ? post.likes.includes(currentUser.uid) : false;
 
   const handleLike = async (e: React.MouseEvent) => {
@@ -76,9 +58,16 @@ export default function PostCard({
       onOpenAuth();
       return;
     }
+    const previousPost = post;
+    const nextLikes = hasLiked
+      ? post.likes.filter((id) => id !== currentUser.uid)
+      : [...post.likes, currentUser.uid];
+    const nextLikeCount = Math.max(0, (post.likeCount || 0) + (hasLiked ? -1 : 1));
+    setPost({ ...post, likes: nextLikes, likeCount: nextLikeCount });
     try {
       await toggleLikePost(post.id, currentUser.uid, hasLiked, post.authorId, post.title, { displayName: currentUser.displayName, photoURL: currentUser.photoURL });
     } catch (error) {
+      setPost(previousPost);
       console.error("Error liking post:", error);
     }
   };
@@ -295,92 +284,6 @@ export default function PostCard({
           <span className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-gray-200/80 text-amber-900 font-bold">
             <Video className="w-3.5 h-3.5 text-amber-600" /> Performance clip included
           </span>
-        </div>
-      )}
-
-      {/* Latest Comments Preview */}
-      {latestComments.length > 0 && (
-        <div 
-          onClick={(e) => {
-            // Let the card click open details, but we should not block it
-          }}
-          className="bg-gray-50/50 rounded-xl p-3 border border-gray-100/60 space-y-2 text-xs"
-        >
-          <div className="flex items-center justify-between text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-            <span>{commentsCount > 2 ? "Recent Comments" : "Comments"}</span>
-            {commentsCount > 2 && (
-              <span className="text-bamboo-600 font-semibold font-sans normal-case hover:underline">
-                View all {commentsCount}
-              </span>
-            )}
-          </div>
-          <div className="space-y-2">
-            {latestComments.map((comment) => (
-              <div key={comment.id} className="flex items-start space-x-2 text-xs">
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (onUserProfileClick) {
-                      onUserProfileClick(comment.authorId);
-                    }
-                  }}
-                  className="shrink-0 transition-opacity hover:opacity-85"
-                >
-                  <div className="w-5 h-5 rounded-full overflow-hidden shrink-0 border border-gray-200 bg-white flex items-center justify-center">
-                    <img
-                      src={comment.authorPhoto || "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix"}
-                      alt={comment.authorName}
-                      className="w-full h-full object-cover rounded-full"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                    />
-                  </div>
-                </button>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-baseline space-x-1.5 flex-wrap">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (onUserProfileClick) {
-                          onUserProfileClick(comment.authorId);
-                        }
-                      }}
-                      className="font-bold text-gray-900 hover:text-bamboo-700 hover:underline text-left text-[11px]"
-                    >
-                      {comment.authorName}
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (onUserProfileClick) {
-                          onUserProfileClick(comment.authorId);
-                        }
-                      }}
-                      className="text-[10px] text-bamboo-700 font-mono font-medium hover:text-bamboo-800 hover:underline text-left"
-                    >
-                      @{comment.authorUsername || comment.authorName.toLowerCase().replace(/[^a-z0-9_]/g, '') || 'sadhaka'}
-                    </button>
-                  </div>
-                  {comment.replyToName && (
-                    <div className="text-[9px] text-gray-500 my-0.5 flex flex-col bg-white/50 w-fit max-w-[200px] px-1.5 py-0.5 rounded border border-gray-100 border-l-2 border-l-bamboo-400">
-                      <span className="flex items-center gap-1 font-medium text-bamboo-700">
-                        <MessageCircle className="w-2 h-2" />
-                        Replying to {comment.replyToName}
-                      </span>
-                      {comment.replyToText && (
-                        <span className="truncate italic text-gray-400 pl-3 max-w-[180px]">
-                          "{comment.replyToText}"
-                        </span>
-                      )}
-                    </div>
-                  )}
-                  <p className="text-gray-600 text-[11px] leading-tight truncate mt-0.5 break-all">
-                    {comment.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       )}
 

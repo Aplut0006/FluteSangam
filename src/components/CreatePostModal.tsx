@@ -10,9 +10,10 @@ interface CreatePostModalProps {
   onClose: () => void;
   currentUser: UserProfile;
   postToEdit?: Post | null;
+  onPostSaved?: (savedPost: Post, isEdit: boolean) => void;
 }
 
-export default function CreatePostModal({ isOpen, onClose, currentUser, postToEdit = null }: CreatePostModalProps) {
+export default function CreatePostModal({ isOpen, onClose, currentUser, postToEdit = null, onPostSaved }: CreatePostModalProps) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState<'Performance' | 'Tutorial' | 'Raga Discussion' | 'Review' | 'Question'>('Question');
@@ -133,17 +134,21 @@ export default function CreatePostModal({ isOpen, onClose, currentUser, postToEd
 
     try {
       if (postToEdit) {
-        await editPost(postToEdit.id, {
+        const updates = {
           title,
           description,
           category,
           raga: raga !== 'None' ? raga : undefined,
           videoUrl: formattedVideoUrl || undefined,
           imageUrl: imageUrl || undefined
-        });
+        };
+        await editPost(postToEdit.id, updates);
+        if (onPostSaved) {
+          onPostSaved({ ...postToEdit, ...updates }, true);
+        }
         onClose();
       } else {
-        const postId = await addPost({
+        const newPostPayload = {
           authorId: currentUser.uid,
           authorName: currentUser.displayName,
           authorPhoto: currentUser.photoURL,
@@ -155,9 +160,20 @@ export default function CreatePostModal({ isOpen, onClose, currentUser, postToEd
           raga: raga !== 'None' ? raga : undefined,
           videoUrl: formattedVideoUrl || undefined,
           imageUrl: imageUrl || undefined
-        });
+        };
+        const postId = await addPost(newPostPayload);
 
         if (postId) {
+          if (onPostSaved) {
+            onPostSaved({
+              ...newPostPayload,
+              id: postId,
+              likes: [],
+              likeCount: 0,
+              commentsCount: 0,
+              createdAt: new Date()
+            }, false);
+          }
           onClose();
           // Reset form
           setTitle('');

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { UserProfile, DirectMessage } from '../types';
 import { 
   subscribeToAllUserMessages, 
-  getUsersOnce,
+  getUserProfile,
   sendDirectMessage, 
   deleteDirectMessage, 
   editDirectMessage, 
@@ -88,18 +88,41 @@ export default function ChatSection({
 
   const isBlocked = (activeTargetUser && currentUser?.blockedUsers) ? currentUser.blockedUsers.includes(activeTargetUser.uid) : false;
 
-  // 1. Fetch user profiles once (bounded)
+  const fetchedUserIdsRef = useRef<Set<string>>(new Set());
+
+  // 1. Fetch only the specific partner profiles referenced in conversations (avoids reading up to 100 users on mount)
   useEffect(() => {
     const uid = currentUser?.uid;
-    if (!uid) return;
+    if (!uid || allMessages.length === 0) return;
+
+    const missingIds = Array.from(
+      new Set(
+        allMessages
+          .map((m) => (m.senderId === uid ? m.receiverId : m.senderId))
+          .filter((id): id is string => Boolean(id) && id !== uid && !fetchedUserIdsRef.current.has(id))
+      )
+    );
+    if (missingIds.length === 0) return;
+
     let active = true;
-    getUsersOnce(100).then((users) => {
-      if (active) setAllUsers(users);
+    missingIds.forEach((id) => fetchedUserIdsRef.current.add(id));
+
+    Promise.all(missingIds.map((id) => getUserProfile(id).catch(() => null))).then((profiles) => {
+      if (!active) return;
+      const valid = profiles.filter((p): p is UserProfile => Boolean(p));
+      if (valid.length > 0) {
+        setAllUsers((prev) => {
+          const map = new Map(prev.map((u) => [u.uid, u]));
+          valid.forEach((u) => map.set(u.uid, u));
+          return Array.from(map.values());
+        });
+      }
     });
+
     return () => {
       active = false;
     };
-  }, [currentUser?.uid]);
+  }, [allMessages, currentUser?.uid]);
 
   // 2. Subscribe to recent direct messages involving the current user (bounded)
   useEffect(() => {
@@ -113,7 +136,7 @@ export default function ChatSection({
         return timeA - timeB;
       });
       setAllMessages(sortedMsgs);
-    }, 100);
+    }, 50);
     return () => unsubscribe();
   }, [currentUser?.uid]);
 
