@@ -17,9 +17,14 @@ import {
   where,
   or,
   limit,
+  startAfter,
+  documentId,
+  getCountFromServer,
   writeBatch,
   collectionGroup,
-  deleteField
+  deleteField,
+  QueryDocumentSnapshot,
+  DocumentData
 } from 'firebase/firestore';
 import { db, auth } from './firebase';
 import { deleteUser } from 'firebase/auth';
@@ -1035,6 +1040,76 @@ export async function getUsersOnce(limitCount = 100): Promise<UserProfile[]> {
   } catch (error) {
     console.error("Error fetching users:", error);
     return [];
+  }
+}
+
+export interface UsersPageResult {
+  users: UserProfile[];
+  lastDoc: QueryDocumentSnapshot<DocumentData> | null;
+  hasMore: boolean;
+}
+
+// Lightweight server-side count of active community members (avoids reading full docs)
+export async function getTotalMembersCount(): Promise<number | null> {
+  try {
+    const usersCol = collection(db, 'users');
+    const [totalSnap, deletedSnap] = await Promise.all([
+      getCountFromServer(usersCol),
+      getCountFromServer(query(usersCol, where('isDeleted', '==', true))).catch(() => null),
+    ]);
+    const total = totalSnap.data().count;
+    const deleted = deletedSnap ? deletedSnap.data().count : 0;
+    return Math.max(0, total - deleted);
+  } catch (error) {
+    console.error("Error getting total members count:", error);
+    return null;
+  }
+}
+
+// Cursor-paginated one-time fetch for community members ordered latest joined first (default 20 per page)
+export async function getUsersPage(
+  pageSize = 20,
+  cursorDoc: QueryDocumentSnapshot<DocumentData> | null = null
+): Promise<UsersPageResult> {
+  try {
+    const usersCol = collection(db, 'users');
+    const q = cursorDoc
+      ? query(usersCol, orderBy('joinedAt', 'desc'), startAfter(cursorDoc), limit(pageSize + 1))
+      : query(usersCol, orderBy('joinedAt', 'desc'), limit(pageSize + 1));
+
+    const snapshot = await getDocs(q);
+    const hasMore = snapshot.docs.length > pageSize;
+    const pageDocs = hasMore ? snapshot.docs.slice(0, pageSize) : snapshot.docs;
+    const lastDoc = pageDocs.length > 0 ? pageDocs[pageDocs.length - 1] : null;
+
+    const users: UserProfile[] = [];
+    pageDocs.forEach((docSnap) => {
+      const data = docSnap.data() as UserProfile;
+      if (
+        data.displayName &&
+        REMOVED_NON_REAL_AUTHORS.includes(data.displayName)
+      ) {
+        return;
+      }
+      if (docSnap.id && REMOVED_NON_REAL_AUTHOR_IDS.includes(docSnap.id)) {
+        return;
+      }
+      if (!data.isDeleted && data.status !== 'deleted') {
+        const displayBio = data.bio === 'Joined FluteSangam via Google Sign-In.'
+          ? formatMemberSinceBio(data.joinedAt)
+          : data.bio;
+        users.push({
+          ...data,
+          bio: displayBio,
+          uid: docSnap.id
+        });
+      }
+    });
+
+    return { users, lastDoc, hasMore };
+  } catch (error) {
+    console.error("Error fetching users page:", error);
+    return { users: [], lastDoc: null, hasMore: false };
   }
 }
 

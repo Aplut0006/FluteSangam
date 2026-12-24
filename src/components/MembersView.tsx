@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import type { QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { UserProfile } from '../types';
-import { getUsersOnce } from '../lib/db';
+import { getUsersPage, getTotalMembersCount } from '../lib/db';
 import { 
   Search, 
   Users, 
@@ -11,7 +12,8 @@ import {
   UserCheck, 
   Filter,
   X,
-  Lock
+  Lock,
+  Loader2
 } from 'lucide-react';
 
 interface MembersViewProps {
@@ -28,6 +30,11 @@ export default function MembersView({
   onOpenAuth 
 }: MembersViewProps) {
   const [users, setUsers] = useState<UserProfile[]>([]);
+  const [totalMembersCount, setTotalMembersCount] = useState<number | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(Boolean(currentUser?.uid));
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
+  const lastDocRef = useRef<QueryDocumentSnapshot<DocumentData> | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLevel, setSelectedLevel] = useState<string>('All');
   const [selectedScale, setSelectedScale] = useState<string>('All');
@@ -58,20 +65,56 @@ export default function MembersView({
     };
   }, []);
 
+  const PAGE_SIZE = 20;
+
   useEffect(() => {
     const uid = currentUser?.uid;
     if (!uid) {
       setUsers([]);
+      setTotalMembersCount(null);
+      setIsLoading(false);
+      setHasMore(false);
+      lastDocRef.current = null;
       return;
     }
     let active = true;
-    getUsersOnce(100).then((loadedUsers) => {
-      if (active) setUsers(loadedUsers);
+    setIsLoading(true);
+    setUsers([]);
+    setHasMore(false);
+    lastDocRef.current = null;
+
+    Promise.all([
+      getUsersPage(PAGE_SIZE, null),
+      getTotalMembersCount(),
+    ]).then(([pageResult, count]) => {
+      if (!active) return;
+      setUsers(pageResult.users);
+      lastDocRef.current = pageResult.lastDoc;
+      setHasMore(pageResult.hasMore);
+      if (count !== null) {
+        setTotalMembersCount(count);
+      }
+      setIsLoading(false);
     });
+
     return () => {
       active = false;
     };
   }, [currentUser?.uid]);
+
+  const handleLoadMore = async () => {
+    if (isLoadingMore || !hasMore || !lastDocRef.current) return;
+    setIsLoadingMore(true);
+    const { users: nextUsers, lastDoc, hasMore: moreAvailable } = await getUsersPage(PAGE_SIZE, lastDocRef.current);
+    setUsers((prev) => {
+      const existingIds = new Set(prev.map((u) => u.uid));
+      const uniqueNext = nextUsers.filter((u) => !existingIds.has(u.uid));
+      return [...prev, ...uniqueNext];
+    });
+    lastDocRef.current = lastDoc;
+    setHasMore(moreAvailable);
+    setIsLoadingMore(false);
+  };
 
   if (!currentUser) {
     return (
@@ -247,13 +290,32 @@ export default function MembersView({
           </div>
 
           <div className="text-xs font-semibold text-bamboo-800 bg-bamboo-50 px-3 py-1 rounded-full border border-bamboo-200/80">
-            Showing <strong>{filteredUsers.length}</strong> {filteredUsers.length === 1 ? 'member' : 'members'}
+            {isLoading ? (
+              <span className="inline-flex items-center gap-1.5">
+                <Loader2 className="w-3 h-3 animate-spin" />
+                Loading...
+              </span>
+            ) : (
+              <>
+                Total Members: <strong>{totalMembersCount ?? users.length}</strong>
+              </>
+            )}
           </div>
         </div>
       </div>
 
       {/* Members Grid */}
-      {filteredUsers.length === 0 ? (
+      {isLoading ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex flex-col items-center justify-center py-16 sm:py-20 bg-white rounded-3xl border border-bamboo-200/80 p-8 space-y-3"
+        >
+          <Loader2 className="w-9 h-9 text-bamboo-700 animate-spin" />
+          <p className="text-sm font-bold text-bamboo-900 font-display">Loading community members...</p>
+          <p className="text-xs text-gray-500">Fetching the flutists directory</p>
+        </div>
+      ) : filteredUsers.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-bamboo-200 p-8 space-y-3">
           <div className="w-12 h-12 bg-bamboo-50 text-bamboo-700 rounded-full flex items-center justify-center mx-auto">
             <Users className="w-6 h-6" />
@@ -364,6 +426,27 @@ export default function MembersView({
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Load More Pagination Button */}
+      {!isLoading && hasMore && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={handleLoadMore}
+            disabled={isLoadingMore}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-bamboo-50 border border-bamboo-300 text-bamboo-900 text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed min-h-[44px]"
+          >
+            {isLoadingMore ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin text-bamboo-700" />
+                <span>Loading more members...</span>
+              </>
+            ) : (
+              <span>Load More Members</span>
+            )}
+          </button>
         </div>
       )}
 

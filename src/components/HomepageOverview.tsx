@@ -4,7 +4,7 @@ import {
   Wind, Music, BookOpen, Clock, ArrowRight, Play, CheckCircle2, 
   Sliders, Radio, Award, Compass, MessageSquare, Plus, FileText, User, Users,
   Lightbulb, ShieldCheck, Calendar, Heart, HelpCircle, Search, Flame, ChevronRight,
-  Volume2, Target, Mic, Layers, Activity, X
+  Volume2, Target, Mic, Layers, Activity
 } from 'lucide-react';
 import { AppView, UserProfile } from '../types';
 import { VIEW_URLS } from '../routes';
@@ -23,14 +23,6 @@ export default function HomepageOverview({
   currentUser 
 }: HomepageOverviewProps) {
   const [activeTab, setActiveTab] = useState<'all' | 'learn' | 'ragas' | 'practice' | 'articles'>('all');
-  const [showMaintenanceNotice, setShowMaintenanceNotice] = useState(true);
-
-  React.useEffect(() => {
-    const maintenanceEndMs = new Date('2026-12-24T13:30:00+05:30').getTime();
-    if (Date.now() >= maintenanceEndMs) {
-      setShowMaintenanceNotice(false);
-    }
-  }, []);
 
   // Featured Raagas Data (Popular Ragas)
   const featuredRaagas = [
@@ -300,27 +292,6 @@ export default function HomepageOverview({
 
   return (
     <div className="space-y-10 sm:space-y-14" itemScope itemType="https://schema.org/EducationalOrganization">
-      {showMaintenanceNotice && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-amber-950 shadow-xs"
-        >
-          <Clock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-          <p className="flex-1 text-xs sm:text-sm leading-relaxed">
-            <strong className="font-bold">Maintenance Notice:</strong> Login, signup, and community features are temporarily unavailable for scheduled maintenance and will be back by <strong>1:30 PM IST (Dec 24)</strong>. All flute tools, ragas, song notations, guides, and PDF purchases continue to work normally.
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowMaintenanceNotice(false)}
-            aria-label="Dismiss maintenance notice"
-            className="p-1 rounded-lg text-amber-700 hover:bg-amber-200/60 transition cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
-
       {/* SECTION 1: Welcome Purpose Banner */}
       <section className="rounded-3xl p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-bamboo-950 via-bamboo-900 to-amber-950 text-white relative overflow-hidden shadow-md border border-amber-900/60">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
