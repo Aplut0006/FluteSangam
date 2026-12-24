@@ -1066,9 +1066,9 @@ export async function getTotalMembersCount(): Promise<number | null> {
   }
 }
 
-// Cursor-paginated one-time fetch for community members ordered latest joined first (default 20 per page)
+// Cursor-paginated one-time fetch for community members ordered latest joined first (default 21 per page)
 export async function getUsersPage(
-  pageSize = 20,
+  pageSize = 21,
   cursorDoc: QueryDocumentSnapshot<DocumentData> | null = null
 ): Promise<UsersPageResult> {
   try {

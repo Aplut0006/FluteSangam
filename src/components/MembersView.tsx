@@ -65,7 +65,7 @@ export default function MembersView({
     };
   }, []);
 
-  const PAGE_SIZE = 20;
+  const PAGE_SIZE = 21;
 
   useEffect(() => {
     const uid = currentUser?.uid;
