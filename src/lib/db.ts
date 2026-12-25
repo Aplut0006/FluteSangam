@@ -1084,17 +1084,20 @@ export interface UsersPageResult {
   hasMore: boolean;
 }
 
-// Lightweight server-side count of active community members (avoids reading full docs)
+let membersCountCache: { count: number; fetchedAt: number } | null = null;
+const MEMBERS_COUNT_CACHE_TTL_MS = 5 * 60 * 1000;
+
+// Lightweight server-side count of community members (avoids unindexed full-collection scans)
 export async function getTotalMembersCount(): Promise<number | null> {
+  if (membersCountCache && Date.now() - membersCountCache.fetchedAt < MEMBERS_COUNT_CACHE_TTL_MS) {
+    return membersCountCache.count;
+  }
   try {
     const usersCol = collection(db, 'users');
-    const [totalSnap, deletedSnap] = await Promise.all([
-      getCountFromServer(usersCol),
-      getCountFromServer(query(usersCol, where('isDeleted', '==', true))).catch(() => null),
-    ]);
+    const totalSnap = await getCountFromServer(usersCol);
     const total = totalSnap.data().count;
-    const deleted = deletedSnap ? deletedSnap.data().count : 0;
-    return Math.max(0, total - deleted);
+    membersCountCache = { count: total, fetchedAt: Date.now() };
+    return total;
   } catch (error) {
     console.error("Error getting total members count:", error);
     return null;

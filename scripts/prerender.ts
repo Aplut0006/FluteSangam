@@ -47,6 +47,9 @@ try {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         structuredQuery: {
+          select: {
+            fields: [{ fieldPath: '__name__' }]
+          },
           from: [{ collectionId: 'posts' }]
         }
       })

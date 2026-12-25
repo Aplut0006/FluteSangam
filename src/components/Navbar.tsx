@@ -1232,14 +1232,48 @@ export default function Navbar({
                         onChange={(e) => {
                           const file = e.target.files?.[0];
                           if (file) {
-                            if (file.size > 500 * 1024) {
-                              setErrorMsg("Image size must be under 500KB.");
+                            if (!file.type.startsWith('image/')) {
+                              setErrorMsg("Only image files are allowed.");
+                              return;
+                            }
+                            if (file.size > 2 * 1024 * 1024) {
+                              setErrorMsg("Image size must be under 2MB.");
                               return;
                             }
                             setErrorMsg('');
                             const reader = new FileReader();
                             reader.onloadend = () => {
-                              setEditPhotoURL(reader.result as string);
+                              const dataUrl = reader.result as string;
+                              const img = new Image();
+                              img.onload = () => {
+                                const maxDim = 256;
+                                let width = img.width;
+                                let height = img.height;
+                                if (width > maxDim || height > maxDim) {
+                                  if (width > height) {
+                                    height = Math.round((height * maxDim) / width);
+                                    width = maxDim;
+                                  } else {
+                                    width = Math.round((width * maxDim) / height);
+                                    height = maxDim;
+                                  }
+                                }
+                                const canvas = document.createElement('canvas');
+                                canvas.width = width;
+                                canvas.height = height;
+                                const ctx = canvas.getContext('2d');
+                                if (ctx) {
+                                  ctx.drawImage(img, 0, 0, width, height);
+                                  const compressed = canvas.toDataURL('image/jpeg', 0.8);
+                                  setEditPhotoURL(compressed);
+                                } else {
+                                  setErrorMsg("Could not process image. Please try another photo.");
+                                }
+                              };
+                              img.onerror = () => {
+                                setErrorMsg("Invalid image file. Please try another photo.");
+                              };
+                              img.src = dataUrl;
                             };
                             reader.readAsDataURL(file);
                           }
