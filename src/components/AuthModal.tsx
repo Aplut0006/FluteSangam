@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { auth } from '../lib/firebase';
+import { auth, setAuthTransitionInProgress } from '../lib/firebase';
 import { 
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword,
@@ -8,7 +8,8 @@ import {
   signOut,
   sendEmailVerification,
   sendPasswordResetEmail,
-  fetchSignInMethodsForEmail
+  fetchSignInMethodsForEmail,
+  updateProfile
 } from 'firebase/auth';
 import { createUserProfile, getUserProfile, getUserProfileByEmail, generateUniqueUsername, formatMemberSinceBio } from '../lib/db';
 import { UserProfile } from '../types';
@@ -35,7 +36,6 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
 
   // Email verification state
   const [verificationSent, setVerificationSent] = useState(false);
-  const [createdProfile, setCreatedProfile] = useState<UserProfile | null>(null);
   const [resendLoading, setResendLoading] = useState(false);
   const [resendMsg, setResendMsg] = useState('');
 
@@ -59,7 +59,6 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
     setResetEmail('');
     setResetSent(false);
     setVerificationSent(false);
-    setCreatedProfile(null);
     setResendLoading(false);
     setResendMsg('');
     setDisplayName('');
@@ -256,85 +255,99 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         // If bio is blank or whitespace, default to "N/A"
         const finalBio = bio && bio.trim() ? bio.trim() : "N/A";
 
-        // Create user in firebase auth
-        const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
-        const user = userCredential.user;
-        const userId = user.uid;
-        const userEmail = user.email || email.trim();
-
-        // Send Email Verification
+        setAuthTransitionInProgress(true);
         try {
-          await sendEmailVerification(user);
-        } catch (vErr) {
-          console.warn("Error sending email verification link:", vErr);
-        }
+          // Create user in firebase auth
+          const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+          const user = userCredential.user;
+          const userId = user.uid;
+          const userEmail = (user.email || email.trim()).trim().toLowerCase();
 
-        // Create profile in firestore
-        const uniqueUsername = await generateUniqueUsername(displayName.trim());
-        const profile = await createUserProfile(userId, {
-          displayName: displayName.trim(),
-          username: uniqueUsername,
-          email: userEmail,
-          photoURL: profilePhoto,
-          bio: finalBio,
-          level,
-          bansuriType: bansuriType || "C Natural",
-          location: location.trim()
-        });
+          // Keep Auth displayName in sync while signed in
+          await updateProfile(user, { displayName: displayName.trim() }).catch(() => {});
 
-        if (profile) {
-          setCreatedProfile(profile);
-          setVerificationSent(true);
-          await signOut(auth); // User must verify email before logging in
-        } else {
-          throw new Error("Failed to create profile in database.");
-        }
-      } else {
-        // Sign in
-        const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
-        const user = userCredential.user;
+          // Create profile in firestore BEFORE signing out so security rules accept the write
+          const uniqueUsername = await generateUniqueUsername(displayName.trim());
+          const profile = await createUserProfile(userId, {
+            displayName: displayName.trim(),
+            username: uniqueUsername,
+            email: userEmail,
+            photoURL: profilePhoto,
+            bio: finalBio,
+            level,
+            bansuriType: bansuriType || "C Natural",
+            location: location.trim()
+          });
 
-        // Reload user to get latest emailVerified status
-        await user.reload();
-
-        if (!user.emailVerified) {
+          // Send Email Verification while user is signed in
           try {
             await sendEmailVerification(user);
           } catch (vErr) {
-            console.warn("Error sending verification email during sign in attempt:", vErr);
+            console.warn("Error sending email verification link:", vErr);
           }
-          setVerificationSent(true);
-          setResendMsg("Verification required: We've emailed a verification link to " + (user.email || email.trim()) + ". Please verify your email before logging in.");
-          await signOut(auth);
-          setLoading(false);
-          return;
+
+          // Sign out after saving profile and sending verification so user must verify before logging in
+          await signOut(auth).catch(() => {});
+
+          if (profile) {
+            setVerificationSent(true);
+          } else {
+            throw new Error("Failed to create profile in database.");
+          }
+        } finally {
+          setAuthTransitionInProgress(false);
         }
-        
-        const profile = await getUserProfile(user.uid);
-        if (profile && (profile.isDeleted || profile.status === 'deleted')) {
-          await signOut(auth);
-          throw new Error("Invalid username or password");
-        }
-        if (profile) {
-          onAuthSuccess(profile);
-          onClose();
-        } else {
-          // Create a fallback profile if none exists
-          const fallbackUsername = await generateUniqueUsername(user.displayName || email.split('@')[0]);
-          const fallbackProfile = await createUserProfile(user.uid, {
-            displayName: user.displayName || email.split('@')[0],
-            username: fallbackUsername,
-            email: user.email || email,
-            photoURL: "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix",
-            bio: "Flute enthusiast",
-            level: "Beginner",
-            bansuriType: "C Natural",
-            location: "Global"
-          });
-          if (fallbackProfile) {
-            onAuthSuccess(fallbackProfile);
+      } else {
+        // Sign in
+        setAuthTransitionInProgress(true);
+        try {
+          const userCredential = await signInWithEmailAndPassword(auth, email.trim(), password);
+          const user = userCredential.user;
+
+          // Reload user to get latest emailVerified status
+          await user.reload();
+
+          if (!user.emailVerified) {
+            try {
+              await sendEmailVerification(user);
+            } catch (vErr) {
+              console.warn("Error sending verification email during sign in attempt:", vErr);
+            }
+            setVerificationSent(true);
+            setResendMsg("Verification required: We've emailed a verification link to " + (user.email || email.trim()) + ". Please verify your email before logging in.");
+            await signOut(auth).catch(() => {});
+            return;
+          }
+          
+          const profile = await getUserProfile(user.uid);
+          if (profile && (profile.isDeleted || profile.status === 'deleted')) {
+            await signOut(auth).catch(() => {});
+            throw new Error("Invalid username or password");
+          }
+          if (profile) {
+            onAuthSuccess(profile);
             onClose();
+          } else {
+            // Create a fallback profile if none exists (e.g. legacy unprofiled email signup)
+            const fallbackName = user.displayName || email.split('@')[0];
+            const fallbackUsername = await generateUniqueUsername(fallbackName);
+            const fallbackProfile = await createUserProfile(user.uid, {
+              displayName: fallbackName,
+              username: fallbackUsername,
+              email: (user.email || email).trim().toLowerCase(),
+              photoURL: CARTOON_AVATARS[0],
+              bio: formatMemberSinceBio(user.metadata?.creationTime || new Date()),
+              level: "Beginner",
+              bansuriType: "C Natural",
+              location: "Global"
+            });
+            if (fallbackProfile) {
+              onAuthSuccess(fallbackProfile);
+              onClose();
+            }
           }
+        } finally {
+          setAuthTransitionInProgress(false);
         }
       }
     } catch (err: any) {
@@ -466,14 +479,15 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                 <button
                   type="button"
                   onClick={() => {
-                    if (createdProfile) {
-                      onAuthSuccess(createdProfile);
-                    }
-                    handleClose();
+                    setVerificationSent(false);
+                    setIsSignUp(false);
+                    setStep(1);
+                    setResendMsg('');
+                    setError('');
                   }}
                   className="w-full py-2.5 bg-bamboo-700 hover:bg-bamboo-600 text-white text-xs font-semibold rounded-xl transition shadow-sm cursor-pointer"
                 >
-                  Continue to App
+                  I&apos;ve Verified — Sign In
                 </button>
               </div>
             </div>
@@ -603,14 +617,44 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                           className="hidden"
                           onChange={(e) => {
                             const file = e.target.files?.[0];
-                            if (file) {
-                              const reader = new FileReader();
-                              reader.onloadend = () => {
-                                setProfilePhoto(reader.result as string);
+                            if (!file) return;
+                            const reader = new FileReader();
+                            reader.onloadend = () => {
+                              const dataUrl = reader.result as string;
+                              const img = new Image();
+                              img.onload = () => {
+                                const maxDim = 256;
+                                let width = img.width;
+                                let height = img.height;
+                                if (width > maxDim || height > maxDim) {
+                                  if (width > height) {
+                                    height = Math.round((height * maxDim) / width);
+                                    width = maxDim;
+                                  } else {
+                                    width = Math.round((width * maxDim) / height);
+                                    height = maxDim;
+                                  }
+                                }
+                                const canvas = document.createElement('canvas');
+                                canvas.width = width;
+                                canvas.height = height;
+                                const ctx = canvas.getContext('2d');
+                                if (ctx) {
+                                  ctx.drawImage(img, 0, 0, width, height);
+                                  setProfilePhoto(canvas.toDataURL('image/jpeg', 0.8));
+                                  setPhotoType('custom');
+                                } else {
+                                  setProfilePhoto(dataUrl);
+                                  setPhotoType('custom');
+                                }
+                              };
+                              img.onerror = () => {
+                                setProfilePhoto(dataUrl);
                                 setPhotoType('custom');
                               };
-                              reader.readAsDataURL(file);
-                            }
+                              img.src = dataUrl;
+                            };
+                            reader.readAsDataURL(file);
                           }}
                         />
                         {profilePhoto && (

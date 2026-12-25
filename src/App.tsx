@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { auth } from './lib/firebase';
+import { auth, isAuthTransitionInProgress } from './lib/firebase';
 import { seedDatabaseIfEmpty, getPostsPage, getUserProfile, getUserProfileByEmail, subscribeToUnreadMessages, getPost, createUserProfile, generateUniqueUsername, markUserAsDeletedInFirestore, deletePost } from './lib/db';
 import type { QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { STATIC_INITIAL_POSTS } from './data/mockPosts';
@@ -1277,6 +1277,10 @@ export default function App() {
 
         unsubscribeAuth = onAuthStateChanged(auth, async (firebaseUser) => {
           if (firebaseUser) {
+            // Wait until active email signup/sign-in finishes saving the Firestore profile & sending verification
+            if (isAuthTransitionInProgress()) {
+              return;
+            }
             // Enforce email verification check for password provider logins
             const isPasswordProvider = firebaseUser.providerData.some(p => p.providerId === 'password') || (!firebaseUser.providerData.length && !firebaseUser.emailVerified);
             if (isPasswordProvider && !firebaseUser.emailVerified) {

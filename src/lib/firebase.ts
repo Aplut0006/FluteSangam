@@ -47,3 +47,14 @@ export const auth: ReturnType<typeof getAuth> = new Proxy({} as any, {
   }
 });
 
+// Tracks active email signup / login profile-creation transitions so global onAuthStateChanged
+// does not sign out an unverified user before their Firestore profile is saved.
+let authTransitionInProgress = false;
+export function setAuthTransitionInProgress(active: boolean) {
+  authTransitionInProgress = active;
+}
+export function isAuthTransitionInProgress(): boolean {
+  return authTransitionInProgress;
+}
+
+
