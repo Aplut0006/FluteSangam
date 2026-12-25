@@ -109,7 +109,7 @@ export const onRequestPost = async (context: {
           amount: priceSpec.amount,
           receiptLabel: priceSpec.receiptLabel,
           message:
-            'Payment verified, but no valid email address was found. Please mail flutesangam@gmail.com with your Payment ID to receive your PDF.',
+            'Payment verified, but no valid email address was found. Please mail contact@flutesangam.com with your Payment ID to receive your PDF.',
         },
         200
       );
@@ -151,7 +151,7 @@ export const onRequestPost = async (context: {
         amount: priceSpec.amount,
         receiptLabel: priceSpec.receiptLabel,
         message:
-          'Payment succeeded, but automated email delivery encountered a temporary issue. Please mail flutesangam@gmail.com with your Payment ID and we will send your PDF promptly.',
+          'Payment succeeded, but automated email delivery encountered a temporary issue. Please mail contact@flutesangam.com with your Payment ID and we will send your PDF promptly.',
       });
     }
   } catch {

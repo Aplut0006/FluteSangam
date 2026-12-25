@@ -29,7 +29,7 @@ Thank you,
 <Your Name>
 <Phone/Address>`;
 
-export const REQUEST_SONG_MAILTO_URL = `mailto:flutesangam@gmail.com?subject=${encodeURIComponent(REQUEST_SONG_SUBJECT)}&body=${encodeURIComponent(REQUEST_SONG_BODY)}`;
+export const REQUEST_SONG_MAILTO_URL = `mailto:contact@flutesangam.com?subject=${encodeURIComponent(REQUEST_SONG_SUBJECT)}&body=${encodeURIComponent(REQUEST_SONG_BODY)}`;
 
 interface SongNotationsLibraryViewProps {
   onViewChange?: (view: AppView) => void;

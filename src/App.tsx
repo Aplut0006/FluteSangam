@@ -679,7 +679,7 @@ export default function App() {
         break;
       case 'contact_us':
         title = 'Contact Us & Editorial Support | FluteSangam';
-        description = 'Contact FluteSangam and founder Aplut at flutesangam@gmail.com for bansuri learning questions, song Sargam notation requests, editorial corrections, or community collaboration.';
+        description = 'Contact FluteSangam and founder Aplut at contact@flutesangam.com for bansuri learning questions, song Sargam notation requests, editorial corrections, or community collaboration.';
         break;
       case 'privacy_policy':
         title = 'Privacy Policy | FluteSangam';
@@ -840,7 +840,7 @@ export default function App() {
       'name': 'Aplut',
       'jobTitle': 'Founder & Creator of FluteSangam',
       'image': 'https://flutesangam.com/founder_photo.jpeg',
-      'email': 'flutesangam@gmail.com',
+      'email': 'contact@flutesangam.com',
       'url': 'https://flutesangam.com/founder',
       'alumniOf': {
         '@type': 'EducationalOrganization',
@@ -862,13 +862,13 @@ export default function App() {
       'alternateName': 'Flute Sangam',
       'url': 'https://flutesangam.com/',
       'logo': 'https://flutesangam.com/flutesangam_icon_compressed.png',
-      'email': 'flutesangam@gmail.com',
+      'email': 'contact@flutesangam.com',
       'founder': {
         '@id': 'https://flutesangam.com/founder#aplut'
       },
       'contactPoint': {
         '@type': 'ContactPoint',
-        'email': 'flutesangam@gmail.com',
+        'email': 'contact@flutesangam.com',
         'contactType': 'customer support',
         'url': 'https://flutesangam.com/contact',
         'availableLanguage': ['English', 'Hindi']

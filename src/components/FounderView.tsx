@@ -299,16 +299,16 @@ export default function FounderView({ onViewChange }: FounderViewProps) {
         </div>
 
         <p className="text-sm sm:text-base text-bamboo-100 leading-relaxed">
-          I would love to connect with fellow flute players, learners, and enthusiasts. If you have questions, editorial feedback, song notation suggestions, or ideas for FluteSangam, feel free to reach out directly at <strong>flutesangam@gmail.com</strong> or join our community:
+          I would love to connect with fellow flute players, learners, and enthusiasts. If you have questions, editorial feedback, song notation suggestions, or ideas for FluteSangam, feel free to reach out directly at <strong>contact@flutesangam.com</strong> or join our community:
         </p>
 
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <a 
-            href="mailto:flutesangam@gmail.com"
+            href="mailto:contact@flutesangam.com"
             className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-bamboo-950 px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm transition shadow-md"
           >
             <Mail className="w-4 h-4" />
-            <span>flutesangam@gmail.com</span>
+            <span>contact@flutesangam.com</span>
           </a>
 
           <a

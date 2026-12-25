@@ -26,7 +26,7 @@ export const onRequestPost = async (context: {
       return jsonResponse(
         {
           success: false,
-          error: 'Payment gateway is not configured yet. Please contact flutesangam@gmail.com.',
+          error: 'Payment gateway is not configured yet. Please contact contact@flutesangam.com.',
         },
         503
       );

@@ -251,7 +251,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
                 <strong>Supabase Storage:</strong> Hosts purchased digital PDF files in a private, access-restricted storage bucket accessed strictly server-side during order fulfillment.
               </li>
               <li>
-                <strong>Brevo (Email Delivery):</strong> Sends automated transactional emails containing your purchased PDF attachment from <code className="bg-gray-100 px-1 py-0.5 rounded text-[11px]">orders@flutesangam.com</code> (with reply-to support at <a href="mailto:flutesangam@gmail.com" className="font-bold underline text-bamboo-900 hover:text-amber-700">flutesangam@gmail.com</a>).
+                <strong>Brevo (Email Delivery):</strong> Sends automated transactional emails containing your purchased PDF attachment from <code className="bg-gray-100 px-1 py-0.5 rounded text-[11px]">orders@flutesangam.com</code> (with reply-to support at <a href="mailto:contact@flutesangam.com" className="font-bold underline text-bamboo-900 hover:text-amber-700">contact@flutesangam.com</a>).
               </li>
               <li>
                 <strong>Cloudflare (Hosting &amp; Edge Pricing):</strong> Delivers our website and serverless API routes globally, and provides the approximate country code (<code className="bg-gray-100 px-1 py-0.5 rounded text-[11px]">cf-ipcountry</code>) used solely to display regional INR or USD store pricing. We do not collect or store precise GPS location.
@@ -349,7 +349,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               You have the right to delete your FluteSangam community account at any time. Account deletion removes your authentication credentials, member profile details, and private settings from our active database.
             </p>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              To request account deletion, navigate to <strong>Profile Settings</strong> in the app or contact us directly at <a href="mailto:flutesangam@gmail.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">flutesangam@gmail.com</a> with your registered email address.
+              To request account deletion, navigate to <strong>Profile Settings</strong> in the app or contact us directly at <a href="mailto:contact@flutesangam.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">contact@flutesangam.com</a> with your registered email address.
             </p>
           </section>
 
@@ -363,7 +363,7 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
               FluteSangam is a general audience educational website and is not directed to children under 13 years of age. We do not knowingly collect personal information from children under 13.
             </p>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              If you are a parent or guardian and believe your child under 13 has created an account or provided personal information, please contact us immediately at <a href="mailto:flutesangam@gmail.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">flutesangam@gmail.com</a> so we can promptly delete that information.
+              If you are a parent or guardian and believe your child under 13 has created an account or provided personal information, please contact us immediately at <a href="mailto:contact@flutesangam.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">contact@flutesangam.com</a> so we can promptly delete that information.
             </p>
           </section>
 
@@ -404,11 +404,11 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
                 <p className="text-xs text-gray-600">Official contact for data protection and privacy inquiries</p>
               </div>
               <a 
-                href="mailto:flutesangam@gmail.com"
+                href="mailto:contact@flutesangam.com"
                 className="inline-flex items-center gap-2 bg-bamboo-700 hover:bg-bamboo-800 text-white font-semibold text-xs px-4 py-2 rounded-xl transition cursor-pointer shadow-3xs"
               >
                 <Mail className="w-4 h-4" />
-                flutesangam@gmail.com
+                contact@flutesangam.com
               </a>
             </div>
           </section>

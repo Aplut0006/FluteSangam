@@ -49,7 +49,7 @@ export const ALANKARS_PRODUCT = {
   defaultPdfPath: '100-Bansuri-Alankars-FluteSangam.pdf',
   defaultAttachmentName: '100-Bansuri-Alankars-FluteSangam.pdf',
   defaultSenderEmail: 'orders@flutesangam.com',
-  defaultReplyToEmail: 'flutesangam@gmail.com',
+  defaultReplyToEmail: 'contact@flutesangam.com',
   defaultSenderName: 'FluteSangam',
 } as const;
 

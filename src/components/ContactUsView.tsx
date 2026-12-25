@@ -37,7 +37,7 @@ export default function ContactUsView({
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('flutesangam@gmail.com');
+    navigator.clipboard.writeText('contact@flutesangam.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
@@ -51,7 +51,7 @@ export default function ContactUsView({
     const mailtoBody = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`);
     
     // Open email client
-    window.location.href = `mailto:flutesangam@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    window.location.href = `mailto:contact@flutesangam.com?subject=${mailtoSubject}&body=${mailtoBody}`;
     setSubmitted(true);
   };
 
@@ -109,7 +109,7 @@ export default function ContactUsView({
             </p>
           </div>
           <div>
-            <p className="text-sm font-bold text-bamboo-900 select-all mb-3 font-mono">flutesangam@gmail.com</p>
+            <p className="text-sm font-bold text-bamboo-900 select-all mb-3 font-mono">contact@flutesangam.com</p>
             <button
               onClick={handleCopyEmail}
               className="w-full py-2 px-3 bg-bamboo-50 hover:bg-bamboo-100 text-bamboo-800 border border-bamboo-200/80 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-2"
@@ -194,7 +194,7 @@ export default function ContactUsView({
             <CheckCircle className="w-12 h-12 text-emerald-600 mx-auto" />
             <h3 className="text-xl font-display font-bold">Message Drafted!</h3>
             <p className="text-xs sm:text-sm text-emerald-800 max-w-md mx-auto">
-              Your default email client should have opened. If it didn't open automatically, please send your message directly to <strong className="font-mono">flutesangam@gmail.com</strong>.
+              Your default email client should have opened. If it didn't open automatically, please send your message directly to <strong className="font-mono">contact@flutesangam.com</strong>.
             </p>
             <button
               onClick={() => setSubmitted(false)}
@@ -296,7 +296,7 @@ export default function ContactUsView({
             Maintained by Aplut — Founder of FluteSangam
           </h3>
           <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-            FluteSangam is founded and maintained by <strong>Aplut</strong>, a software engineer (B.Tech in Computer Science) and self-taught bansuri practitioner in India practising since 2022. Every lesson, Raga guide, and Sargam notation is practice-tested for clarity. For editorial corrections, notation requests, or partnership inquiries, email <a href="mailto:flutesangam@gmail.com" className="text-amber-800 font-bold underline">flutesangam@gmail.com</a>.
+            FluteSangam is founded and maintained by <strong>Aplut</strong>, a software engineer (B.Tech in Computer Science) and self-taught bansuri practitioner in India practising since 2022. Every lesson, Raga guide, and Sargam notation is practice-tested for clarity. For editorial corrections, notation requests, or partnership inquiries, email <a href="mailto:contact@flutesangam.com" className="text-amber-800 font-bold underline">contact@flutesangam.com</a>.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -334,7 +334,7 @@ export default function ContactUsView({
           </div>
           <div className="p-4 rounded-xl bg-bamboo-50/60 border border-bamboo-100 space-y-1.5">
             <strong className="text-bamboo-900 block font-bold">3. Mentorship &amp; Lessons</strong>
-            <p className="text-gray-600">Flute teachers wishing to publish comprehensive Raga articles or Paltas can submit proposals directly to flutesangam@gmail.com with author accreditation.</p>
+            <p className="text-gray-600">Flute teachers wishing to publish comprehensive Raga articles or Paltas can submit proposals directly to contact@flutesangam.com with author accreditation.</p>
           </div>
         </div>
       </div>
@@ -350,7 +350,7 @@ export default function ContactUsView({
           <div className="bg-white p-5 rounded-2xl border border-bamboo-100 shadow-2xs">
             <h4 className="text-sm font-bold text-bamboo-900 mb-2">How do I request a song Sargam notation?</h4>
             <p className="text-xs text-gray-600 leading-relaxed">
-              Visit the <Link to="/notations" className="font-semibold text-bamboo-800 underline">Song Notations Library</Link> and click the <strong>Request Song Notation</strong> button, or email your request directly to <a href="mailto:flutesangam@gmail.com" className="font-semibold text-bamboo-800 underline">flutesangam@gmail.com</a>.
+              Visit the <Link to="/notations" className="font-semibold text-bamboo-800 underline">Song Notations Library</Link> and click the <strong>Request Song Notation</strong> button, or email your request directly to <a href="mailto:contact@flutesangam.com" className="font-semibold text-bamboo-800 underline">contact@flutesangam.com</a>.
             </p>
           </div>
 
@@ -385,7 +385,7 @@ export default function ContactUsView({
           <div className="bg-white p-5 rounded-2xl border border-bamboo-100 shadow-2xs">
             <h4 className="text-sm font-bold text-bamboo-900 mb-2">What is the typical response time for support inquiries?</h4>
             <p className="text-xs text-gray-600 leading-relaxed">
-              We respond to all direct email inquiries at <span className="font-semibold text-bamboo-800">flutesangam@gmail.com</span> within 24 to 48 business hours.
+              We respond to all direct email inquiries at <span className="font-semibold text-bamboo-800">contact@flutesangam.com</span> within 24 to 48 business hours.
             </p>
           </div>
         </div>

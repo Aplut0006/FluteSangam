@@ -398,8 +398,8 @@ export const CopyrightPolicyView: React.FC<CopyrightPolicyViewProps> = ({
               <div className="font-bold text-bamboo-950 text-base">FluteSangam</div>
               <div className="flex items-center gap-2 text-slate-700">
                 <span className="font-semibold text-bamboo-900">Email:</span>
-                <a href="mailto:flutesangam@gmail.com" className="text-amber-700 hover:text-amber-800 font-bold underline">
-                  flutesangam@gmail.com
+                <a href="mailto:contact@flutesangam.com" className="text-amber-700 hover:text-amber-800 font-bold underline">
+                  contact@flutesangam.com
                 </a>
               </div>
             </div>

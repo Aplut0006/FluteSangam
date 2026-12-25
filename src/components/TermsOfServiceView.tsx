@@ -169,7 +169,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
               <h2>Copyright Complaints</h2>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              FluteSangam respects the intellectual property rights of others. If you believe that any material or user post on the website infringes upon your copyright, please send a notification to <a href="mailto:flutesangam@gmail.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">flutesangam@gmail.com</a> containing details of the copyrighted work and the specific material location for prompt investigation and resolution.
+              FluteSangam respects the intellectual property rights of others. If you believe that any material or user post on the website infringes upon your copyright, please send a notification to <a href="mailto:contact@flutesangam.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">contact@flutesangam.com</a> containing details of the copyrighted work and the specific material location for prompt investigation and resolution.
             </p>
           </section>
 
@@ -239,7 +239,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
             </p>
             <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-gray-600 pl-2">
               <li>
-                <strong>Payment Deducted but Email Not Received:</strong> If your payment succeeded and you have not received the PDF within 5 minutes (including after checking your Spam/Promotions folder), or if you entered a typo in your email address, please email <a href="mailto:flutesangam@gmail.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">flutesangam@gmail.com</a> with your <strong>Razorpay Payment ID</strong>. Once verified, we will resend your PDF promptly at no additional cost.
+                <strong>Payment Deducted but Email Not Received:</strong> If your payment succeeded and you have not received the PDF within 5 minutes (including after checking your Spam/Promotions folder), or if you entered a typo in your email address, please email <a href="mailto:contact@flutesangam.com" className="font-bold underline text-bamboo-800 hover:text-amber-700">contact@flutesangam.com</a> with your <strong>Razorpay Payment ID</strong>. Once verified, we will resend your PDF promptly at no additional cost.
               </li>
               <li>
                 <strong>Duplicate Charges:</strong> If you were accidentally charged more than once for the same single order due to a payment or network error, contact us with both Razorpay Payment IDs. Verified duplicate charges will be refunded.
@@ -335,11 +335,11 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
                 <p className="text-xs text-gray-600">Primary support contact for terms, order delivery, and account inquiries</p>
               </div>
               <a 
-                href="mailto:flutesangam@gmail.com"
+                href="mailto:contact@flutesangam.com"
                 className="inline-flex items-center gap-2 bg-bamboo-700 hover:bg-bamboo-800 text-white font-semibold text-xs px-4 py-2 rounded-xl transition cursor-pointer shadow-3xs"
               >
                 <Mail className="w-4 h-4" />
-                flutesangam@gmail.com
+                contact@flutesangam.com
               </a>
             </div>
           </section>

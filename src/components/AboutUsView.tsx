@@ -123,10 +123,10 @@ export default function AboutUsView({ onViewChange }: AboutUsViewProps = {}) {
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a 
-                  href="mailto:flutesangam@gmail.com"
+                  href="mailto:contact@flutesangam.com"
                   className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-5 py-3 rounded-full font-bold text-sm transition-all shadow-xs"
                 >
-                  <span>flutesangam@gmail.com</span>
+                  <span>contact@flutesangam.com</span>
                 </a>
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function AboutUsView({ onViewChange }: AboutUsViewProps = {}) {
             <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-1.5">
               <h3 className="font-bold text-bamboo-950 text-base">Continuous Reader Corrections</h3>
               <p className="leading-relaxed">
-                We welcome community feedback. If you notice a typo in a swara sequence or have an alternative fingering to suggest, reach us via our <a href="/contact" onClick={handleNav('contact_us')} className="text-amber-800 font-bold underline cursor-pointer">Contact Page</a> or write directly to <a href="mailto:flutesangam@gmail.com" className="text-amber-800 font-bold underline">flutesangam@gmail.com</a>.
+                We welcome community feedback. If you notice a typo in a swara sequence or have an alternative fingering to suggest, reach us via our <a href="/contact" onClick={handleNav('contact_us')} className="text-amber-800 font-bold underline cursor-pointer">Contact Page</a> or write directly to <a href="mailto:contact@flutesangam.com" className="text-amber-800 font-bold underline">contact@flutesangam.com</a>.
               </p>
             </div>
           </div>

@@ -123,7 +123,7 @@ export interface RouteMetadata {
 }
 
 const DOMAIN = 'https://flutesangam.com';
-const OFFICIAL_CONTACT_EMAIL = 'flutesangam@gmail.com';
+const OFFICIAL_CONTACT_EMAIL = 'contact@flutesangam.com';
 
 const FOUNDER_PERSON_SCHEMA = {
   '@type': 'Person',
@@ -1666,7 +1666,7 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
   // 10. Contact Us
   if (cleanPath === '/contact') {
     const title = 'Contact Us & Editorial Support | FluteSangam';
-    const description = 'Contact FluteSangam and founder Aplut at flutesangam@gmail.com for bansuri learning questions, song Sargam notation requests, editorial corrections, or community collaboration.';
+    const description = 'Contact FluteSangam and founder Aplut at contact@flutesangam.com for bansuri learning questions, song Sargam notation requests, editorial corrections, or community collaboration.';
     const canonicalUrl = `${DOMAIN}/contact`;
     return {
       title,

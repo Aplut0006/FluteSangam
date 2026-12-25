@@ -56,7 +56,7 @@ export const ALANKARS_PDF_PRODUCT = {
   intermediateCount: 40,
   fileSizeLabel: '1.08 MB',
   emailFilename: '100-Bansuri-Alankars-FluteSangam.pdf',
-  supportEmail: 'flutesangam@gmail.com',
+  supportEmail: 'contact@flutesangam.com',
   highlights: [
     '30 cleanly formatted, print-ready pages (PDF)',
     '100 unique Alankars (60 Beginner + 40 Intermediate)',

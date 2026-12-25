@@ -167,7 +167,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
       if (!orderRes.ok || !orderData?.success || !orderData?.orderId || !orderData?.keyId) {
         setErrorMsg(
           orderData?.error ||
-            'Unable to start checkout right now. Please try again in a moment or contact flutesangam@gmail.com.'
+            'Unable to start checkout right now. Please try again in a moment or contact contact@flutesangam.com.'
         );
         setIsProcessing(false);
         return;

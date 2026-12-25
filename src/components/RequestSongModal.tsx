@@ -51,7 +51,7 @@ export const RequestSongModal: React.FC<RequestSongModalProps> = ({
     const trimmedEmail = formData.email.trim();
     const trimmedName = formData.name.trim();
 
-    // 1. Prepare mailto link to flutesangam@gmail.com
+    // 1. Prepare mailto link to contact@flutesangam.com
     const subject = encodeURIComponent(`[Song Notation Request] ${trimmedSong}${trimmedMovie ? ` (${trimmedMovie})` : ''}`);
     const bodyContent = [
       `Song Notation Request:`,
@@ -67,7 +67,7 @@ export const RequestSongModal: React.FC<RequestSongModalProps> = ({
       `Sent via FluteSangam.com Song Request Form`
     ].join('\n');
 
-    const mailtoUrl = `mailto:flutesangam@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyContent)}`;
+    const mailtoUrl = `mailto:contact@flutesangam.com?subject=${subject}&body=${encodeURIComponent(bodyContent)}`;
 
     // 2. Save to Firestore `songRequests` collection
     try {
@@ -102,7 +102,7 @@ export const RequestSongModal: React.FC<RequestSongModalProps> = ({
       // Ignore background post failure
     }
 
-    // 4. Open mailto link so user's client dispatches mail to flutesangam@gmail.com
+    // 4. Open mailto link so user's client dispatches mail to contact@flutesangam.com
     try {
       window.location.href = mailtoUrl;
     } catch {
@@ -166,7 +166,7 @@ export const RequestSongModal: React.FC<RequestSongModalProps> = ({
                   Your request has been submitted!
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
-                  You will receive a response from us within a few days at <span className="font-semibold text-amber-800">flutesangam@gmail.com</span>.
+                  You will receive a response from us within a few days at <span className="font-semibold text-amber-800">contact@flutesangam.com</span>.
                 </p>
               </div>
 
@@ -292,10 +292,10 @@ export const RequestSongModal: React.FC<RequestSongModalProps> = ({
                   className="w-full py-3 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{isSubmitting ? 'Sending Request...' : 'Submit Request to flutesangam@gmail.com'}</span>
+                  <span>{isSubmitting ? 'Sending Request...' : 'Submit Request to contact@flutesangam.com'}</span>
                 </button>
                 <p className="text-[11px] text-gray-500 text-center mt-2">
-                  On submit, your request will be delivered to our flute editorial team at flutesangam@gmail.com.
+                  On submit, your request will be delivered to our flute editorial team at contact@flutesangam.com.
                 </p>
               </div>
             </form>
