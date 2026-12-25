@@ -78,6 +78,7 @@ export const VIEW_URLS: Record<string, string> = {
   'notation_krishna_theme': '/notations/krishna-theme-flute-notes',
   'notation_kesariya': '/notations/kesariya-flute-notes',
   'notation_jeene_laga_hoon': '/notations/jeene-laga-hoon-flute-notes',
+  'notation_aye_mere_watan_ke_logon': '/notations/aye-mere-watan-ke-logon-flute-notes',
   'privacy_policy': '/privacy-policy',
   'terms_of_service': '/terms-of-service',
   'copyright_policy': '/copyright-policy',

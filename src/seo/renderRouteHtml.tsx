@@ -92,6 +92,7 @@ import { HedwigsThemeNotationView } from '../components/HedwigsThemeNotationView
 import { KrishnaThemeOmgNotationView } from '../components/KrishnaThemeOmgNotationView';
 import { KesariyaNotationView } from '../components/KesariyaNotationView';
 import { JeeneLagaHoonNotationView } from '../components/JeeneLagaHoonNotationView';
+import { AyeMereWatanKeLogonNotationView } from '../components/AyeMereWatanKeLogonNotationView';
 import { AlankarsStoreView } from '../components/AlankarsStoreView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
@@ -3881,6 +3882,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-12-20T00:00:00Z',
             'dateModified': '2026-12-20T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/aye-mere-watan-ke-logon-flute-notes') {
+    const title = 'Aye Mere Watan Ke Logon Flute Notes | Sargam';
+    const description = "Learn Aye Mere Watan Ke Logon flute notes with Sargam and Western notation. Play Lata Mangeshkar's iconic patriotic song with octave markings and practical flute-playing tips.";
+    const canonicalUrl = `${DOMAIN}/notations/aye-mere-watan-ke-logon-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: AyeMereWatanKeLogonNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Aye Mere Watan Ke Logon Flute Notes',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Aye Mere Watan Ke Logon Flute Notes – Sargam & Western Notation',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-12-25T00:00:00Z',
+            'dateModified': '2026-12-25T00:00:00Z'
           }
         ]
       }

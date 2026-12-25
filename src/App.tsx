@@ -112,6 +112,7 @@ const HedwigsThemeNotationView = lazyWithRetry(() => import('./components/Hedwig
 const KrishnaThemeOmgNotationView = lazyWithRetry(() => import('./components/KrishnaThemeOmgNotationView').then(m => ({ default: m.KrishnaThemeOmgNotationView })));
 const KesariyaNotationView = lazyWithRetry(() => import('./components/KesariyaNotationView').then(m => ({ default: m.KesariyaNotationView })));
 const JeeneLagaHoonNotationView = lazyWithRetry(() => import('./components/JeeneLagaHoonNotationView').then(m => ({ default: m.JeeneLagaHoonNotationView })));
+const AyeMereWatanKeLogonNotationView = lazyWithRetry(() => import('./components/AyeMereWatanKeLogonNotationView').then(m => ({ default: m.AyeMereWatanKeLogonNotationView })));
 const AlankarsStoreView = lazyWithRetry(() => import('./components/AlankarsStoreView').then(m => ({ default: m.AlankarsStoreView })));
 const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicyView'));
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
@@ -280,6 +281,7 @@ export default function App() {
     if (cleanPath === '/notations/krishna-theme-flute-notes') return 'notation_krishna_theme';
     if (cleanPath === '/notations/kesariya-flute-notes') return 'notation_kesariya';
     if (cleanPath === '/notations/jeene-laga-hoon-flute-notes') return 'notation_jeene_laga_hoon';
+    if (cleanPath === '/notations/aye-mere-watan-ke-logon-flute-notes') return 'notation_aye_mere_watan_ke_logon';
     if (cleanPath === '/store/100_alankars-pdf') return 'store_alankars_pdf';
     if (cleanPath.startsWith('/post/')) return 'post-detail';
     if (cleanPath.startsWith('/profile/')) return 'user-profile';
@@ -660,6 +662,10 @@ export default function App() {
       case 'notation_jeene_laga_hoon':
         title = 'Jeene Laga Hoon Flute Notes | Sargam & Western';
         description = "Learn Jeene Laga Hoon flute notes from Ramaiya Vastavaiya with Sargam and Western notation. Play Atif Aslam and Shreya Ghoshal's romantic melody with octave markings and practical flute-playing tips.";
+        break;
+      case 'notation_aye_mere_watan_ke_logon':
+        title = 'Aye Mere Watan Ke Logon Flute Notes | Sargam';
+        description = "Learn Aye Mere Watan Ke Logon flute notes with Sargam and Western notation. Play Lata Mangeshkar's iconic patriotic song with octave markings and practical flute-playing tips.";
         break;
       case 'store_alankars_pdf':
         title = '100 Bansuri Alankars PDF | FluteSangam';
@@ -1794,6 +1800,8 @@ export default function App() {
                 handleViewChange('notation_kesariya');
               } else if (slug === 'jeene-laga-hoon-flute-notes') {
                 handleViewChange('notation_jeene_laga_hoon');
+              } else if (slug === 'aye-mere-watan-ke-logon-flute-notes') {
+                handleViewChange('notation_aye_mere_watan_ke_logon');
               }
             }}
           />
@@ -1861,6 +1869,8 @@ export default function App() {
           <KesariyaNotationView onViewChange={handleViewChange} />
         ) : currentView === 'notation_jeene_laga_hoon' ? (
           <JeeneLagaHoonNotationView onViewChange={handleViewChange} />
+        ) : currentView === 'notation_aye_mere_watan_ke_logon' ? (
+          <AyeMereWatanKeLogonNotationView onViewChange={handleViewChange} />
         ) : currentView === 'store_alankars_pdf' ? (
           <AlankarsStoreView currentUser={currentUser} onViewChange={handleViewChange} />
         ) : currentView === 'community_members' ? (

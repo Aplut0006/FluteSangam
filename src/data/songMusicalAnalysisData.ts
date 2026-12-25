@@ -412,6 +412,19 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Warm 4/4 Ballad Pulse & Phrase-Aligned Breathing',
     rhythmAndBreathArchitecture:
       'Kesariya moves with a relaxed, heartfelt 4/4 romantic pulse around 82–92 BPM. Allow the long sustained vowels ("Mujhko", "Tujhse", "Rabba Ne", "Hai Piya", and the closing "Manaun") to ring out with subtle diaphragm breath vibrato, and take calm, quiet inhalations between each couplet so the chorus hook ("Kesariya Tera Ishq Hai Piya") flows with warmth and lift.'
+  },
+  'aye-mere-watan-ke-logon-flute-notes': {
+    slug: 'aye-mere-watan-ke-logon-flute-notes',
+    heading: 'Mandra Dha Depth, Ma–M^ Contrast & Bansuri Guide: Aye Mere Watan Ke Logon',
+    ragaAndScaleTitle: 'Focused Five-Note Compass (.D to M^) with Poignant Shuddha–Tivra Ma Contrast',
+    ragaAndScaleContext:
+      "Written by Kavi Pradeep, composed by C. Ramchandra, and sung unforgettably by Lata Mangeshkar, Aye Mere Watan Ke Logon achieves profound emotional gravity within a remarkably compact range from Mandra Dha (.D) up to Tivra Ma (M^). On a C Middle bansuri, the opening phrases (.D RR RR GRS SS) stay intimate and reflective, while Line 3 introduces the decisive emotional lift from Shuddha Ma (GGM) to Tivra Ma (GM^), creating an unmistakable tribute-song poignancy.",
+    ornamentationTitle: 'Fluid GRS / GR Turns & Warm Mandra Dha (.D) Anchoring',
+    ornamentationAndArticulation:
+      'Keep your embouchure relaxed and steady on every opening Mandra Dha (.D and .D.D) so low notes speak warmly rather than cracking upward. Roll through the rapid GRS turn in Lines 1, 2, and 5—and the quick GR turn on "ye" in Line 6—using light, even finger motion so each phrase glides smoothly into its resting Sa (SS / SSS). When crossing from GGM to GM^ in Lines 3 and 7, seal the half-open Ma hole cleanly first before lifting completely open for Tivra Ma.',
+    rhythmAndBreathTitle: 'Solemn Tribute Pulse & Unhurried Phrase Breathing',
+    rhythmAndBreathArchitecture:
+      'Perform Aye Mere Watan Ke Logon at a dignified, reflective tempo around 66–76 BPM. Take calm diaphragm breaths at the end of each line, allow the final repeated Re notes of Line 4 and Line 8 (GRRR) to fade gently with warmth, and honor the repeat of Lines 1 to 4 with subtle dynamic shading on the second pass.'
   }
 };
 

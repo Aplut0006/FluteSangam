@@ -7594,6 +7594,208 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
     ]
+  },
+  {
+    id: 'aye-mere-watan-ke-logon-flute-notes',
+    slug: 'aye-mere-watan-ke-logon-flute-notes',
+    title: 'Aye Mere Watan Ke Logon Flute Notes',
+    category: 'Others',
+    singer: 'Lata Mangeshkar | C. Ramchandra',
+    type: 'Iconic Patriotic Song',
+    difficulty: 'Intermediate',
+    suggestedFlute: 'C Middle',
+    startingSwar: 'Mandra Dha (.D)',
+    highestSwar: 'Madhya Tivra Ma (M^)',
+    mainChallenge: 'Clean fast turns (GRS / GR), steady Mandra Dha (.D) low-octave tone, and accurate Shuddha Ma (M) to Tivra Ma (M^) contrast',
+    practiceSpeed: 'Solemn & expressive (approx. 66 – 76 BPM)',
+    notationFormats: 'Sargam (.D S R G M M^) & Western (.A C D E F F#)',
+    description: "Learn Aye Mere Watan Ke Logon flute notes with Sargam and Western notation. Play Lata Mangeshkar's iconic patriotic song with octave markings and practical flute-playing tips.",
+    status: 'Song Notation',
+    publishedDate: '2026-12-25',
+    updatedDate: '2026-12-25',
+    canonicalUrl: 'https://flutesangam.com/notations/aye-mere-watan-ke-logon-flute-notes',
+    h1: 'Aye Mere Watan Ke Logon Flute Notes – Sargam & Western Notation',
+    metaTitle: 'Aye Mere Watan Ke Logon Flute Notes | Sargam',
+    metaDescription: "Learn Aye Mere Watan Ke Logon flute notes with Sargam and Western notation. Play Lata Mangeshkar's iconic patriotic song with octave markings and practical flute-playing tips.",
+    intro: "Aye Mere Watan Ke Logon, written by Kavi Pradeep, composed by C. Ramchandra, and immortalized by Lata Mangeshkar, is one of India's most moving patriotic songs. Below you will find phrase-by-phrase Sargam and Western notations tailored for a C Middle flute, complete with octave markings and practical playing tips.",
+    quickInfo: {
+      difficulty: 'Intermediate',
+      melodyType: 'Iconic Patriotic Song',
+      suggestedFlute: 'C Middle',
+      startingSwar: 'Mandra Dha (.D)',
+      highestSwar: 'Madhya Tivra Ma (M^)',
+      mainChallenge: 'Crisp fast turns (GRS / GR), warm Mandra Dha (.D) breath support, and Shuddha Ma (M) vs. Tivra Ma (M^) control',
+      practiceSpeed: 'Solemn, expressive tempo (approx. 66 – 76 BPM)'
+    },
+    legend: [
+      { symbol: '.D', meaning: 'Mandra Dha — lower octave note (dot before letter; Western .A)' },
+      { symbol: 'S R G M', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F)' },
+      { symbol: 'M^', meaning: 'Tivra Ma — sharp fourth / all holes open on bansuri (Western F#)' },
+      { symbol: 'GRS / GR', meaning: 'Fast decorative turn — play lightly and evenly inside one beat (Western EDC / ED)' },
+      { symbol: 'play line 1 to 4 again', meaning: 'Repeat the opening four lines before moving into the next verse' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Aye mere watan ke logo,',
+        sargamNotes: '.D RR RR GRS SS   (play GRS fast)',
+        westernNotes: '.A DD DD EDC CC   (play EDC fast)',
+        units: [
+          { lyric: 'Aye', sargam: '.D', western: '.A' },
+          { lyric: 'mere', sargam: 'RR', western: 'DD' },
+          { lyric: 'watan', sargam: 'RR', western: 'DD' },
+          { lyric: 'ke', sargam: 'GRS', western: 'EDC' },
+          { lyric: 'logo,', sargam: 'SS', western: 'CC' }
+        ],
+        guidance: 'Start gently on a warm, resonant Mandra Dha (.D), step up cleanly to RR RR, and roll through GRS swiftly so you settle tenderly on SS.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'zara aankh me bhar lo paani',
+        sargamNotes: '.D.D RR RR GRS SS   (play GRS fast)',
+        westernNotes: '.A.A DD DD EDC CC   (play EDC fast)',
+        units: [
+          { lyric: 'zara', sargam: '.D.D', western: '.A.A' },
+          { lyric: 'aankh', sargam: 'RR', western: 'DD' },
+          { lyric: 'me bhar', sargam: 'RR', western: 'DD' },
+          { lyric: 'lo', sargam: 'GRS', western: 'EDC' },
+          { lyric: 'paani', sargam: 'SS', western: 'CC' }
+        ],
+        guidance: 'Tongue the double low Dha (.D.D) softly so it stays anchored in the lower octave, then mirror Line 1 with a light, quick GRS turn into SS.'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'jo shaheed hue hai unki',
+        sargamNotes: '.D SSG GGM GR RG GM^',
+        westernNotes: '.A CCE EEF ED DE EF#',
+        units: [
+          { lyric: 'jo', sargam: '.D', western: '.A' },
+          { lyric: 'shaheed', sargam: 'SSG', western: 'CCE' },
+          { lyric: 'hue', sargam: 'GGM', western: 'EEF' },
+          { lyric: 'hai', sargam: 'GR', western: 'ED' },
+          { lyric: 'unki', sargam: 'RG GM^', western: 'DE EF#' }
+        ],
+        guidance: 'Notice the poignant shift from Shuddha Ma (GGM / half-open Ma hole) on "hue" to Tivra Ma (GM^ / all holes open) at the end of "unki" to build emotion for Line 4.'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'zara yaad karo qurbaani',
+        sargamNotes: 'M^ G GR RRS GRRR',
+        westernNotes: 'F# E ED DDC EDDD',
+        units: [
+          { lyric: 'zara', sargam: 'M^ G', western: 'F# E' },
+          { lyric: 'yaad', sargam: 'GR', western: 'ED' },
+          { lyric: 'karo', sargam: 'RRS', western: 'DDC' },
+          { lyric: 'qurbaani', sargam: 'GRRR', western: 'EDDD' }
+        ],
+        guidance: 'Carry the Tivra Ma (M^) straight from Line 3 down into Ga, keeping GR RRS heartfelt and unhurried before resting warmly on GRRR. Then play lines 1 to 4 again.'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Tum bhul na jao unko',
+        sargamNotes: '.D RR R R GRS SS',
+        westernNotes: '.A DD D D EDC CC',
+        units: [
+          { lyric: 'Tum', sargam: '.D', western: '.A' },
+          { lyric: 'bhul', sargam: 'RR', western: 'DD' },
+          { lyric: 'na', sargam: 'R', western: 'D' },
+          { lyric: 'jao', sargam: 'R GRS', western: 'D EDC' },
+          { lyric: 'unko', sargam: 'SS', western: 'CC' }
+        ],
+        guidance: 'Articulate each repeated Re (RR R R) with gentle "tu" tonguing to match the spoken lyric clearly before sliding cleanly through GRS SS.'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'isliye suno ye kahani',
+        sargamNotes: '.D.D RR RR GR SSS   (play GR fast)',
+        westernNotes: '.A.A DD DD ED CCC   (play ED fast)',
+        units: [
+          { lyric: 'isliye', sargam: '.D.D RR', western: '.A.A DD' },
+          { lyric: 'suno', sargam: 'RR', western: 'DD' },
+          { lyric: 'ye', sargam: 'GR', western: 'ED' },
+          { lyric: 'kahani', sargam: 'SSS', western: 'CCC' }
+        ],
+        guidance: 'Keep the low .D.D steady and effortless, tuck the quick GR turn right onto "ye", and resolve softly onto the three gentle Sa notes (SSS).'
+      },
+      {
+        phraseNumber: 7,
+        lyric: 'jo shaheed hue hai unki',
+        sargamNotes: '.D SSG GGM GR RG GM^',
+        westernNotes: '.A CCE EEF ED DE EF#',
+        units: [
+          { lyric: 'jo', sargam: '.D', western: '.A' },
+          { lyric: 'shaheed', sargam: 'SSG', western: 'CCE' },
+          { lyric: 'hue', sargam: 'GGM', western: 'EEF' },
+          { lyric: 'hai', sargam: 'GR', western: 'ED' },
+          { lyric: 'unki', sargam: 'RG GM^', western: 'DE EF#' }
+        ],
+        guidance: 'Return to the soaring emotional contour of Line 3, keeping the contrast between Shuddha Ma (GGM) and Tivra Ma (GM^) crisp and deeply expressive.'
+      },
+      {
+        phraseNumber: 8,
+        lyric: 'zara yaad karo qurbaani',
+        sargamNotes: 'M^ G GR RRS GRRR',
+        westernNotes: 'F# E ED DDC EDDD',
+        units: [
+          { lyric: 'zara', sargam: 'M^ G', western: 'F# E' },
+          { lyric: 'yaad', sargam: 'GR', western: 'ED' },
+          { lyric: 'karo', sargam: 'RRS', western: 'DDC' },
+          { lyric: 'qurbaani', sargam: 'GRRR', western: 'EDDD' }
+        ],
+        guidance: 'Close with dignified breath support—let the descending line M^ G GR RRS soften gracefully and hold the final Re resonance warmly.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: '.D RR RR GRS SS   (play GRS fast)', lyric: 'Aye mere watan ke logo,' },
+      { phraseNumber: 2, notes: '.D.D RR RR GRS SS   (play GRS fast)', lyric: 'zara aankh me bhar lo paani' },
+      { phraseNumber: 3, notes: '.D SSG GGM GR RG GM^', lyric: 'jo shaheed hue hai unki' },
+      { phraseNumber: 4, notes: 'M^ G GR RRS GRRR', lyric: 'zara yaad karo qurbaani' },
+      { phraseNumber: 5, notes: '.D RR R R GRS SS', lyric: 'Tum bhul na jao unko' },
+      { phraseNumber: 6, notes: '.D.D RR RR GR SSS   (play GR fast)', lyric: 'isliye suno ye kahani' },
+      { phraseNumber: 7, notes: '.D SSG GGM GR RG GM^', lyric: 'jo shaheed hue hai unki' },
+      { phraseNumber: 8, notes: 'M^ G GR RRS GRRR', lyric: 'zara yaad karo qurbaani' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: '.A DD DD EDC CC   (play EDC fast)', lyric: 'Aye mere watan ke logo,' },
+      { phraseNumber: 2, notes: '.A.A DD DD EDC CC   (play EDC fast)', lyric: 'zara aankh me bhar lo paani' },
+      { phraseNumber: 3, notes: '.A CCE EEF ED DE EF#', lyric: 'jo shaheed hue hai unki' },
+      { phraseNumber: 4, notes: 'F# E ED DDC EDDD', lyric: 'zara yaad karo qurbaani' },
+      { phraseNumber: 5, notes: '.A DD D D EDC CC', lyric: 'Tum bhul na jao unko' },
+      { phraseNumber: 6, notes: '.A.A DD DD ED CCC   (play ED fast)', lyric: 'isliye suno ye kahani' },
+      { phraseNumber: 7, notes: '.A CCE EEF ED DE EF#', lyric: 'jo shaheed hue hai unki' },
+      { phraseNumber: 8, notes: 'F# E ED DDC EDDD', lyric: 'zara yaad karo qurbaani' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Anchor Mandra Dha (.D) warmly and keep the GRS turn nimble and even before landing on SS.' },
+      { phraseNumber: 2, guidance: 'Tongue the double .D.D softly so it stays in the lower octave without blowing sharp.' },
+      { phraseNumber: 3, guidance: 'Distinguish clearly between Shuddha Ma (GGM / F) and Tivra Ma (GM^ / F#).' },
+      { phraseNumber: 4, guidance: 'Let M^ G flow naturally down through GR RRS into GRRR, then repeat lines 1 to 4.' },
+      { phraseNumber: 5, guidance: 'Articulate the repeated Re (RR R R) gently before flowing through GRS SS.' },
+      { phraseNumber: 6, guidance: 'Play GR quickly on "ye" and let the closing SSS ring calmly.' },
+      { phraseNumber: 7, guidance: 'Keep the emotional lift on SSG GGM and finish cleanly on GM^.' },
+      { phraseNumber: 8, guidance: 'Gradually ease your volume on RRS GRRR for a soulful, respectful ending.' }
+    ],
+    practiceMethod: [
+      'Warm up on your C Middle bansuri with slow long tones on Mandra Dha (.D), Sa (S), Re (R), Ga (G), Shuddha Ma (M), and Tivra Ma (M^) using our Online Tanpura Drone.',
+      'Practice Lines 1 and 2 slowly until the fast GRS (EDC) turn flows effortlessly from Ga down to Sa without squeaking or lagging behind the pulse.',
+      'Isolate Lines 3 and 4 ("jo shaheed hue hai unki / zara yaad karo qurbaani"), paying special attention to the half-open Shuddha Ma in GGM versus the fully open Tivra Ma in GM^ and M^ G.',
+      'Repeat Lines 1 to 4 smoothly in one emotional arc, then link Lines 5 and 6 while keeping the quick GR (ED) turn on "ye" clean and light.',
+      'Set our Online Flute Metronome to 66–74 BPM and play the entire piece continuously with calm diaphragm breathing between lines.'
+    ],
+    commonMistakes: [
+      'Blowing too hard on Mandra Dha (.D / .D.D), causing the opening note of nearly every line to jump accidentally into the middle octave',
+      'Mixing up Shuddha Ma (M in GGM) and Tivra Ma (M^ in GM^ and M^ G), which dulls the signature emotional climax on "unki / zara"',
+      'Playing the fast GRS (Lines 1, 2, 5) and GR (Line 6) turns too slowly and breaking the lyrical flow into SS / SSS',
+      'Over-tonguing repeated Re notes (RR, RRRR) harshly instead of using soft, singing "tu" articulation suitable for a solemn tribute'
+    ],
+    usefulTools: [
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
+      { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
+    ]
   }
 ];
 
