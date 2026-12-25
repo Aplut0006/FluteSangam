@@ -141,21 +141,21 @@ export const SongNotationsLibraryView: React.FC<SongNotationsLibraryViewProps> =
         />
 
         {/* 3. Search Bar & Category Filter */}
-        <section aria-label="Filter and search song notations" className="bg-white rounded-2xl p-3.5 sm:p-5 border border-amber-200/80 shadow-xs space-y-3 sm:space-y-4">
-          <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+        <section aria-label="Filter and search song notations" className="bg-white rounded-xl sm:rounded-2xl p-2.5 sm:p-5 border border-amber-200/80 shadow-xs space-y-2.5 sm:space-y-4">
+          <div className="flex flex-col md:flex-row gap-2.5 sm:gap-3 items-stretch md:items-center justify-between">
+            <div className="relative w-full md:flex-1">
+              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 absolute left-3 sm:left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
-                placeholder="Search by song name, movie, category, or flute key..."
+                placeholder="Search songs, movies, or flute key..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 sm:pl-10 pr-4 py-2 sm:py-2.5 rounded-xl border border-amber-200 focus:outline-hidden focus:ring-2 focus:ring-amber-500 text-xs sm:text-sm bg-sand-50/40 text-slate-800"
+                className="compact-mobile-input w-full pl-8 sm:pl-10 pr-12 py-1.5 sm:py-2 rounded-lg sm:rounded-xl border border-amber-200 focus:outline-hidden focus:ring-2 focus:ring-amber-500 text-[13px] sm:text-sm placeholder:text-xs sm:placeholder:text-sm bg-sand-50/40 text-slate-800"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400 hover:text-gray-600"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] sm:text-xs font-semibold text-gray-400 hover:text-gray-600"
                 >
                   Clear
                 </button>
@@ -163,10 +163,10 @@ export const SongNotationsLibraryView: React.FC<SongNotationsLibraryViewProps> =
             </div>
 
             {/* Category tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 onClick={() => setSelectedCategory('All')}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   selectedCategory === 'All'
                     ? 'bg-amber-600 text-white shadow-xs'
                     : 'bg-sand-100 text-gray-700 hover:bg-sand-200'
@@ -176,7 +176,7 @@ export const SongNotationsLibraryView: React.FC<SongNotationsLibraryViewProps> =
               </button>
               <button
                 onClick={() => setSelectedCategory('English')}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   selectedCategory === 'English'
                     ? 'bg-amber-600 text-white shadow-xs'
                     : 'bg-sand-100 text-gray-700 hover:bg-sand-200'
@@ -186,7 +186,7 @@ export const SongNotationsLibraryView: React.FC<SongNotationsLibraryViewProps> =
               </button>
               <button
                 onClick={() => setSelectedCategory('Hindi/Bollywood')}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   selectedCategory === 'Hindi/Bollywood'
                     ? 'bg-amber-600 text-white shadow-xs'
                     : 'bg-sand-100 text-gray-700 hover:bg-sand-200'
@@ -196,7 +196,7 @@ export const SongNotationsLibraryView: React.FC<SongNotationsLibraryViewProps> =
               </button>
               <button
                 onClick={() => setSelectedCategory('Devotional')}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   selectedCategory === 'Devotional'
                     ? 'bg-amber-600 text-white shadow-xs'
                     : 'bg-sand-100 text-gray-700 hover:bg-sand-200'
@@ -206,7 +206,7 @@ export const SongNotationsLibraryView: React.FC<SongNotationsLibraryViewProps> =
               </button>
               <button
                 onClick={() => setSelectedCategory('Others')}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                   selectedCategory === 'Others'
                     ? 'bg-amber-600 text-white shadow-xs'
                     : 'bg-sand-100 text-gray-700 hover:bg-sand-200'
@@ -257,68 +257,69 @@ export const SongNotationsLibraryView: React.FC<SongNotationsLibraryViewProps> =
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-6">
               {filteredNotations.map((song) => (
                 <article 
                   key={song.slug}
-                  className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-amber-200/80 hover:border-amber-400 hover:shadow-md transition duration-200 flex flex-col justify-between space-y-3 sm:space-y-4 group"
+                  className="relative bg-white rounded-xl sm:rounded-3xl p-3 sm:p-6 border border-amber-200/80 hover:border-amber-400 hover:shadow-md transition duration-200 flex items-center sm:flex-col sm:items-stretch justify-between gap-3 sm:gap-0 sm:space-y-4 group"
                 >
-                  <div className="space-y-2.5 sm:space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
+                  <div className="min-w-0 flex-1 space-y-1 sm:space-y-3">
+                    <div className="flex flex-wrap items-center sm:justify-between gap-1.5 sm:gap-2">
+                      <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
                         {song.category}
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         {song.difficulty}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="text-base sm:text-xl font-bold font-display text-bamboo-950 group-hover:text-amber-800 transition leading-snug">
+                      <h3 className="text-sm sm:text-xl font-bold font-display text-bamboo-950 group-hover:text-amber-800 transition leading-snug line-clamp-2">
                         <Link 
                           to={`/notations/${song.slug}`}
                           onClick={(e) => handleSongClick(e, song.slug)}
+                          className="after:absolute after:inset-0 sm:after:hidden"
                         >
                           {song.title}
                         </Link>
                       </h3>
-                      <p className="text-[11px] sm:text-xs text-amber-900/80 font-medium mt-0.5">
+                      <p className="hidden sm:block text-xs text-amber-900/80 font-medium mt-0.5">
                         {song.type}
                       </p>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 leading-relaxed font-sans">
-                      {song.description}
-                    </p>
+                    {song.category !== 'Hindi/Bollywood' && (
+                      <p className="text-[11px] sm:text-sm text-gray-600 line-clamp-1 sm:line-clamp-2 leading-snug sm:leading-relaxed font-sans">
+                        {song.description}
+                      </p>
+                    )}
 
-                    <div className="pt-2 border-t border-amber-100 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs text-gray-500 font-sans">
-                      {song.category === 'Hindi/Bollywood' ? (
-                        <>
-                          <div>
-                            <span className="font-semibold text-gray-700">Movie:</span> {song.movie || 'Bollywood'}
-                          </div>
-                          <div>
-                            <span className="font-semibold text-gray-700">Singer:</span> {song.singer || 'Various Artists'}
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          <div>
-                            <span className="font-semibold text-gray-700">Flute:</span> {song.suggestedFlute}
-                          </div>
-                          <div>
-                            <span className="font-semibold text-gray-700">Starts on:</span> <span className="font-mono font-bold text-amber-900">{song.startingSwar}</span>
-                          </div>
-                        </>
-                      )}
-                    </div>
+                    {song.category === 'Hindi/Bollywood' && (
+                      <div className="pt-0.5 sm:pt-2 sm:border-t sm:border-amber-100 flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-0.5 sm:gap-y-1 text-[11px] sm:text-xs text-gray-500 font-sans">
+                        <div>
+                          <span className="font-semibold text-gray-700">Movie:</span> {song.movie || 'Bollywood'}
+                        </div>
+                        <div>
+                          <span className="font-semibold text-gray-700">Singer:</span> {song.singer || 'Various Artists'}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="pt-2">
+                  {/* Mobile compact chevron indicator */}
+                  <div
+                    aria-hidden="true"
+                    className="sm:hidden shrink-0 w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-800 group-hover:bg-amber-600 group-hover:text-white transition"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </div>
+
+                  {/* Desktop full-width button */}
+                  <div className="hidden sm:block pt-2">
                     <Link
                       to={`/notations/${song.slug}`}
                       onClick={(e) => handleSongClick(e, song.slug)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 sm:py-2.5 rounded-xl bg-amber-50 group-hover:bg-amber-600 text-amber-900 group-hover:text-white font-bold text-xs sm:text-sm transition duration-150 border border-amber-200 group-hover:border-amber-600"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 group-hover:bg-amber-600 text-amber-900 group-hover:text-white font-bold text-sm transition duration-150 border border-amber-200 group-hover:border-amber-600"
                     >
                       <span>View Notation</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

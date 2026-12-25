@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Home, Compass, BookOpen, Music } from 'lucide-react';
+import { Home, BookOpen, Music, FileMusic } from 'lucide-react';
 import { AppView, UserProfile } from '../types';
 import { VIEW_URLS } from '../routes';
 
@@ -43,10 +43,10 @@ export default function MobileBottomNav({
           !currentView.startsWith('raga_'))
     },
     { 
-      id: 'community' as AppView, 
-      label: 'Community', 
-      icon: Compass,
-      isActive: currentView === 'community' || currentView === 'post-detail'
+      id: 'notation_requests' as AppView, 
+      label: 'Notations', 
+      icon: FileMusic,
+      isActive: currentView === 'notation_requests' || currentView.startsWith('notation_')
     },
     { 
       id: 'learn_raagas' as AppView, 

@@ -75,8 +75,8 @@ body {
 
 /* Prevent auto-zoom when focusing form inputs on mobile smartphones */
 @media screen and (max-width: 768px) {
-  input[type="text"],
-  input[type="search"],
+  input[type="text"]:not(.compact-mobile-input),
+  input[type="search"]:not(.compact-mobile-input),
   input[type="number"],
   input[type="email"],
   input[type="password"],

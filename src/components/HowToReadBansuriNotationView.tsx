@@ -253,8 +253,8 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
       
       {/* 1. Breadcrumb & Progress Header */}
       <div className="border-b border-bamboo-200/60 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md sticky top-16 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between text-xs sm:text-sm">
-          <nav className="flex items-center space-x-2 text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <nav className="flex items-center space-x-1.5 sm:space-x-2 text-slate-500 dark:text-slate-400 min-w-0 overflow-hidden whitespace-nowrap">
             <button 
               onClick={() => onViewChange?.('community')} 
               className="hover:text-amber-800 dark:hover:text-amber-400 flex items-center gap-1 cursor-pointer"
@@ -295,25 +295,25 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
         </div>
       </div>
 
-      <article className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+      <article className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-12 space-y-8 sm:space-y-12 overflow-x-hidden">
         
         {/* 2. Hero Header Section */}
-        <header className="space-y-6">
+        <header className="space-y-4 sm:space-y-6">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800/60">
+            <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800/60">
               <BookOpen className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
               <span>Beginner Guide</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
               <Clock className="w-3.5 h-3.5 text-slate-500" />
               <span>Reading time: 8–10 minutes</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50">
+            <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50">
               <span>Interactive Audio Included</span>
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
             How to Read Bansuri Notation: A Beginner’s Guide
           </h1>
 
@@ -386,14 +386,14 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
           </div>
 
           {/* Interactive Swara Table */}
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="bg-amber-50 dark:bg-slate-800/80 text-amber-950 dark:text-amber-200 border-b border-slate-200 dark:border-slate-700">
-                  <th className="py-3 px-4 font-bold text-center w-20">Symbol</th>
-                  <th className="py-3 px-4 font-bold">Full Name</th>
-                  <th className="py-3 px-4 font-bold">Spoken As</th>
-                  <th className="py-3 px-4 font-bold text-center">Audio Preview</th>
+                  <th className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold text-center w-12 sm:w-20">Sym</th>
+                  <th className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold">Full Name</th>
+                  <th className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold">Spoken</th>
+                  <th className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold text-center w-20 sm:w-32">Audio</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -412,26 +412,28 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
                       activeNote === row.sym ? 'bg-amber-100/70 dark:bg-amber-950/60 font-bold' : ''
                     }`}
                   >
-                    <td className="py-2.5 px-4 text-center font-mono font-bold text-amber-800 dark:text-amber-400 text-base">
+                    <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-center font-mono font-bold text-amber-800 dark:text-amber-400 text-sm sm:text-base">
                       {row.sym}
                     </td>
-                    <td className="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200">
+                    <td className="py-2 px-2 sm:py-2.5 sm:px-4 font-medium text-slate-800 dark:text-slate-200">
                       {row.full}
                     </td>
-                    <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400">
-                      {row.spoken} <span className="text-[11px] text-slate-400">({row.desc})</span>
+                    <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-slate-600 dark:text-slate-400 leading-snug">
+                      {row.spoken}{' '}
+                      <span className="block sm:inline text-[10px] sm:text-[11px] text-slate-400">({row.desc})</span>
                     </td>
-                    <td className="py-2.5 px-4 text-center">
+                    <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-center">
                       <button
                         onClick={() => playSwaraTone(row.sym)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                        className={`px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap ${
                           activeNote === row.sym
                             ? 'bg-amber-600 text-white animate-pulse'
                             : 'bg-amber-50 dark:bg-slate-800 text-amber-900 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-slate-700 border border-amber-200 dark:border-slate-700'
                         }`}
                       >
-                        <Volume2 className="w-3.5 h-3.5" />
-                        <span>Play {row.spoken}</span>
+                        <Volume2 className="w-3.5 h-3.5 shrink-0" />
+                        <span className="hidden sm:inline">Play </span>
+                        <span>{row.spoken}</span>
                       </button>
                     </td>
                   </tr>
@@ -441,15 +443,15 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
           </div>
 
           {/* Ascending and Descending Sequence Card */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider text-amber-400 font-bold">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-slate-900 text-white space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <span className="text-[11px] sm:text-xs uppercase tracking-wider text-amber-400 font-bold">
                 Basic Ascending &amp; Descending Scales
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => playSequence('shuddha-aaroh', ['S', 'R', 'G', 'M', 'P', 'D', 'N', "S'"], 0.5)}
-                  className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1 transition cursor-pointer ${
                     playingSeqId === 'shuddha-aaroh' ? 'bg-rose-600 text-white animate-pulse' : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
                   }`}
                 >
@@ -458,7 +460,7 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
                 </button>
                 <button
                   onClick={() => playSequence('shuddha-avaroh', ["S'", 'N', 'D', 'P', 'M', 'G', 'R', 'S'], 0.5)}
-                  className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1 transition cursor-pointer ${
                     playingSeqId === 'shuddha-avaroh' ? 'bg-rose-600 text-white animate-pulse' : 'bg-white/10 hover:bg-white/20 text-white'
                   }`}
                 >
@@ -468,13 +470,13 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
               </div>
             </div>
 
-            <div className="font-mono text-base sm:text-lg bg-black/40 p-3 rounded-xl border border-white/10 space-y-1 tracking-wider text-amber-200">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-sans text-slate-400 w-16">Ascent:</span>
+            <div className="font-mono text-sm sm:text-lg bg-black/40 p-3 rounded-xl border border-white/10 space-y-1 tracking-wide sm:tracking-wider text-amber-200">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="text-[11px] sm:text-xs font-sans text-slate-400 w-14 sm:w-16 shrink-0">Ascent:</span>
                 <code>S R G M P D N S'</code>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-sans text-slate-400 w-16">Descent:</span>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="text-[11px] sm:text-xs font-sans text-slate-400 w-14 sm:w-16 shrink-0">Descent:</span>
                 <code>S' N D P M G R S</code>
               </div>
             </div>
@@ -569,52 +571,52 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
               <span className="text-xs font-normal text-slate-500">12 Chromatic Swaras</span>
             </h3>
 
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+              <table className="w-full text-left text-[11px] sm:text-sm border-collapse">
                 <thead>
                   <tr className="bg-amber-50 dark:bg-slate-800 text-amber-950 dark:text-amber-200 border-b border-slate-200 dark:border-slate-700">
-                    <th className="py-2.5 px-4 font-bold text-center w-24">Symbol</th>
-                    <th className="py-2.5 px-4 font-bold">Meaning</th>
-                    <th className="py-2.5 px-4 font-bold text-center w-24">Symbol</th>
-                    <th className="py-2.5 px-4 font-bold">Meaning</th>
+                    <th className="py-2 px-1.5 sm:py-2.5 sm:px-4 font-bold text-center w-9 sm:w-24">Sym</th>
+                    <th className="py-2 px-1.5 sm:py-2.5 sm:px-4 font-bold">Meaning</th>
+                    <th className="py-2 px-1.5 sm:py-2.5 sm:px-4 font-bold text-center w-9 sm:w-24 border-l border-slate-200/70 dark:border-slate-700">Sym</th>
+                    <th className="py-2 px-1.5 sm:py-2.5 sm:px-4 font-bold">Meaning</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
                   <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                    <td className="py-2 px-4 text-center font-bold text-amber-700 dark:text-amber-400">S</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Sa (Root)</td>
-                    <td className="py-2 px-4 text-center font-bold text-amber-700 dark:text-amber-400">P</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Pa (Fifth)</td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-amber-700 dark:text-amber-400">S</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Sa <span className="hidden sm:inline">(Root)</span></td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-amber-700 dark:text-amber-400 border-l border-slate-100 dark:border-slate-800">P</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Pa <span className="hidden sm:inline">(Fifth)</span></td>
                   </tr>
                   <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-slate-50/50 dark:bg-slate-800/20">
-                    <td className="py-2 px-4 text-center font-bold text-rose-700 dark:text-rose-400">r</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Komal Re (Flat 2nd)</td>
-                    <td className="py-2 px-4 text-center font-bold text-slate-900 dark:text-white">R</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Re (Natural 2nd)</td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-rose-700 dark:text-rose-400">r</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Komal Re <span className="hidden sm:inline">(Flat 2nd)</span></td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-slate-900 dark:text-white border-l border-slate-100 dark:border-slate-800">R</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Re <span className="hidden sm:inline">(Natural 2nd)</span></td>
                   </tr>
                   <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                    <td className="py-2 px-4 text-center font-bold text-rose-700 dark:text-rose-400">g</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Komal Ga (Flat 3rd)</td>
-                    <td className="py-2 px-4 text-center font-bold text-slate-900 dark:text-white">G</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Ga (Natural 3rd)</td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-rose-700 dark:text-rose-400">g</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Komal Ga <span className="hidden sm:inline">(Flat 3rd)</span></td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-slate-900 dark:text-white border-l border-slate-100 dark:border-slate-800">G</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Ga <span className="hidden sm:inline">(Natural 3rd)</span></td>
                   </tr>
                   <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-slate-50/50 dark:bg-slate-800/20">
-                    <td className="py-2 px-4 text-center font-bold text-slate-900 dark:text-white">M</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Ma (Natural 4th)</td>
-                    <td className="py-2 px-4 text-center font-bold text-indigo-700 dark:text-indigo-400">M^</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Tivra Ma (Sharp 4th)</td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-slate-900 dark:text-white">M</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Ma <span className="hidden sm:inline">(Natural 4th)</span></td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-indigo-700 dark:text-indigo-400 border-l border-slate-100 dark:border-slate-800">M^</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Tivra Ma <span className="hidden sm:inline">(Sharp 4th)</span></td>
                   </tr>
                   <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                    <td className="py-2 px-4 text-center font-bold text-rose-700 dark:text-rose-400">d</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Komal Dha (Flat 6th)</td>
-                    <td className="py-2 px-4 text-center font-bold text-slate-900 dark:text-white">D</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Dha (Natural 6th)</td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-rose-700 dark:text-rose-400">d</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Komal Dha <span className="hidden sm:inline">(Flat 6th)</span></td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-slate-900 dark:text-white border-l border-slate-100 dark:border-slate-800">D</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Dha <span className="hidden sm:inline">(Natural 6th)</span></td>
                   </tr>
                   <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-slate-50/50 dark:bg-slate-800/20">
-                    <td className="py-2 px-4 text-center font-bold text-rose-700 dark:text-rose-400">n</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Komal Ni (Flat 7th)</td>
-                    <td className="py-2 px-4 text-center font-bold text-slate-900 dark:text-white">N</td>
-                    <td className="py-2 px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Ni (Natural 7th)</td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-rose-700 dark:text-rose-400">n</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Komal Ni <span className="hidden sm:inline">(Flat 7th)</span></td>
+                    <td className="py-2 px-1.5 sm:px-4 text-center font-bold text-slate-900 dark:text-white border-l border-slate-100 dark:border-slate-800">N</td>
+                    <td className="py-2 px-1.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">Shuddha Ni <span className="hidden sm:inline">(Natural 7th)</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -689,69 +691,69 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+            <table className="w-full text-left text-[11px] sm:text-sm border-collapse">
               <thead>
                 <tr className="bg-amber-50 dark:bg-slate-800 text-amber-950 dark:text-amber-200 border-b border-slate-200 dark:border-slate-700">
-                  <th className="py-3 px-4 font-bold">Register (Saptak)</th>
-                  <th className="py-3 px-4 font-bold">Meaning</th>
-                  <th className="py-3 px-4 font-bold text-center w-28">Symbol Example</th>
-                  <th className="py-3 px-4 font-bold text-center">Audio</th>
+                  <th className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold">Register</th>
+                  <th className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold">Meaning</th>
+                  <th className="py-2.5 px-1.5 sm:py-3 sm:px-4 font-bold text-center w-16 sm:w-32">Symbol</th>
+                  <th className="py-2.5 px-1.5 sm:py-3 sm:px-4 font-bold text-center w-16 sm:w-24">Audio</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                  <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
-                    Mandra Saptak
+                  <td className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">
+                    Mandra <span className="hidden sm:inline">Saptak</span>
                   </td>
-                  <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
-                    Lower octave (deep, chest resonance)
+                  <td className="py-2.5 px-2 sm:py-3 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">
+                    Lower octave <span className="hidden sm:inline">(deep, chest resonance)</span>
                   </td>
-                  <td className="py-3 px-4 text-center font-mono font-bold text-base text-amber-700 dark:text-amber-400">
-                    Ṇ (dot below)
+                  <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-center font-mono font-bold text-sm sm:text-base text-amber-700 dark:text-amber-400">
+                    Ṇ <span className="block sm:inline font-sans font-normal text-[10px] sm:text-xs text-slate-500">(dot below)</span>
                   </td>
-                  <td className="py-3 px-4 text-center">
+                  <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-center">
                     <button
                       onClick={() => playSwaraTone('Ṇ')}
-                      className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium hover:bg-amber-100"
+                      className="px-2 py-1 sm:px-2.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] sm:text-xs font-medium hover:bg-amber-100 whitespace-nowrap cursor-pointer"
                     >
                       Play Ṇ
                     </button>
                   </td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-amber-50/30 dark:bg-slate-800/30">
-                  <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
-                    Madhya Saptak
+                  <td className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">
+                    Madhya <span className="hidden sm:inline">Saptak</span>
                   </td>
-                  <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
-                    Middle octave (natural, primary speaking range)
+                  <td className="py-2.5 px-2 sm:py-3 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">
+                    Middle octave <span className="hidden sm:inline">(natural, primary speaking range)</span>
                   </td>
-                  <td className="py-3 px-4 text-center font-mono font-bold text-base text-amber-700 dark:text-amber-400">
-                    N (no mark)
+                  <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-center font-mono font-bold text-sm sm:text-base text-amber-700 dark:text-amber-400">
+                    N <span className="block sm:inline font-sans font-normal text-[10px] sm:text-xs text-slate-500">(no mark)</span>
                   </td>
-                  <td className="py-3 px-4 text-center">
+                  <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-center">
                     <button
                       onClick={() => playSwaraTone('N')}
-                      className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium hover:bg-amber-100"
+                      className="px-2 py-1 sm:px-2.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] sm:text-xs font-medium hover:bg-amber-100 whitespace-nowrap cursor-pointer"
                     >
                       Play N
                     </button>
                   </td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                  <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
-                    Taar Saptak
+                  <td className="py-2.5 px-2 sm:py-3 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">
+                    Taar <span className="hidden sm:inline">Saptak</span>
                   </td>
-                  <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
-                    Upper octave (bright, high whistle air velocity)
+                  <td className="py-2.5 px-2 sm:py-3 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">
+                    Upper octave <span className="hidden sm:inline">(bright, high whistle air velocity)</span>
                   </td>
-                  <td className="py-3 px-4 text-center font-mono font-bold text-base text-amber-700 dark:text-amber-400">
-                    N' (apostrophe)
+                  <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-center font-mono font-bold text-sm sm:text-base text-amber-700 dark:text-amber-400">
+                    N' <span className="block sm:inline font-sans font-normal text-[10px] sm:text-xs text-slate-500">(apostrophe)</span>
                   </td>
-                  <td className="py-3 px-4 text-center">
+                  <td className="py-2.5 px-1.5 sm:py-3 sm:px-4 text-center">
                     <button
                       onClick={() => playSwaraTone("N'")}
-                      className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium hover:bg-amber-100"
+                      className="px-2 py-1 sm:px-2.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] sm:text-xs font-medium hover:bg-amber-100 whitespace-nowrap cursor-pointer"
                     >
                       Play N'
                     </button>
@@ -780,7 +782,7 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
               </button>
             </div>
 
-            <div className="font-mono text-center sm:text-left text-s break-wordsm break-words sm:text-base bg-sand-100/70 dark:bg-slate-800 p-3 rounded-xl border border-bamboo-200/60 dark:border-slate-700 tracking-wider text-slate-900 dark:text-amber-200 font-bold">
+            <div className="font-mono text-center sm:text-left text-sm sm:text-base break-words bg-sand-100/70 dark:bg-slate-800 p-3 rounded-xl border border-bamboo-200/60 dark:border-slate-700 tracking-wide sm:tracking-wider text-slate-900 dark:text-amber-200 font-bold">
               P̣ Ḍ Ṇ S | R G M P | D N S'
             </div>
 
@@ -810,36 +812,36 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
           </div>
 
           {/* Timing Symbols Table */}
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="bg-amber-50 dark:bg-slate-800 text-amber-950 dark:text-amber-200 border-b border-slate-200 dark:border-slate-700">
-                  <th className="py-2.5 px-4 font-bold text-center w-24">Symbol</th>
-                  <th className="py-2.5 px-4 font-bold">Meaning &amp; Musical Effect</th>
+                  <th className="py-2.5 px-2.5 sm:px-4 font-bold text-center w-14 sm:w-24">Symbol</th>
+                  <th className="py-2.5 px-2.5 sm:px-4 font-bold">Meaning &amp; Musical Effect</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                  <td className="py-2.5 px-4 text-center font-bold text-base text-amber-700 dark:text-amber-400">|</td>
-                  <td className="py-2.5 px-4 font-sans text-slate-800 dark:text-slate-200">
+                  <td className="py-2.5 px-2.5 sm:px-4 text-center font-bold text-base text-amber-700 dark:text-amber-400">|</td>
+                  <td className="py-2.5 px-2.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">
                     Divides a phrase or beat group (like a bar line in Western music).
                   </td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-slate-50/50 dark:bg-slate-800/20">
-                  <td className="py-2.5 px-4 text-center font-bold text-base text-amber-700 dark:text-amber-400">||</td>
-                  <td className="py-2.5 px-4 font-sans text-slate-800 dark:text-slate-200">
+                  <td className="py-2.5 px-2.5 sm:px-4 text-center font-bold text-base text-amber-700 dark:text-amber-400">||</td>
+                  <td className="py-2.5 px-2.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">
                     Marks a larger ending or completed cycle (Avartan).
                   </td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                  <td className="py-2.5 px-4 text-center font-bold text-base text-amber-700 dark:text-amber-400">—</td>
-                  <td className="py-2.5 px-4 font-sans text-slate-800 dark:text-slate-200">
+                  <td className="py-2.5 px-2.5 sm:px-4 text-center font-bold text-base text-amber-700 dark:text-amber-400">—</td>
+                  <td className="py-2.5 px-2.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">
                     Dash: Holds the previous note for one extra count.
                   </td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-slate-50/50 dark:bg-slate-800/20">
-                  <td className="py-2.5 px-4 text-center font-bold text-base text-rose-600 dark:text-rose-400">0</td>
-                  <td className="py-2.5 px-4 font-sans text-slate-800 dark:text-slate-200">
+                  <td className="py-2.5 px-2.5 sm:px-4 text-center font-bold text-base text-rose-600 dark:text-rose-400">0</td>
+                  <td className="py-2.5 px-2.5 sm:px-4 font-sans text-slate-800 dark:text-slate-200">
                     Zero / Rest: One count of silence (pause blowing).
                   </td>
                 </tr>
@@ -854,11 +856,11 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
             </h3>
 
             {/* Example 1 */}
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div className="p-3.5 sm:p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
               <span className="text-xs font-bold text-amber-800 dark:text-amber-300 block">
                 Standard Four-Beat Bar:
               </span>
-              <div className="font-mono text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 space-y-1">
+              <div className="font-mono text-[11px] sm:text-sm bg-slate-100 dark:bg-slate-800 p-2.5 sm:p-3 rounded-lg border border-slate-200 dark:border-slate-700 space-y-1 whitespace-pre overflow-x-auto">
                 <div className="text-slate-500 dark:text-slate-400">Count: 1  2  3  4 | 1  2  3  4</div>
                 <div className="font-bold text-slate-900 dark:text-white">Notes: S  R  G  M | P  D  N  S'</div>
               </div>
@@ -898,45 +900,45 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs overflow-hidden">
+            <table className="w-full text-left text-[11px] sm:text-sm border-collapse">
               <thead>
                 <tr className="bg-amber-50 dark:bg-slate-800 text-amber-950 dark:text-amber-200 border-b border-slate-200 dark:border-slate-700">
-                  <th className="py-2.5 px-4 font-bold">Technique</th>
-                  <th className="py-2.5 px-4 font-bold text-center w-28">Example</th>
-                  <th className="py-2.5 px-4 font-bold">Meaning &amp; Execution</th>
+                  <th className="py-2 px-2 sm:py-2.5 sm:px-4 font-bold">Technique</th>
+                  <th className="py-2 px-1.5 sm:py-2.5 sm:px-4 font-bold text-center w-16 sm:w-28">Example</th>
+                  <th className="py-2 px-2 sm:py-2.5 sm:px-4 font-bold">Meaning</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                  <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white">Kan Swar (Grace Note)</td>
-                  <td className="py-2.5 px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">(R)G</td>
-                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">Touch Re briefly and lightly before landing on Ga.</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">Kan Swar <span className="block sm:inline font-normal text-[10px] sm:text-xs text-slate-500">(Grace Note)</span></td>
+                  <td className="py-2 px-1.5 sm:py-2.5 sm:px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">(R)G</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">Touch Re briefly and lightly before landing on Ga.</td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-slate-50/50 dark:bg-slate-800/20">
-                  <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white">Meend (Glide / Slur)</td>
-                  <td className="py-2.5 px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">R~G</td>
-                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">Glide smoothly from Re to Ga by rolling the finger.</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">Meend <span className="block sm:inline font-normal text-[10px] sm:text-xs text-slate-500">(Glide / Slur)</span></td>
+                  <td className="py-2 px-1.5 sm:py-2.5 sm:px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">R~G</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">Glide smoothly from Re to Ga by rolling the finger.</td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                  <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white">Andolan (Oscillation)</td>
-                  <td className="py-2.5 px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">g≈</td>
-                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">Apply a slow, controlled microtonal wave / oscillation.</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">Andolan <span className="block sm:inline font-normal text-[10px] sm:text-xs text-slate-500">(Oscillation)</span></td>
+                  <td className="py-2 px-1.5 sm:py-2.5 sm:px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">g≈</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">Apply a slow, controlled microtonal wave / oscillation.</td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-slate-50/50 dark:bg-slate-800/20">
-                  <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white">Murki (Fast Cluster)</td>
-                  <td className="py-2.5 px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">&#123;G R G&#125;</td>
-                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">Play the small group of notes quickly and lightly.</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">Murki <span className="block sm:inline font-normal text-[10px] sm:text-xs text-slate-500">(Fast Cluster)</span></td>
+                  <td className="py-2 px-1.5 sm:py-2.5 sm:px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">&#123;G R G&#125;</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">Play the small group of notes quickly and lightly.</td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40">
-                  <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white">Repeat</td>
-                  <td className="py-2.5 px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">x2</td>
-                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">Repeat the enclosed musical phrase twice.</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">Repeat</td>
+                  <td className="py-2 px-1.5 sm:py-2.5 sm:px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">x2</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">Repeat the enclosed musical phrase twice.</td>
                 </tr>
                 <tr className="hover:bg-amber-50/40 dark:hover:bg-slate-800/40 bg-slate-50/50 dark:bg-slate-800/20">
-                  <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white">Breath Mark</td>
-                  <td className="py-2.5 px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">[breath]</td>
-                  <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">Take a relaxed, planned breath without breaking tempo.</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 font-bold text-slate-900 dark:text-white leading-snug">Breath Mark</td>
+                  <td className="py-2 px-1.5 sm:py-2.5 sm:px-4 text-center font-mono font-bold text-amber-700 dark:text-amber-400">[breath]</td>
+                  <td className="py-2 px-2 sm:py-2.5 sm:px-4 text-slate-600 dark:text-slate-300 leading-snug">Take a relaxed, planned breath without breaking tempo.</td>
                 </tr>
               </tbody>
             </table>
@@ -1004,7 +1006,7 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
               <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">
                 Case Study: Example Line Decoding
               </span>
-              <h3 className="font-mono text-base sm:text-lg font-bold text-amber-20 break-words0 break-words mt-1">
+              <h3 className="font-mono text-sm sm:text-lg font-bold text-amber-200 break-words mt-1">
                 Ṇ S R g | M~P g R | S — — — ||
               </h3>
             </div>
@@ -1128,15 +1130,15 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
 
         {/* 11. Section 8: FluteSangam Original Practice Melody: “Swar Jyoti” */}
         <section className="space-y-6">
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-950 via-bamboo-950 to-slate-900 text-white shadow-xl border border-amber-800/40 space-y-6">
+          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-amber-950 via-bamboo-950 to-slate-900 text-white shadow-xl border border-amber-800/40 space-y-5 sm:space-y-6">
             
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 sm:pb-5">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-2">
-                  <Award className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[11px] sm:text-xs font-semibold mb-2">
+                  <Award className="w-3.5 h-3.5 shrink-0" />
                   <span>FluteSangam Original Educational Piece</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-display font-bold text-white">
+                <h2 className="text-xl sm:text-3xl font-display font-bold text-white">
                   8. Practice Melody: &ldquo;Swar Jyoti&rdquo;
                 </h2>
                 <p className="text-xs sm:text-sm text-amber-100/80 mt-1">
@@ -1145,7 +1147,7 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
               </div>
 
               {/* Metronome Control Panel */}
-              <div className="bg-black/30 rounded-2xl p-3 sm:p-3.5 border border-white/15 backdrop-blur-xs flex flex-col gap-2.5 shrink-0 sm:min-w-[260px]">
+              <div className="bg-black/30 rounded-2xl p-3 sm:p-3.5 border border-white/15 backdrop-blur-xs flex flex-col gap-2.5 shrink-0 w-full sm:w-auto sm:min-w-[260px]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
                     <Radio className={`w-3.5 h-3.5 ${isMetronomeActive ? 'text-emerald-400 animate-pulse' : 'text-amber-400'}`} />
@@ -1170,7 +1172,7 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
                   {/* Tempo Adjust */}
                   <div className="flex items-center bg-white/10 rounded-xl px-2 py-1 border border-white/10 gap-1 text-xs">
                     <button
@@ -1231,35 +1233,35 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
             </div>
 
             {/* Melody Specs */}
-            <div className="flex flex-wrap gap-4 text-xs text-amber-200">
-              <span className="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
+            <div className="flex flex-wrap gap-2 sm:gap-4 text-[11px] sm:text-xs text-amber-200">
+              <span className="bg-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-white/10">
                 <strong>Practise tempo:</strong> {bpm} BPM (Adjustable)
               </span>
-              <span className="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
+              <span className="bg-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-white/10">
                 <strong>Count:</strong> Four beats per bar (4/4 time)
               </span>
-              <span className="bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
+              <span className="bg-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-white/10">
                 <strong>Scale:</strong> Bilawal Thaat (All Shuddha Swaras)
               </span>
             </div>
 
             {/* Notation Sheet Box */}
-            <div className="bg-black/40 rounded-2xl p-4 sm:p-6 border border-white/10 space-y-3">
-              <div className="flex items-center justify-between text-xs text-amber-300 border-b border-white/10 pb-2">
+            <div className="bg-black/40 rounded-2xl p-3.5 sm:p-6 border border-white/10 space-y-3">
+              <div className="flex items-center justify-between gap-2 text-xs text-amber-300 border-b border-white/10 pb-2">
                 <span className="font-bold tracking-wider uppercase">Complete Notation Sheet</span>
                 <button
                   onClick={() => copyToClipboard(
                     "S R G M | G R S — ||\nR G M P | M G R — ||\nG M P D | P M G R ||\nS R G M | P — S' — ||\nS' N D P | M G R S ||\n(R)G M P D | P M~G R S ||", 
                     'swar-jyoti-all'
                   )}
-                  className="hover:text-white flex items-center gap-1 cursor-pointer"
+                  className="hover:text-white flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   {copiedSection === 'swar-jyoti-all' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedSection === 'swar-jyoti-all' ? 'Copied' : 'Copy All'}</span>
                 </button>
               </div>
 
-              <div className="font-mono text-base sm:text-lg leading-relaxed sm:leading-loose text-amber-100 tracking-wider space-y-1">
+              <div className="font-mono text-sm sm:text-lg leading-relaxed sm:leading-loose text-amber-100 tracking-wide sm:tracking-wider space-y-1 break-words">
                 <div>S R G M | G R S — ||</div>
                 <div>R G M P | M G R — ||</div>
                 <div>G M P D | P M G R ||</div>
@@ -1389,22 +1391,34 @@ Ṇ  = Lower Ni     N = Middle Ni     N' = Upper Ni
             </button>
           </div>
 
-          <div className="bg-slate-900 text-amber-200 p-5 rounded-2xl font-mono text-xs sm:text-sm leading-relaxed border border-slate-800 shadow-inner overflow-x-auto">
-            <pre className="whitespace-pre">
-{`S = Sa
-r = Komal Re       R = Shuddha Re
-g = Komal Ga       G = Shuddha Ga
-M = Shuddha Ma     M^ = Tivra Ma
-P = Pa
-d = Komal Dha      D = Shuddha Dha
-n = Komal Ni       N = Shuddha Ni
+          <div className="bg-slate-900 text-amber-200 p-4 sm:p-5 rounded-2xl font-mono text-xs sm:text-sm leading-relaxed border border-slate-800 shadow-inner space-y-4">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+              <div className="col-span-2"><span className="font-bold text-amber-300">S</span> = Sa</div>
+              <div><span className="font-bold text-rose-300">r</span> = Komal Re</div>
+              <div><span className="font-bold text-white">R</span> = Shuddha Re</div>
+              <div><span className="font-bold text-rose-300">g</span> = Komal Ga</div>
+              <div><span className="font-bold text-white">G</span> = Shuddha Ga</div>
+              <div><span className="font-bold text-white">M</span> = Shuddha Ma</div>
+              <div><span className="font-bold text-indigo-300">M^</span> = Tivra Ma</div>
+              <div className="col-span-2"><span className="font-bold text-amber-300">P</span> = Pa</div>
+              <div><span className="font-bold text-rose-300">d</span> = Komal Dha</div>
+              <div><span className="font-bold text-white">D</span> = Shuddha Dha</div>
+              <div><span className="font-bold text-rose-300">n</span> = Komal Ni</div>
+              <div><span className="font-bold text-white">N</span> = Shuddha Ni</div>
+            </div>
 
-Ṇ  = Lower Ni     N = Middle Ni     N' = Upper Ni
-—  = Hold the previous swara for one extra count
-0  = One count of silence
-|  = Phrase or beat-group divider
-|| = Larger ending`}
-            </pre>
+            <div className="border-t border-white/10 pt-3 grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <div><span className="font-bold text-amber-300">Ṇ</span> = Lower Ni</div>
+              <div><span className="font-bold text-amber-300">N</span> = Middle Ni</div>
+              <div><span className="font-bold text-amber-300">N'</span> = Upper Ni</div>
+            </div>
+
+            <div className="border-t border-white/10 pt-3 space-y-1">
+              <div><span className="font-bold text-amber-300">—</span> = Hold the previous swara for one extra count</div>
+              <div><span className="font-bold text-amber-300">0</span> = One count of silence</div>
+              <div><span className="font-bold text-amber-300">|</span> = Phrase or beat-group divider</div>
+              <div><span className="font-bold text-amber-300">||</span> = Larger ending</div>
+            </div>
           </div>
 
           <p className="text-xs text-slate-500">
