@@ -13,7 +13,6 @@ import ErrorBoundary from './components/ErrorBoundary';
 
 // Core Eagerly Loaded Layout Components
 import Navbar from './components/Navbar';
-import SaleAnnouncementBar from './components/SaleAnnouncementBar';
 import MobileBottomNav from './components/MobileBottomNav';
 import FlutePracticeFaqSection from './components/FlutePracticeFaqSection';
 import AboutAuthorSection from './components/AboutAuthorSection';
@@ -1569,12 +1568,6 @@ export default function App() {
   return (
     <TipModalProvider>
       <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#fdfbf7] via-[#fff4e6] to-[#fdebd0] pb-24 md:pb-0" id="flutesangam-app-container">
-      {/* Static Dismissible Sale Announcement Bar */}
-      <SaleAnnouncementBar
-        currentView={currentView}
-        onViewChange={(view) => handleViewChange(view)}
-      />
-
       {/* Navbar Component */}
       <Navbar 
         currentUser={currentUser} 

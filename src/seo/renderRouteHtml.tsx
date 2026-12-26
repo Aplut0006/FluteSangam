@@ -102,7 +102,6 @@ import { Post } from '../types';
 const postCache = new Map<string, RouteMetadata>();
 let communityPostsCache: { posts: Post[]; fetchedAt: number } | null = null;
 
-import SaleAnnouncementBar from '../components/SaleAnnouncementBar';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FlutePracticeFaqSection from '../components/FlutePracticeFaqSection';
@@ -4243,16 +4242,10 @@ export async function renderRouteHtml(path: string, templateHtml: string): Promi
   const ViewComponent = meta.component;
   const compProps = meta.componentProps || {};
 
-  const isStorePage = path.replace(/\/+$/, '') === '/store/100_alankars-pdf';
-
   // Render the full UI layout inside MemoryRouter
   const renderedContent = ReactDOMServer.renderToString(
     <MemoryRouter initialEntries={[path]}>
       <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#fdfbf7] via-[#fff4e6] to-[#fdebd0] pb-24 md:pb-0" id="flutesangam-app-container">
-        <SaleAnnouncementBar
-          currentView={isStorePage ? 'store_alankars_pdf' : 'home'}
-          onViewChange={() => {}}
-        />
         <Navbar currentUser={null} onOpenAuth={() => {}} onLogout={() => {}} onProfileUpdated={() => {}} />
         <main className="w-full max-w-(--breakpoint-2xl) mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-6 flex-1 pb-24 md:pb-12 min-h-[75vh]" id="main-content-layout">
           <ViewComponent {...compProps} />
