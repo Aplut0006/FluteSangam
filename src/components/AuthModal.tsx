@@ -13,9 +13,9 @@ import {
 } from 'firebase/auth';
 import { createUserProfile, getUserProfile, getUserProfileByEmail, generateUniqueUsername, formatMemberSinceBio } from '../lib/db';
 import { UserProfile } from '../types';
-import { Music, X, ShieldAlert, Check, Chrome, Mail, Camera, Upload, Wind, KeyRound, CheckCircle2, MailCheck, ArrowLeft } from 'lucide-react';
+import { Music, X, ShieldAlert, Check, Chrome, Mail, Wind, KeyRound, CheckCircle2, MailCheck, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CARTOON_AVATARS } from '../constants/avatars';
+import { CARTOON_AVATARS, getDeterministicAvatar, getSafeAvatarUrl } from '../constants/avatars';
 export { CARTOON_AVATARS };
 
 interface AuthModalProps {
@@ -45,8 +45,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
   const [level, setLevel] = useState<'Beginner' | 'Intermediate' | 'Advanced' | 'Guru'>('Beginner');
   const [bansuriType, setBansuriType] = useState('E Bass');
   const [location, setLocation] = useState('');
-  const [profilePhoto, setProfilePhoto] = useState<string>(''); // No image assigned initially
-  const [photoType, setPhotoType] = useState<'none' | 'custom' | 'cartoon'>('none');
+  const [profilePhoto, setProfilePhoto] = useState<string>(
+    () => CARTOON_AVATARS[Math.floor(Math.random() * CARTOON_AVATARS.length)]
+  );
   
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -66,8 +67,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
     setLevel('Beginner');
     setBansuriType('E Bass');
     setLocation('');
-    setProfilePhoto('');
-    setPhotoType('none');
+    setProfilePhoto(CARTOON_AVATARS[Math.floor(Math.random() * CARTOON_AVATARS.length)]);
     setError('');
     setLoading(false);
     setStep(1);
@@ -181,7 +181,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
           displayName: name,
           username: uniqueUsername,
           email: user.email || `${user.uid}@flutesangam-google.com`,
-          photoURL: user.photoURL || CARTOON_AVATARS[0],
+          photoURL: getSafeAvatarUrl(user.photoURL, user.uid),
           bio: formatMemberSinceBio(user.metadata?.creationTime || new Date()),
           level: "Beginner",
           bansuriType: "C Natural",
@@ -248,9 +248,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
         if (!location || !location.trim()) {
           throw new Error("Please fill in your Location before signing up.");
         }
-        if (!profilePhoto || !profilePhoto.trim()) {
-          throw new Error("Please select a profile picture: either upload a custom photo or choose one of the cartoon avatars.");
-        }
+        const finalPhotoURL = getSafeAvatarUrl(profilePhoto, email.trim());
 
         // If bio is blank or whitespace, default to "N/A"
         const finalBio = bio && bio.trim() ? bio.trim() : "N/A";
@@ -272,7 +270,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
             displayName: displayName.trim(),
             username: uniqueUsername,
             email: userEmail,
-            photoURL: profilePhoto,
+            photoURL: getSafeAvatarUrl(finalPhotoURL, userId),
             bio: finalBio,
             level,
             bansuriType: bansuriType || "C Natural",
@@ -335,7 +333,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
               displayName: fallbackName,
               username: fallbackUsername,
               email: (user.email || email).trim().toLowerCase(),
-              photoURL: CARTOON_AVATARS[0],
+              photoURL: getDeterministicAvatar(user.uid),
               bio: formatMemberSinceBio(user.metadata?.creationTime || new Date()),
               level: "Beginner",
               bansuriType: "C Natural",
@@ -571,111 +569,31 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                   </span>
                 </div>
 
-                {/* Profile Picture Section */}
+                {/* Profile Picture Section (10 lightweight cartoon avatars) */}
                 <div className="space-y-3 p-3 bg-gray-50/50 rounded-xl border border-gray-100" id="signup-avatar-selector-section">
                   <label className="block text-xs font-semibold text-gray-700">
-                    Profile Picture Selection <span className="text-red-500">*</span>
+                    Choose Your Avatar
                   </label>
                   
                   {/* Current Selected Avatar Preview */}
-                  <div className="flex items-center space-x-4">
-                    <div className="relative">
-                      {profilePhoto ? (
-                        <img 
-                          src={profilePhoto} 
-                          alt="Avatar Preview" 
-                          className="w-14 h-14 rounded-full object-cover border-2 border-bamboo-600 shadow-sm"
-                          referrerPolicy="no-referrer"
-                        />
-                      ) : (
-                        <div className="w-14 h-14 rounded-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400">
-                          <Camera className="w-6 h-6" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <p className="text-[11px] font-medium text-gray-500 leading-normal">
-                        {profilePhoto 
-                          ? (photoType === 'custom' ? "Custom uploaded image" : "Cartoon avatar selected") 
-                          : "No profile picture selected yet. (Required)"}
-                      </p>
-                      
-                      {/* Upload Button */}
-                      <div className="flex items-center space-x-2">
-                        <button
-                          type="button"
-                          onClick={() => document.getElementById('signup-photo-upload')?.click()}
-                          className="px-2.5 py-1 bg-white hover:bg-gray-50 border border-gray-200 rounded-lg text-[11px] font-bold text-gray-700 transition flex items-center gap-1 shadow-3xs cursor-pointer"
-                        >
-                          <Upload className="w-3 h-3 text-bamboo-700" />
-                          Upload Photo
-                        </button>
-                        <input 
-                          type="file"
-                          id="signup-photo-upload"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => {
-                            const file = e.target.files?.[0];
-                            if (!file) return;
-                            const reader = new FileReader();
-                            reader.onloadend = () => {
-                              const dataUrl = reader.result as string;
-                              const img = new Image();
-                              img.onload = () => {
-                                const maxDim = 256;
-                                let width = img.width;
-                                let height = img.height;
-                                if (width > maxDim || height > maxDim) {
-                                  if (width > height) {
-                                    height = Math.round((height * maxDim) / width);
-                                    width = maxDim;
-                                  } else {
-                                    width = Math.round((width * maxDim) / height);
-                                    height = maxDim;
-                                  }
-                                }
-                                const canvas = document.createElement('canvas');
-                                canvas.width = width;
-                                canvas.height = height;
-                                const ctx = canvas.getContext('2d');
-                                if (ctx) {
-                                  ctx.drawImage(img, 0, 0, width, height);
-                                  setProfilePhoto(canvas.toDataURL('image/jpeg', 0.8));
-                                  setPhotoType('custom');
-                                } else {
-                                  setProfilePhoto(dataUrl);
-                                  setPhotoType('custom');
-                                }
-                              };
-                              img.onerror = () => {
-                                setProfilePhoto(dataUrl);
-                                setPhotoType('custom');
-                              };
-                              img.src = dataUrl;
-                            };
-                            reader.readAsDataURL(file);
-                          }}
-                        />
-                        {profilePhoto && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setProfilePhoto('');
-                              setPhotoType('none');
-                            }}
-                            className="text-[10px] text-red-600 hover:underline font-semibold cursor-pointer"
-                          >
-                            Reset
-                          </button>
-                        )}
-                      </div>
-                    </div>
+                  <div className="flex items-center space-x-3.5">
+                    <img 
+                      src={getSafeAvatarUrl(profilePhoto, email)} 
+                      alt="Avatar Preview" 
+                      onError={(e) => {
+                        const fallback = getDeterministicAvatar(email || 'flute');
+                        if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
+                      }}
+                      className="w-12 h-12 rounded-full object-cover border-2 border-bamboo-600 shadow-sm bg-white"
+                      referrerPolicy="no-referrer"
+                    />
+                    <p className="flex-1 text-[11px] font-medium text-gray-500 leading-normal">
+                      A random avatar is pre-selected for you. Tap any of the 10 avatars below to change it anytime.
+                    </p>
                   </div>
 
                   {/* Cartoon avatar chooser */}
-                  <div className="space-y-1.5 pt-1.5 border-t border-gray-100">
-                    <p className="text-[11px] font-semibold text-gray-600">Or choose one of the 10 default cartoon avatars:</p>
+                  <div className="pt-2 border-t border-gray-100">
                     <div className="grid grid-cols-5 gap-2 px-1 justify-items-center">
                       {CARTOON_AVATARS.map((avatarUrl, index) => {
                         const isSelected = profilePhoto === avatarUrl;
@@ -683,17 +601,14 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }: AuthModalP
                           <button
                             key={index}
                             type="button"
-                            onClick={() => {
-                              setProfilePhoto(avatarUrl);
-                              setPhotoType('cartoon');
-                            }}
+                            onClick={() => setProfilePhoto(avatarUrl)}
                             className={`relative rounded-full p-0.5 border-2 transition-all hover:scale-105 cursor-pointer ${
                               isSelected ? 'border-bamboo-600 scale-105 bg-bamboo-50' : 'border-transparent hover:border-gray-200'
                             }`}
                           >
                             <img 
                               src={avatarUrl} 
-                              alt={`Cartoon ${index + 1}`} 
+                              alt={`Avatar ${index + 1}`} 
                               className="w-9 h-9 rounded-full bg-white"
                               referrerPolicy="no-referrer"
                             />

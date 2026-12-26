@@ -3,8 +3,8 @@ import { UserProfile, AppView } from '../types';
 import { VIEW_URLS } from '../routes';
 import { auth } from '../lib/firebase';
 import { updateUserProfile, isEmailTaken, isPhoneTaken, isUsernameTaken, deleteUserAccount } from '../lib/db';
-import { Music, LogOut, User, Globe, Edit3, Check, X, ShieldAlert, MapPin, Feather, Phone, Mail, Camera, Upload, MessageSquare, Wind, BookOpen, ChevronDown, Users, Zap, Menu, Info, Radio, Trash2, Sliders, CircleDot, HelpCircle, Clock, Mic } from 'lucide-react';
-import { CARTOON_AVATARS } from '../constants/avatars';
+import { Music, LogOut, User, Globe, Edit3, Check, X, ShieldAlert, MapPin, Feather, Phone, Mail, MessageSquare, Wind, BookOpen, ChevronDown, Users, Zap, Menu, Info, Radio, Trash2, Sliders, CircleDot, HelpCircle, Clock, Mic } from 'lucide-react';
+import { CARTOON_AVATARS, getDeterministicAvatar, getSafeAvatarUrl } from '../constants/avatars';
 import NotificationsDropdown from './NotificationsDropdown';
 
 interface NavbarProps {
@@ -188,7 +188,7 @@ export default function Navbar({
     setEditLocation(currentUser.location);
     setEditEmail(currentUser.email || '');
     setEditPhone(currentUser.phoneNumber || '');
-    setEditPhotoURL(currentUser.photoURL || '');
+    setEditPhotoURL(getSafeAvatarUrl(currentUser.photoURL, currentUser.uid));
     setErrorMsg('');
     setSuccessMsg('');
     setIsEditingProfile(true);
@@ -257,7 +257,7 @@ export default function Navbar({
         location: editLocation,
         email: editEmail.trim(),
         phoneNumber: editPhone.trim(),
-        photoURL: editPhotoURL
+        photoURL: getSafeAvatarUrl(editPhotoURL, currentUser.uid)
       };
       
       await updateUserProfile(currentUser.uid, updates);
@@ -338,12 +338,12 @@ export default function Navbar({
             <button
               onClick={() => setShowToolsDropdown(!showToolsDropdown)}
               className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'alankar_generator' || currentView === 'note_key_converter'
+                currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'alankar_generator' || currentView === 'note_key_converter'
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'text-amber-950 bg-amber-100/70 hover:bg-amber-200/80 border border-amber-300/60'
               }`}
             >
-              <Radio className={`w-3.5 h-3.5 ${currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'alankar_generator' || currentView === 'note_key_converter' ? 'text-white' : 'text-amber-700 animate-pulse'}`} />
+              <Radio className={`w-3.5 h-3.5 ${currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'alankar_generator' || currentView === 'note_key_converter' ? 'text-white' : 'text-amber-700 animate-pulse'}`} />
               <span>Practice Tools</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-70" />
             </button>
@@ -426,11 +426,25 @@ export default function Navbar({
                     onViewChange?.('metronome');
                     setShowToolsDropdown(false);
                   }}
-                  className="w-full text-left px-4 py-2.5 text-xs font-bold text-bamboo-900 hover:bg-bamboo-50 hover:text-amber-800 transition cursor-pointer flex items-center justify-between"
+                  className="w-full text-left px-4 py-2.5 text-xs font-bold text-bamboo-900 hover:bg-bamboo-50 hover:text-amber-800 transition cursor-pointer flex items-center justify-between border-b border-bamboo-100"
                 >
                   <span className="flex items-center gap-2">
                     <Clock className="w-3.5 h-3.5 text-amber-600" />
                     <span>Online Metronome</span>
+                  </span>
+                </a>
+                <a
+                  href={VIEW_URLS['riyaz_studio'] || '/tools/tabla'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onViewChange?.('riyaz_studio');
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-4 py-2.5 text-xs font-bold text-bamboo-900 hover:bg-bamboo-50 hover:text-amber-800 transition cursor-pointer flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    <CircleDot className="w-3.5 h-3.5 text-amber-600" />
+                    <span>Tabla &amp; Taal Studio</span>
                   </span>
                 </a>
               </div>
@@ -966,6 +980,30 @@ export default function Navbar({
                   </div>
                 </div>
               </a>
+
+              <a
+                href={VIEW_URLS['riyaz_studio'] || '/tools/tabla'}
+                onClick={(e) => { e.preventDefault(); onViewChange?.('riyaz_studio'); setShowMobileMenu(false); }}
+                className={`col-span-2 w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[54px] sm:min-h-[58px] border rounded-xl transition cursor-pointer text-left ${
+                  currentView === 'riyaz_studio'
+                    ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
+                    : 'bg-amber-50/70 border-amber-200/80 hover:bg-amber-100/80'
+                }`}
+              >
+                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                  currentView === 'riyaz_studio' ? 'bg-white/20 text-white' : 'bg-amber-600 text-white'
+                }`}>
+                  <CircleDot className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'riyaz_studio' ? 'text-white' : 'text-bamboo-950'}`}>
+                    Tabla &amp; Taal Studio (Riyaz)
+                  </div>
+                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'riyaz_studio' ? 'text-amber-100' : 'text-gray-500'}`}>
+                    8 Taals · Smart Sa · Auto-Rise Tempo
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
 
@@ -1194,97 +1232,27 @@ export default function Navbar({
                 </div>
               )}
 
-              {/* Profile Picture Upload & Cartoon Chooser */}
+              {/* Profile Picture Cartoon Chooser (keeps Google photo unless changed) */}
               <div className="space-y-2.5 p-3 bg-gray-50/70 rounded-xl border border-gray-100" id="edit-profile-photo-container">
                 <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Profile Picture</label>
                 
                 <div className="flex items-center space-x-3">
-                  <div className="relative">
-                    {editPhotoURL ? (
-                      <img 
-                        src={editPhotoURL} 
-                        alt="Profile Preview" 
-                        className="w-12 h-12 rounded-full object-cover border-2 border-bamboo-600 shadow-3xs bg-white"
-                        referrerPolicy="no-referrer"
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400">
-                        <Camera className="w-5 h-5" />
-                      </div>
-                    )}
-                  </div>
-                  
-                  <div className="flex-1 space-y-1">
-                    <div className="flex items-center space-x-2">
-                      <button
-                        type="button"
-                        onClick={() => document.getElementById('edit-photo-upload')?.click()}
-                        className="px-2 py-1 bg-white hover:bg-gray-50 border border-gray-200 rounded-lg text-[10px] font-bold text-gray-700 transition flex items-center gap-1 shadow-3xs"
-                      >
-                        <Upload className="w-3 h-3 text-bamboo-700" />
-                        Upload New Photo
-                      </button>
-                      <input 
-                        type="file"
-                        id="edit-photo-upload"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            if (!file.type.startsWith('image/')) {
-                              setErrorMsg("Only image files are allowed.");
-                              return;
-                            }
-                            if (file.size > 2 * 1024 * 1024) {
-                              setErrorMsg("Image size must be under 2MB.");
-                              return;
-                            }
-                            setErrorMsg('');
-                            const reader = new FileReader();
-                            reader.onloadend = () => {
-                              const dataUrl = reader.result as string;
-                              const img = new Image();
-                              img.onload = () => {
-                                const maxDim = 256;
-                                let width = img.width;
-                                let height = img.height;
-                                if (width > maxDim || height > maxDim) {
-                                  if (width > height) {
-                                    height = Math.round((height * maxDim) / width);
-                                    width = maxDim;
-                                  } else {
-                                    width = Math.round((width * maxDim) / height);
-                                    height = maxDim;
-                                  }
-                                }
-                                const canvas = document.createElement('canvas');
-                                canvas.width = width;
-                                canvas.height = height;
-                                const ctx = canvas.getContext('2d');
-                                if (ctx) {
-                                  ctx.drawImage(img, 0, 0, width, height);
-                                  const compressed = canvas.toDataURL('image/jpeg', 0.8);
-                                  setEditPhotoURL(compressed);
-                                } else {
-                                  setErrorMsg("Could not process image. Please try another photo.");
-                                }
-                              };
-                              img.onerror = () => {
-                                setErrorMsg("Invalid image file. Please try another photo.");
-                              };
-                              img.src = dataUrl;
-                            };
-                            reader.readAsDataURL(file);
-                          }
-                        }}
-                      />
-                    </div>
-                  </div>
+                  <img 
+                    src={getSafeAvatarUrl(editPhotoURL, currentUser?.uid)} 
+                    alt="Profile Preview" 
+                    onError={(e) => {
+                      const fallback = getDeterministicAvatar(currentUser?.uid);
+                      if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
+                    }}
+                    className="w-12 h-12 rounded-full object-cover border-2 border-bamboo-600 shadow-3xs bg-white"
+                    referrerPolicy="no-referrer"
+                  />
+                  <p className="flex-1 text-[11px] font-medium text-gray-500 leading-normal">
+                    Keep your current photo or choose one of the 10 lightweight avatars below.
+                  </p>
                 </div>
 
                 <div className="border-t border-gray-100/80 pt-2 space-y-1">
-                  <span className="block text-[10px] font-semibold text-gray-500">Or pick one of the 10 default cartoon icons:</span>
                   <div className="grid grid-cols-5 gap-2 px-0.5 justify-items-center">
                     {CARTOON_AVATARS.map((avatarUrl, index) => {
                       const isSelected = editPhotoURL === avatarUrl;
@@ -1296,13 +1264,13 @@ export default function Navbar({
                             setEditPhotoURL(avatarUrl);
                             setErrorMsg('');
                           }}
-                          className={`relative rounded-full p-0.5 border-2 transition hover:scale-105 ${
+                          className={`relative rounded-full p-0.5 border-2 transition hover:scale-105 cursor-pointer ${
                             isSelected ? 'border-bamboo-600 bg-bamboo-50 scale-105' : 'border-transparent hover:border-gray-200'
                           }`}
                         >
                           <img 
                             src={avatarUrl} 
-                            alt={`Cartoon ${index + 1}`} 
+                            alt={`Avatar ${index + 1}`} 
                             className="w-8 h-8 rounded-full bg-white"
                             referrerPolicy="no-referrer"
                           />

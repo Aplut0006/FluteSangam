@@ -77,7 +77,7 @@ body {
 @media screen and (max-width: 768px) {
   input[type="text"]:not(.compact-mobile-input),
   input[type="search"]:not(.compact-mobile-input),
-  input[type="number"],
+  input[type="number"]:not(.large-bpm-input),
   input[type="email"],
   input[type="password"],
   input[type="tel"],

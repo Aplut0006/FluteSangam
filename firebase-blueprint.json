@@ -1,23 +1,27 @@
 {
   "entities": {
-    "songRequest": {
-      "title": "Song Request",
-      "description": "A request for a song notation",
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Member profile with short https:// avatar URL (no base64 data: URLs)",
       "type": "object",
       "properties": {
-        "songName": { "type": "string", "description": "Name of the song" },
-        "singerName": { "type": "string", "description": "Name of the singer" },
-        "movieName": { "type": "string", "description": "Name of the movie" },
-        "createdAt": { "type": "string", "format": "date-time", "description": "When requested" },
-        "status": { "type": "string", "description": "Status of the request" }
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Public display name" },
+        "username": { "type": "string", "description": "Unique handle" },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^https://.*",
+          "description": "Short https:// avatar URL (Google photo or DiceBear avatar)"
+        }
       },
-      "required": ["songName", "singerName", "createdAt", "status"]
+      "required": ["uid", "displayName"]
     }
   },
   "firestore": {
-    "/songRequests/{requestId}": {
-      "schema": "songRequest",
-      "description": "Collection of all song requests"
+    "/users/{userId}": {
+      "schema": "userProfile",
+      "description": "User profile documents"
     }
   }
 }

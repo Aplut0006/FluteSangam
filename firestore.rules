@@ -19,8 +19,9 @@ service cloud.firestore {
     // Helper: check if request is from verified admin account
     function isAdmin() {
       return isSignedIn()
+        && request.auth.token.keys().hasAll(['email', 'email_verified'])
         && request.auth.token.email_verified == true
-        && request.auth.token.email == 'aplut0006@gmail.com';
+        && request.auth.token.email.lower() == 'aplut0006@gmail.com';
     }
 
     // Helper: path ID format guard to prevent oversized/malformed IDs
@@ -28,14 +29,26 @@ service cloud.firestore {
       return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    // Helper: allow only empty or short https:// avatar URLs (blocks data: base64 blobs)
+    function isValidPhotoUrl(url) {
+      return url is string && url.size() <= 500 && (url.size() == 0 || url.matches('^https://.*'));
+    }
+
     // Users collection (directory/chat requires signed-in reads; blocks unauthenticated scraping)
     match /users/{userId} {
       allow get: if isSignedIn() && isValidId(userId);
       allow list: if isSignedIn();
       allow create: if isValidId(userId) && (isOwner(userId) || isAdmin())
-        && (!request.resource.data.keys().hasAny(['uid']) || request.resource.data.uid == userId || isAdmin());
-      allow update: if isValidId(userId) && (isOwner(userId) || isAdmin())
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'isAdmin']);
+        && (!request.resource.data.keys().hasAny(['uid']) || request.resource.data.uid == userId || isAdmin())
+        && (!request.resource.data.keys().hasAny(['photoURL']) || isValidPhotoUrl(request.resource.data.photoURL));
+      allow update: if isValidId(userId) && (
+        (isAdmin()
+          && (!request.resource.data.keys().hasAny(['photoURL']) || isValidPhotoUrl(request.resource.data.photoURL)))
+        || (isOwner(userId)
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'isAdmin'])
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['photoURL'])
+            || isValidPhotoUrl(request.resource.data.photoURL)))
+      );
       allow delete: if false;
 
       // Saved Alankars subcollection (strictly owner-only)
@@ -77,13 +90,17 @@ service cloud.firestore {
       allow get: if isValidId(postId);
       allow list: if true;
       allow create: if isSignedIn() && isValidId(postId)
-        && request.resource.data.authorId == request.auth.uid;
-      allow update: if isValidId(postId) && (
-        isAdmin() ||
-        (isSignedIn() && resource.data.authorId == request.auth.uid
-          && request.resource.data.authorId == resource.data.authorId) ||
-        (isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'likeCount', 'commentsCount']))
-      );
+        && request.resource.data.authorId == request.auth.uid
+        && (!request.resource.data.keys().hasAny(['authorPhoto']) || isValidPhotoUrl(request.resource.data.authorPhoto));
+      allow update: if isValidId(postId)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['authorPhoto'])
+          || isValidPhotoUrl(request.resource.data.authorPhoto))
+        && (
+          isAdmin() ||
+          (isSignedIn() && resource.data.authorId == request.auth.uid
+            && request.resource.data.authorId == resource.data.authorId) ||
+          (isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'likeCount', 'commentsCount']))
+        );
       allow delete: if isValidId(postId) && (isAdmin() || (isSignedIn() && resource.data.authorId == request.auth.uid));
 
       // Comments subcollection (publicly readable even when logged out; authenticated writes)
@@ -91,13 +108,17 @@ service cloud.firestore {
         allow get: if isValidId(postId) && isValidId(commentId);
         allow list: if isValidId(postId);
         allow create: if isSignedIn() && isValidId(postId) && isValidId(commentId)
-          && request.resource.data.authorId == request.auth.uid;
-        allow update: if isValidId(postId) && isValidId(commentId) && (
-          isAdmin() ||
-          (isSignedIn() && resource.data.authorId == request.auth.uid
-            && request.resource.data.authorId == resource.data.authorId) ||
-          (isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'dislikes']))
-        );
+          && request.resource.data.authorId == request.auth.uid
+          && (!request.resource.data.keys().hasAny(['authorPhoto']) || isValidPhotoUrl(request.resource.data.authorPhoto));
+        allow update: if isValidId(postId) && isValidId(commentId)
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['authorPhoto'])
+            || isValidPhotoUrl(request.resource.data.authorPhoto))
+          && (
+            isAdmin() ||
+            (isSignedIn() && resource.data.authorId == request.auth.uid
+              && request.resource.data.authorId == resource.data.authorId) ||
+            (isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'dislikes']))
+          );
         allow delete: if isValidId(postId) && isValidId(commentId)
           && (isAdmin() || (isSignedIn() && resource.data.authorId == request.auth.uid));
       }
@@ -111,35 +132,10 @@ service cloud.firestore {
         && resource.data.recipientId == request.auth.uid;
       allow create: if isSignedIn() && isValidId(notificationId)
         && request.resource.data.senderId == request.auth.uid
-        && request.resource.data.recipientId is string;
+        && request.resource.data.recipientId is string
+        && (!request.resource.data.keys().hasAny(['senderPhoto']) || isValidPhotoUrl(request.resource.data.senderPhoto));
       allow update, delete: if isSignedIn() && isValidId(notificationId)
         && resource.data.recipientId == request.auth.uid;
-    }
-
-    // Legacy song requests collection (publicly readable; authenticated writes)
-    match /songRequests/{requestId} {
-      allow get: if isValidId(requestId);
-      allow list: if true;
-      allow create, update: if isSignedIn() && isValidId(requestId);
-      allow delete: if isValidId(requestId) && (isAdmin() || (isSignedIn() && (
-        (resource.data.keys().hasAll(['userId']) && resource.data.userId == request.auth.uid) ||
-        (resource.data.keys().hasAll(['userEmail']) && request.auth.token.email_verified == true
-          && request.auth.token.keys().hasAll(['email'])
-          && resource.data.userEmail.lower() == request.auth.token.email.lower())
-      )));
-
-      // Submitted notations subcollection
-      match /notations/{notationId} {
-        allow get: if isValidId(requestId) && isValidId(notationId);
-        allow list: if isValidId(requestId);
-        allow create, update: if isSignedIn() && isValidId(requestId) && isValidId(notationId);
-        allow delete: if isValidId(requestId) && isValidId(notationId) && (isAdmin() || (isSignedIn() && (
-          (resource.data.keys().hasAll(['authorId']) && resource.data.authorId == request.auth.uid) ||
-          (resource.data.keys().hasAll(['authorEmail']) && request.auth.token.email_verified == true
-            && request.auth.token.keys().hasAll(['email'])
-            && resource.data.authorEmail.lower() == request.auth.token.email.lower())
-        )));
-      }
     }
   }
 }

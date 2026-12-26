@@ -30,6 +30,7 @@ import { db, auth } from './firebase';
 import { deleteUser } from 'firebase/auth';
 import { Post, Comment, UserProfile, AppNotification } from '../types';
 import { INITIAL_COMMUNITY_POSTS, MOCK_COMMENTS, INITIAL_MOCK_USERS, CARTOON_AVATARS } from '../data/mockPosts';
+import { isDataUrl, getDeterministicAvatar, getSafeAvatarUrl } from '../constants/avatars';
 
 // Seeding and user synchronization function
 const REMOVED_NON_REAL_AUTHORS = ['Hariprasad K.', 'Ananya Sharma', 'Rahul Verma', 'Vikram Sen'];
@@ -145,15 +146,27 @@ export function formatMemberSinceBio(joinedAt?: any): string {
 }
 
 function normalizeUserProfileBio(data: UserProfile, docId?: string): UserProfile {
+  const targetUid = docId || data.uid;
+  let result = data;
+
   if (data.bio === 'Joined FluteSangam via Google Sign-In.') {
     const updatedBio = formatMemberSinceBio(data.joinedAt);
-    const targetUid = docId || data.uid;
-    if (targetUid) {
+    if (targetUid && auth.currentUser?.uid === targetUid) {
       updateDoc(doc(db, 'users', targetUid), { bio: updatedBio }).catch(() => {});
     }
-    return { ...data, bio: updatedBio };
+    result = { ...result, bio: updatedBio };
   }
-  return data;
+
+  // Keep valid https:// URLs (including Google photos); replace legacy base64 data: URLs with a deterministic avatar
+  if (isDataUrl(data.photoURL)) {
+    const safeAvatar = getDeterministicAvatar(targetUid);
+    if (targetUid && auth.currentUser?.uid === targetUid) {
+      updateUserProfile(targetUid, { photoURL: safeAvatar }).catch(() => {});
+    }
+    result = { ...result, photoURL: safeAvatar };
+  }
+
+  return result;
 }
 
 // User Profile management
@@ -214,10 +227,18 @@ export async function createUserProfile(uid: string, profile: Omit<UserProfile, 
         }
         // Update the single existing profile document in Firestore
         const existingDocRef = doc(db, 'users', existingByEmail.uid);
+        const incomingSafePhoto = getSafeAvatarUrl(profile.photoURL, existingByEmail.uid);
+        const existingSafePhoto = getSafeAvatarUrl(existingByEmail.photoURL, existingByEmail.uid);
+        const mergedPhoto =
+          profile.photoURL && !isDataUrl(profile.photoURL) && !profile.photoURL.includes('dicebear')
+            ? incomingSafePhoto
+            : !isDataUrl(existingByEmail.photoURL) && existingByEmail.photoURL
+              ? existingSafePhoto
+              : incomingSafePhoto;
         const mergedByEmail: UserProfile = {
           ...existingByEmail,
           displayName: (profile.displayName && profile.displayName !== 'Musician') ? profile.displayName : existingByEmail.displayName,
-          photoURL: (profile.photoURL && !profile.photoURL.includes('dicebear')) ? profile.photoURL : existingByEmail.photoURL,
+          photoURL: mergedPhoto,
           bio: (profile.bio && profile.bio !== 'Bansuri Sadhaka & Indian classical music enthusiast.') ? profile.bio : existingByEmail.bio,
         };
         await setDoc(existingDocRef, cleanUndefined(mergedByEmail), { merge: true });
@@ -236,6 +257,7 @@ export async function createUserProfile(uid: string, profile: Omit<UserProfile, 
       const mergedProfile: UserProfile = {
         ...profile,
         ...existingData,
+        photoURL: getSafeAvatarUrl(existingData.photoURL || profile.photoURL, existingData.uid || uid),
         uid: existingData.uid || uid,
         joinedAt: existingData.joinedAt || Timestamp.now()
       };
@@ -246,6 +268,7 @@ export async function createUserProfile(uid: string, profile: Omit<UserProfile, 
     // 3. Create brand new single profile
     const completeProfile: UserProfile = {
       ...profile,
+      photoURL: getSafeAvatarUrl(profile.photoURL, uid),
       uid,
       joinedAt: Timestamp.now()
     };
@@ -264,15 +287,22 @@ export async function updateUserProfile(uid: string, updates: Partial<UserProfil
       if (taken) throw new Error("Phone number is already taken by another member.");
     }
 
+    const sanitizedUpdates: Partial<UserProfile> = {
+      ...updates,
+      ...(updates.photoURL !== undefined
+        ? { photoURL: getSafeAvatarUrl(updates.photoURL, uid) }
+        : {})
+    };
+
     const docRef = doc(db, 'users', uid);
-    await updateDoc(docRef, cleanUndefined(updates));
+    await updateDoc(docRef, cleanUndefined(sanitizedUpdates));
 
     // Also update their posts and comments if name, username, or photo changed
-    if (updates.displayName !== undefined || updates.username !== undefined || updates.photoURL !== undefined) {
+    if (sanitizedUpdates.displayName !== undefined || sanitizedUpdates.username !== undefined || sanitizedUpdates.photoURL !== undefined) {
       const postUpdates: any = {};
-      if (updates.displayName !== undefined) postUpdates.authorName = updates.displayName;
-      if (updates.username !== undefined) postUpdates.authorUsername = updates.username;
-      if (updates.photoURL !== undefined) postUpdates.authorPhoto = updates.photoURL;
+      if (sanitizedUpdates.displayName !== undefined) postUpdates.authorName = sanitizedUpdates.displayName;
+      if (sanitizedUpdates.username !== undefined) postUpdates.authorUsername = sanitizedUpdates.username;
+      if (sanitizedUpdates.photoURL !== undefined) postUpdates.authorPhoto = sanitizedUpdates.photoURL;
 
       const ops: any[] = [];
       
@@ -419,6 +449,7 @@ export async function addPost(post: Omit<Post, 'id' | 'likes' | 'likeCount' | 'c
     const postsCol = collection(db, 'posts');
     const newPostDoc = {
       ...post,
+      authorPhoto: getSafeAvatarUrl(post.authorPhoto, post.authorId),
       likes: [],
       likeCount: 0,
       commentsCount: 0,
@@ -596,7 +627,7 @@ export async function toggleLikePost(
           recipientId: targetAuthorId,
           senderId: userId,
           senderName: senderName || 'A fellow flutist',
-          senderPhoto: senderPhoto || '',
+          senderPhoto: getSafeAvatarUrl(senderPhoto, userId),
           type: 'like',
           postId,
           postTitle: targetTitle || 'your post',
@@ -717,6 +748,7 @@ export async function addComment(
     const commentsCol = collection(db, 'posts', postId, 'comments');
     await addDoc(commentsCol, cleanUndefined({
       ...comment,
+      authorPhoto: getSafeAvatarUrl(comment.authorPhoto, comment.authorId),
       likes: [],
       dislikes: [],
       createdAt: Timestamp.now()
@@ -746,7 +778,7 @@ export async function addComment(
         recipientId: targetAuthorId,
         senderId: comment.authorId,
         senderName: comment.authorName || 'A fellow flutist',
-        senderPhoto: comment.authorPhoto || '',
+        senderPhoto: getSafeAvatarUrl(comment.authorPhoto, comment.authorId),
         type: 'comment',
         postId,
         postTitle: targetTitle || 'your post',
@@ -1138,6 +1170,7 @@ export async function getUsersPage(
           : data.bio;
         users.push({
           ...data,
+          photoURL: getSafeAvatarUrl(data.photoURL, docSnap.id),
           bio: displayBio,
           uid: docSnap.id
         });
@@ -1325,3 +1358,4 @@ export async function clearAllSavedAlankarsFromFirestore(userId: string): Promis
     throw error;
   }
 }
+

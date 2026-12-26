@@ -71,6 +71,7 @@ const FluteNoteKeyConverterView = lazyWithRetry(() => import('./components/Flute
 const FluteNoteDetectorView = lazyWithRetry(() => import('./components/FluteNoteDetectorView'));
 const TanpuraDroneView = lazyWithRetry(() => import('./components/TanpuraDroneView'));
 const MetronomeView = lazyWithRetry(() => import('./components/MetronomeView'));
+const RiyazStudio = lazyWithRetry(() => import('./riyaz/RiyazStudio'));
 const HowToFindSongScaleView = lazyWithRetry(() => import('./components/HowToFindSongScaleView'));
 const HowToReadBansuriNotationView = lazyWithRetry(() => import('./components/HowToReadBansuriNotationView'));
 const MembersView = lazyWithRetry(() => import('./components/MembersView'));
@@ -423,6 +424,10 @@ export default function App() {
         title = 'Online Metronome for Flute, Bansuri & Riyaz | FluteSangam';
         description = 'Free online metronome for flute and bansuri practice (40–240 BPM). Set 1–12 beats, Sam accents, muted rests, Taal cycles, and Dugun/Chaugun speed for riyaz.';
         break;
+      case 'riyaz_studio':
+        title = 'Online Tabla Player: Teentaal, Keherwa & More | FluteSangam';
+        description = 'Free online tabla loop player with real sound for bansuri & vocal riyaz. 8 taals (Teentaal, Keherwa, Dadra, Rupak, Ektaal), 12 Sa scales & 30-300 BPM.';
+        break;
       case 'find_song_scale':
         title = 'How to Find the Scale or Key of a Song on Flute | FluteSangam';
         description = 'Learn how to find the scale or key of any song on flute, identify the tonic or Sa, test the melody, and choose a comfortable flute for playing by ear.';
@@ -763,6 +768,7 @@ export default function App() {
       currentView === 'note_key_converter' ||
       currentView === 'tanpura' ||
       currentView === 'metronome' ||
+      currentView === 'riyaz_studio' ||
       currentView === 'learn_dashboard'
     ) {
       modDate = '2026-10-11T00:00:00Z';
@@ -905,6 +911,8 @@ export default function App() {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Online Tanpura Drone', 'item': 'https://flutesangam.com/tools/tanpura' });
     } else if (currentView === 'metronome') {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Online Flute Metronome', 'item': 'https://flutesangam.com/tools/metronome' });
+    } else if (currentView === 'riyaz_studio') {
+      breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Online Tabla & Taal Loop Player', 'item': 'https://flutesangam.com/tools/tabla' });
     } else if (currentView === 'note_key_converter') {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Flute Note & Key Converter', 'item': 'https://flutesangam.com/tools/flute-note-key-converter' });
     } else if (currentView === 'flute_note_detector') {
@@ -1648,6 +1656,11 @@ export default function App() {
           <TanpuraDroneView onViewChange={handleViewChange} onBackToHomepage={() => handleViewChange('home')} />
         ) : currentView === 'metronome' ? (
           <MetronomeView onViewChange={handleViewChange} onBackToHomepage={() => handleViewChange('home')} />
+        ) : currentView === 'riyaz_studio' ? (
+          <RiyazStudio
+            onBack={() => handleViewChange('home')}
+            onOpenTanpura={() => handleViewChange('tanpura')}
+          />
         ) : currentView === 'learn_alankaras' ? (
           <LearnAlankarasView onViewChange={handleViewChange} />
         ) : currentView === 'learn_daily_practice' ? (
@@ -2025,12 +2038,12 @@ export default function App() {
 
           <FluteSangamChatbot 
             onViewChange={handleViewChange}
-            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'notation_requests' || currentView === 'flute_note_detector' || currentView === 'note_key_converter'}
+            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView === 'flute_note_detector' || currentView === 'note_key_converter'}
             onOpenChange={setIsChatbotOpen}
           />
 
           <ScrollToTopButton 
-            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'notation_requests' || isChatbotOpen}
+            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || isChatbotOpen}
           />
         </React.Suspense>
       </ErrorBoundary>

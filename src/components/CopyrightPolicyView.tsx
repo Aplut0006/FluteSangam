@@ -84,7 +84,7 @@ export const CopyrightPolicyView: React.FC<CopyrightPolicyViewProps> = ({
             Respecting intellectual property rights, educational transcription guidelines, and our streamlined infringement review procedure.
           </p>
           <div className="mt-4 pt-4 border-t border-bamboo-700/60 text-xs text-amber-300/90 font-medium">
-            <strong>Last updated:</strong> December 19, 2026
+            <strong>Last updated:</strong> December 26, 2026
           </div>
         </div>
 
@@ -199,6 +199,21 @@ export const CopyrightPolicyView: React.FC<CopyrightPolicyViewProps> = ({
                 <li>References to third-party names are provided for identification and informational purposes.</li>
                 <li>Original recordings, official artwork, lyrics, compositions, trademarks, and other protected material remain subject to the rights of their respective owners.</li>
               </ul>
+            </div>
+            <div className="bg-amber-50/60 border border-amber-200/70 rounded-2xl p-4 space-y-1.5 text-slate-700">
+              <p className="font-semibold text-amber-950">Third-Party Audio Samples &amp; Attribution</p>
+              <p>
+                Certain interactive practice tools on FluteSangam (including the <em>Online Tabla &amp; Taal Loop Player</em>) incorporate royalty-free percussion audio samples sourced from{' '}
+                <a
+                  href="https://swarasound.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-amber-800 hover:text-amber-900 underline"
+                >
+                  Swara Sound
+                </a>
+                . These audio recordings remain the property of their respective creator and are used under their applicable royalty-free license terms. Users may not extract, download, resell, or redistribute these audio files (in original or modified form) as standalone sound files, sample packs, or loop libraries.
+              </p>
             </div>
           </section>
 

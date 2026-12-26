@@ -85,6 +85,7 @@ export const VIEW_URLS: Record<string, string> = {
   'flute_faq': '/faq',
   'tanpura': '/tools/tanpura',
   'metronome': '/tools/metronome',
+  'riyaz_studio': '/tools/tabla',
   'flute_note_detector': '/tools/flute-note-detector',
   'note_key_converter': '/tools/flute-note-key-converter',
   'find_song_scale': '/learn/how-to-find-scale-of-a-song-on-flute',

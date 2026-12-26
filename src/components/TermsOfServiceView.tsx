@@ -283,7 +283,19 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
               <h2>Intellectual Property Rights</h2>
             </div>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              All non-user platform materials—including educational lesson guides, raga diagrams, alankar generator algorithms, site branding, logos, graphics, and interface designs—are the property of FluteSangam and protected by intellectual property laws. Unauthorized copying or commercial redistribution of platform assets without express written consent is prohibited.
+              All non-user platform materials—including educational lesson guides, raga diagrams, alankar generator algorithms, site branding, logos, graphics, and interface designs—are the property of FluteSangam and protected by intellectual property laws, except for third-party licensed assets noted below. Unauthorized copying or commercial redistribution of platform assets without express written consent is prohibited.
+            </p>
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              <strong>Third-Party Audio Samples:</strong> Certain practice tools (including the <em>Online Tabla &amp; Taal Loop Player</em>) use royalty-free tabla audio samples provided by{' '}
+              <a
+                href="https://swarasound.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-bamboo-800 hover:text-amber-700 underline"
+              >
+                Swara Sound
+              </a>
+              . Those recordings remain the property of their respective creator under their applicable license terms. You may not extract, download, resell, or redistribute those audio files (in original or modified form) as standalone sound files, sample packs, or loop libraries.
             </p>
           </section>
 
@@ -347,7 +359,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
           {/* Section 16: Last Updated */}
           <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2 font-medium">
             <span>FluteSangam • Official Terms of Service</span>
-            <span>Last Updated: December 19, 2026</span>
+            <span>Last Updated: December 26, 2026</span>
           </div>
 
         </div>
