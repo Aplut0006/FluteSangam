@@ -44,6 +44,7 @@ import RagaJaunpuriView from '../components/RagaJaunpuriView';
 import FluteNoteKeyConverterView from '../components/FluteNoteKeyConverterView';
 import FluteNoteDetectorView from '../components/FluteNoteDetectorView';
 import TanpuraDroneView from '../components/TanpuraDroneView';
+import RiyazStudio from '../riyaz/RiyazStudio';
 import MetronomeView from '../components/MetronomeView';
 import HowToFindSongScaleView from '../components/HowToFindSongScaleView';
 import HowToReadBansuriNotationView from '../components/HowToReadBansuriNotationView';
@@ -956,6 +957,107 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
                 '@type': 'ListItem',
                 'position': 3,
                 'name': 'Online Tanpura Drone',
+                'item': canonicalUrl
+              }
+            ]
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/tools/tabla' || cleanPath === '/tabla') {
+    const title = 'Online Tabla Player: Teentaal, Keherwa & More | FluteSangam';
+    const description = 'Free online tabla loop player with real sound for bansuri & vocal riyaz. 8 taals (Teentaal, Keherwa, Dadra, Rupak, Ektaal), 12 Sa scales & 30-300 BPM.';
+    const canonicalUrl = `${DOMAIN}/tools/tabla`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: RiyazStudio,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'WebApplication',
+            '@id': `${canonicalUrl}#app`,
+            'name': 'FluteSangam Online Tabla & Taal Loop Player',
+            'applicationCategory': 'MusicApplication',
+            'operatingSystem': 'All',
+            'browserRequirements': 'Requires Web Audio API support',
+            'offers': {
+              '@type': 'Offer',
+              'price': '0',
+              'priceCurrency': 'USD'
+            },
+            'description': description,
+            'featureList': [
+              '8 traditional taals: Teentaal, Keherwa, Dadra, Rupak, Ektaal, Jhaptaal, Bhajani, and Deepchandi',
+              'Real tabla sound samples with Dayan and Bayan mixer controls',
+              '12 root pitch (Sa) scales with fine-tuning in cents',
+              'Adjustable tempo from 30 BPM to 300 BPM with Tap Tempo',
+              'Auto-Rise tempo, 1x Thah and 2x Dugun layakari, and English/Devanagari bols'
+            ]
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            'mainEntity': [
+              {
+                '@type': 'Question',
+                'name': 'Which Taal should beginners start with?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Start with Keherwa (8 beats) for bhajans and songs, or Teentaal (16 beats) for alankars and classical practice at 70–90 BPM.'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'No sound on my iPhone?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'Turn off the side Silent switch, raise your media volume, and tap Play once directly on the screen.'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'When should I use Fine-Tune (cents)?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'If your bansuri sounds slightly sharp or flat with the tabla, move Fine-Tune slightly left or right until both sound in tune.'
+                }
+              },
+              {
+                '@type': 'Question',
+                'name': 'What does the dash (-) mean?',
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': 'It is a quiet rest beat. No new stroke plays, so the sound breathes while the highlighted beat keeps counting in time.'
+                }
+              }
+            ]
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Practice Tools',
+                'item': `${DOMAIN}/learn`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Online Tabla & Taal Loop Player',
                 'item': canonicalUrl
               }
             ]

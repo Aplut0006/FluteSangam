@@ -98,6 +98,7 @@ const ROUTE_MOD_DATES: Record<string, string> = {
   '/copyright-policy': '2026-10-02',
   '/faq': '2026-11-13',
   '/tools/tanpura': '2026-11-15',
+  '/tools/tabla': '2026-12-26',
   '/tools/metronome': '2026-11-15',
   '/tools/flute-note-detector': '2026-12-23',
   '/tools/flute-note-key-converter': '2026-10-18',
@@ -130,6 +131,7 @@ const getRouteSeoConfig = (route: string): { changefreq: string; priority: strin
     route === '/learn/alankaras' ||
     route === '/tuner' ||
     route === '/tools/tanpura' ||
+    route === '/tools/tabla' ||
     route === '/tools/metronome' ||
     route === '/tools/flute-note-detector' ||
     route === '/tools/flute-note-key-converter' ||
