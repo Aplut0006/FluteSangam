@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
-import { FAQ_DATA } from '../data/allFaqData';
+
+const TOTAL_FAQ_COUNT = 246;
 
 export interface FaqItem {
   q: string;
@@ -162,7 +163,7 @@ export default function FlutePracticeFaqSection({ onViewChange }: FlutePracticeF
             onClick={() => onViewChange('flute_faq')}
             className="w-full py-2.5 px-3 bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
           >
-            <span>Explore All {FAQ_DATA.length}+ Flute FAQs &amp; Help Center &rarr;</span>
+            <span>Explore All {TOTAL_FAQ_COUNT}+ Flute FAQs &amp; Help Center &rarr;</span>
           </button>
         </div>
       )}

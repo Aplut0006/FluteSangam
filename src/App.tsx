@@ -14,7 +14,6 @@ import ErrorBoundary from './components/ErrorBoundary';
 // Core Eagerly Loaded Layout Components
 import Navbar from './components/Navbar';
 import SaleAnnouncementBar from './components/SaleAnnouncementBar';
-import PostCard from './components/PostCard';
 import MobileBottomNav from './components/MobileBottomNav';
 import FlutePracticeFaqSection from './components/FlutePracticeFaqSection';
 import AboutAuthorSection from './components/AboutAuthorSection';
@@ -119,7 +118,7 @@ const PrivacyPolicyView = lazyWithRetry(() => import('./components/PrivacyPolicy
 const TermsOfServiceView = lazyWithRetry(() => import('./components/TermsOfServiceView'));
 const CopyrightPolicyView = lazyWithRetry(() => import('./components/CopyrightPolicyView'));
 const NotFoundView = lazyWithRetry(() => import('./components/NotFoundView'));
-import { CommunityFeedView } from './components/CommunityFeedView';
+const CommunityFeedView = lazyWithRetry(() => import('./components/CommunityFeedView').then(m => ({ default: m.CommunityFeedView })));
 import HomepageOverview from './components/HomepageOverview';
 
 const ViewFallbackLoader = () => (
