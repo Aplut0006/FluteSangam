@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   ChevronRight,
@@ -1018,129 +1019,138 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
       <AboutAuthorSection onViewChange={onViewChange} />
 
       {/* Full-Size Scrollable Multi-Page Preview Reader (All 6 Free Sample Pages) */}
-      {lightboxPage && (() => {
-        const activeMeta = UNLOCKED_PAGES.find((p) => p.pageNumber === lightboxActiveNum) || lightboxPage;
-        const activeOrder = UNLOCKED_PAGES.findIndex((p) => p.pageNumber === activeMeta.pageNumber);
-        return (
-          <div
-            className="fixed inset-0 z-[110] bg-black/85 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Free sample preview reader (${UNLOCKED_PAGES.length} pages)`}
-            onClick={() => setLightboxPage(null)}
-          >
-            <div
-              className="relative bg-white rounded-2xl max-w-4xl w-full max-h-[94vh] overflow-hidden shadow-2xl flex flex-col"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Sticky Header with Active Page Info & Quick-Jump Tabs */}
-              <div className="px-3 py-2.5 sm:px-4 sm:py-3 border-b border-amber-200 bg-amber-50 shrink-0 space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-bamboo-950 truncate">
-                      Sample {activeOrder + 1} of {UNLOCKED_PAGES.length} &bull; Page {activeMeta.pageNumber} of {ALANKARS_PDF_PRODUCT.totalPages}
-                    </p>
-                    <p className="text-[10px] sm:text-[11px] text-gray-600 truncate">
-                      {activeMeta.title} &bull; Scroll down to see all {UNLOCKED_PAGES.length} free pages
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setLightboxPage(null)}
-                    className="p-1.5 rounded-lg bg-white hover:bg-gray-100 border border-gray-200 text-gray-700 cursor-pointer shrink-0"
-                    aria-label="Close preview"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-
-                {/* Quick-jump pills for all unlocked pages */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                  {UNLOCKED_PAGES.map((p) => {
-                    const isCurrent = p.pageNumber === activeMeta.pageNumber;
-                    return (
-                      <button
-                        key={p.pageNumber}
-                        type="button"
-                        onClick={() => scrollLightboxToPage(p.pageNumber)}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition whitespace-nowrap shrink-0 cursor-pointer border ${
-                          isCurrent
-                            ? 'bg-bamboo-900 text-white border-bamboo-900 shadow-xs'
-                            : 'bg-white text-bamboo-900 border-amber-200 hover:bg-amber-100'
-                        }`}
-                      >
-                        Page {p.pageNumber}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Vertically Scrollable Stack of All 6 Free Preview Pages */}
+      {lightboxPage &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          (() => {
+            const activeMeta =
+              UNLOCKED_PAGES.find((p) => p.pageNumber === lightboxActiveNum) || lightboxPage;
+            const activeOrder = UNLOCKED_PAGES.findIndex(
+              (p) => p.pageNumber === activeMeta.pageNumber
+            );
+            return (
               <div
-                ref={lightboxScrollRef}
-                onScroll={handleLightboxScroll}
-                className="overflow-y-auto overflow-x-hidden p-2.5 sm:p-6 bg-stone-200/90 flex-1 min-h-0 space-y-4 sm:space-y-6 overscroll-contain"
+                className="fixed inset-0 z-[1300] bg-black/85 backdrop-blur-xs flex items-stretch sm:items-center justify-center p-0 sm:p-5"
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Free sample preview reader (${UNLOCKED_PAGES.length} pages)`}
+                onClick={() => setLightboxPage(null)}
               >
-                {UNLOCKED_PAGES.map((page, idx) => (
-                  <div
-                    key={page.pageNumber}
-                    ref={(el) => {
-                      lightboxPageRefs.current[page.pageNumber] = el;
-                    }}
-                    className="mx-auto w-full max-w-[760px] scroll-mt-3 space-y-1.5 sm:space-y-2"
-                  >
-                    <div className="flex items-center justify-between gap-2 px-1">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0">
-                          Page {page.pageNumber}
-                        </span>
-                        <span className="text-[11px] sm:text-xs font-bold text-stone-800 truncate">
-                          {page.title}
-                        </span>
+                <div
+                  className="relative bg-white rounded-none sm:rounded-2xl max-w-4xl w-full h-full sm:h-auto sm:max-h-[90dvh] overflow-hidden shadow-2xl flex flex-col"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {/* Sticky Header with Active Page Info & Quick-Jump Tabs */}
+                  <div className="px-3 pt-[max(0.625rem,env(safe-area-inset-top,0px))] pb-2.5 sm:px-4 sm:py-3 border-b border-amber-200 bg-amber-50 shrink-0 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-bold text-bamboo-950 truncate">
+                          Sample {activeOrder + 1} of {UNLOCKED_PAGES.length} &bull; Page {activeMeta.pageNumber} of {ALANKARS_PDF_PRODUCT.totalPages}
+                        </p>
+                        <p className="text-[10px] sm:text-[11px] text-gray-600 truncate">
+                          {activeMeta.title} &bull; Scroll to view all {UNLOCKED_PAGES.length} free pages
+                        </p>
                       </div>
-                      <span className="text-[10px] font-semibold text-stone-600 shrink-0">
-                        {idx + 1}/{UNLOCKED_PAGES.length}
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setLightboxPage(null)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-100 border border-gray-300 text-gray-800 text-xs font-bold cursor-pointer shrink-0 shadow-2xs"
+                        aria-label="Close preview"
+                      >
+                        <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <span className="sm:hidden">Close</span>
+                      </button>
                     </div>
-                    <img
-                      src={page.imageUrl}
-                      alt={`Full preview of page ${page.pageNumber}: ${page.title}`}
-                      className="w-full h-auto object-contain block rounded-lg shadow-lg border border-gray-300 bg-white select-none"
-                      loading={idx < 2 ? 'eager' : 'lazy'}
-                      draggable={false}
-                    />
-                  </div>
-                ))}
 
-                {/* End-of-Sample CTA */}
-                <div className="mx-auto w-full max-w-[760px] bg-gradient-to-br from-[#2b1407] to-[#5a2b0d] text-white rounded-2xl p-4 sm:p-6 text-center space-y-2.5 sm:space-y-3 shadow-lg">
-                  <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-300">
-                    End of Free Preview ({UNLOCKED_PAGES.length} of {ALANKARS_PDF_PRODUCT.totalPages} Pages)
-                  </p>
-                  <h3 className="text-base sm:text-xl font-display font-black leading-snug">
-                    Want the remaining {ALANKARS_PDF_PRODUCT.totalPages - UNLOCKED_PAGES.length} pages &amp; all 100 Alankars?
-                  </h3>
-                  <p className="text-xs sm:text-sm text-amber-100/90 max-w-lg mx-auto">
-                    Get the complete print-ready PDF emailed instantly — <span className="line-through text-amber-200/70">{pricing.originalDisplayPrice}</span>{' '}
-                    <strong className="text-amber-300">{pricing.displayPrice} one-time</strong>.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLightboxPage(null);
-                      setTimeout(() => scrollToCheckout(), 120);
-                    }}
-                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-bamboo-950 font-display font-black text-xs sm:text-sm transition shadow-md cursor-pointer"
+                    {/* Quick-jump pills for all unlocked pages */}
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                      {UNLOCKED_PAGES.map((p) => {
+                        const isCurrent = p.pageNumber === activeMeta.pageNumber;
+                        return (
+                          <button
+                            key={p.pageNumber}
+                            type="button"
+                            onClick={() => scrollLightboxToPage(p.pageNumber)}
+                            className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition whitespace-nowrap shrink-0 cursor-pointer border ${
+                              isCurrent
+                                ? 'bg-bamboo-900 text-white border-bamboo-900 shadow-xs'
+                                : 'bg-white text-bamboo-900 border-amber-200 hover:bg-amber-100'
+                            }`}
+                          >
+                            Page {p.pageNumber}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Vertically Scrollable Stack of All 6 Free Preview Pages */}
+                  <div
+                    ref={lightboxScrollRef}
+                    onScroll={handleLightboxScroll}
+                    className="overflow-y-auto overflow-x-hidden p-2.5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:p-6 bg-stone-200/90 flex-1 min-h-0 space-y-4 sm:space-y-6 overscroll-contain touch-pan-y touch-pinch-zoom"
                   >
-                    Unlock All {ALANKARS_PDF_PRODUCT.totalPages} Pages — {pricing.displayPrice}
-                  </button>
+                    {UNLOCKED_PAGES.map((page, idx) => (
+                      <div
+                        key={page.pageNumber}
+                        ref={(el) => {
+                          lightboxPageRefs.current[page.pageNumber] = el;
+                        }}
+                        className="mx-auto w-full max-w-[760px] scroll-mt-3 space-y-1.5 sm:space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2 px-1">
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0">
+                              Page {page.pageNumber}
+                            </span>
+                            <span className="text-[11px] sm:text-xs font-bold text-stone-800 truncate">
+                              {page.title}
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-semibold text-stone-600 shrink-0">
+                            {idx + 1}/{UNLOCKED_PAGES.length}
+                          </span>
+                        </div>
+                        <img
+                          src={page.imageUrl}
+                          alt={`Full preview of page ${page.pageNumber}: ${page.title}`}
+                          className="w-full h-auto object-contain block rounded-lg shadow-lg border border-gray-300 bg-white select-none"
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          draggable={false}
+                        />
+                      </div>
+                    ))}
+
+                    {/* End-of-Sample CTA */}
+                    <div className="mx-auto w-full max-w-[760px] bg-gradient-to-br from-[#2b1407] to-[#5a2b0d] text-white rounded-2xl p-4 sm:p-6 text-center space-y-2.5 sm:space-y-3 shadow-lg">
+                      <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-300">
+                        End of Free Preview ({UNLOCKED_PAGES.length} of {ALANKARS_PDF_PRODUCT.totalPages} Pages)
+                      </p>
+                      <h3 className="text-base sm:text-xl font-display font-black leading-snug">
+                        Want the remaining {ALANKARS_PDF_PRODUCT.totalPages - UNLOCKED_PAGES.length} pages &amp; all 100 Alankars?
+                      </h3>
+                      <p className="text-xs sm:text-sm text-amber-100/90 max-w-lg mx-auto">
+                        Get the complete print-ready PDF emailed instantly — <span className="line-through text-amber-200/70">{pricing.originalDisplayPrice}</span>{' '}
+                        <strong className="text-amber-300">{pricing.displayPrice} one-time</strong>.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLightboxPage(null);
+                          setTimeout(() => scrollToCheckout(), 120);
+                        }}
+                        className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-bamboo-950 font-display font-black text-xs sm:text-sm transition shadow-md cursor-pointer"
+                      >
+                        Unlock All {ALANKARS_PDF_PRODUCT.totalPages} Pages — {pricing.displayPrice}
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-        );
-      })()}
+            );
+          })(),
+          document.body
+        )}
     </div>
   );
 };
