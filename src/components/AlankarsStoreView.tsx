@@ -1030,18 +1030,18 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
             );
             return (
               <div
-                className="fixed inset-0 z-[1300] bg-black/85 backdrop-blur-xs flex items-stretch sm:items-center justify-center p-0 sm:p-5"
+                className="fixed inset-x-0 top-14 sm:top-16 bottom-[max(4.5rem,calc(4rem+env(safe-area-inset-bottom,0px)))] md:bottom-0 z-[1005] bg-black/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4"
                 role="dialog"
                 aria-modal="true"
                 aria-label={`Free sample preview reader (${UNLOCKED_PAGES.length} pages)`}
                 onClick={() => setLightboxPage(null)}
               >
                 <div
-                  className="relative bg-white rounded-none sm:rounded-2xl max-w-4xl w-full h-full sm:h-auto sm:max-h-[90dvh] overflow-hidden shadow-2xl flex flex-col"
+                  className="relative bg-white rounded-xl sm:rounded-2xl max-w-4xl w-full h-full sm:h-auto sm:max-h-full overflow-hidden shadow-2xl border border-amber-200/80 flex flex-col"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {/* Sticky Header with Active Page Info & Quick-Jump Tabs */}
-                  <div className="px-3 pt-[max(0.625rem,env(safe-area-inset-top,0px))] pb-2.5 sm:px-4 sm:py-3 border-b border-amber-200 bg-amber-50 shrink-0 space-y-2">
+                  <div className="px-3 py-2 sm:px-4 sm:py-3 border-b border-amber-200 bg-amber-50 shrink-0 space-y-1.5 sm:space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <p className="text-xs sm:text-sm font-bold text-bamboo-950 truncate">
