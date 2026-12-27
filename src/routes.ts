@@ -79,6 +79,7 @@ export const VIEW_URLS: Record<string, string> = {
   'notation_kesariya': '/notations/kesariya-flute-notes',
   'notation_jeene_laga_hoon': '/notations/jeene-laga-hoon-flute-notes',
   'notation_aye_mere_watan_ke_logon': '/notations/aye-mere-watan-ke-logon-flute-notes',
+  'notation_saare_jahan_se_achha': '/notations/saare-jahan-se-achha-flute-notes',
   'privacy_policy': '/privacy-policy',
   'terms_of_service': '/terms-of-service',
   'copyright_policy': '/copyright-policy',

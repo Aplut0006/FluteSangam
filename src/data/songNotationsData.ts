@@ -7796,6 +7796,174 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
       { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
     ]
+  },
+  {
+    id: 'saare-jahan-se-achha-flute-notes',
+    slug: 'saare-jahan-se-achha-flute-notes',
+    title: 'Saare Jahan Se Achha Flute Notes',
+    category: 'Others',
+    singer: 'Muhammad Iqbal | Pt. Ravi Shankar',
+    type: 'Iconic Patriotic Song',
+    difficulty: 'Intermediate',
+    suggestedFlute: 'C Middle',
+    startingSwar: 'Komal Ga (g)',
+    highestSwar: 'Madhya Dha (D)',
+    mainChallenge: 'Switching cleanly between Komal Ga (g) and Shuddha Ga (G), low-octave .P.D.N clarity, and expressive gamak on RMGRS and S.N.D.P',
+    practiceSpeed: 'Proud & graceful (approx. 76 – 88 BPM)',
+    notationFormats: 'Sargam (.P .D .N S R g G M P D) & Western (.G .A .B C D Eb E F G A)',
+    description: 'Learn Saare Jahan Se Achha flute notes with Sargam and Western notation. Play this iconic patriotic melody with octave markings and practical flute and bansuri playing tips.',
+    status: 'Song Notation',
+    publishedDate: '2026-12-27',
+    updatedDate: '2026-12-27',
+    canonicalUrl: 'https://flutesangam.com/notations/saare-jahan-se-achha-flute-notes',
+    h1: 'Saare Jahan Se Achha Flute Notes – Sargam & Western Notation',
+    metaTitle: 'Saare Jahan Se Achha Flute Notes | Sargam & Western',
+    metaDescription: 'Learn Saare Jahan Se Achha flute notes with Sargam and Western notation. Play this iconic patriotic melody with octave markings and practical flute and bansuri playing tips.',
+    intro: 'Saare Jahan Se Achha (Tarana-e-Hind), written by Muhammad Iqbal and set to its timeless, stirring melody by Pandit Ravi Shankar, is one of the most beloved patriotic compositions played on the bansuri. Below you will find phrase-by-phrase Sargam and Western notations tailored for a C Middle flute, complete with octave markings, gamak cues, and practical playing tips.',
+    quickInfo: {
+      difficulty: 'Intermediate',
+      melodyType: 'Iconic Patriotic Song',
+      suggestedFlute: 'C Middle',
+      startingSwar: 'Komal Ga (g)',
+      highestSwar: 'Madhya Dha (D)',
+      mainChallenge: 'Accurate Komal Ga (g) vs. Shuddha Ga (G) contrast, smooth Mandra Saptak (.P .D .N) tone, and fluid gamak on RMGRS and S.N.D.P',
+      practiceSpeed: 'Proud, unhurried marching tempo (approx. 76 – 88 BPM)'
+    },
+    legend: [
+      { symbol: '.P .D .N', meaning: 'Lower octave (Mandra Saptak) notes — dot before letter (Western .G .A .B)' },
+      { symbol: 'g', meaning: 'Komal Ga — half-open Ga hole on bansuri (Western Eb)' },
+      { symbol: 'S R G M P D', meaning: 'Middle octave Shuddha swaras (Madhya Saptak; Western C D E F G A)' },
+      { symbol: 'gamak', meaning: 'Graceful, rounded oscillation on the marked descending phrase (RMGRS and S.N.D.P)' },
+      { symbol: '-', meaning: 'Sustained hold on the final note (e.g., SS- in Line 6)' },
+      { symbol: 'repeat line 3, 4 and 5 again', meaning: 'Replay Lines 3 to 5 before resolving on the closing Saare Jahan Se Achha phrase' }
+    ],
+    phrases: [
+      {
+        phraseNumber: 1,
+        lyric: 'Saare Jahan Se Achha,',
+        sargamNotes: 'ggR SR .N SS',
+        westernNotes: 'EbEbD CD .B CC',
+        units: [
+          { lyric: 'Saare', sargam: 'ggR', western: 'EbEbD' },
+          { lyric: 'Jahan', sargam: 'SR', western: 'CD' },
+          { lyric: 'Se', sargam: '.N', western: '.B' },
+          { lyric: 'Achha,', sargam: 'SS', western: 'CC' }
+        ],
+        guidance: 'Open softly on a clear Komal Ga (half-open g hole) for "Saare", drop effortlessly to Mandra Ni (.N) on "Se", and settle steadily on SS.'
+      },
+      {
+        phraseNumber: 2,
+        lyric: 'Hindostan Hamara Hamaara',
+        sargamNotes: '.P.DS RG MGG RMGRS   (use gamak at RMGRS)',
+        westernNotes: '.G.AC DE FEE DFEDC   (use gamak at DFEDC)',
+        units: [
+          { lyric: 'Hindostan', sargam: '.P.DS RG', western: '.G.AC DE' },
+          { lyric: 'Hamara', sargam: 'MGG', western: 'FEE' },
+          { lyric: 'Hamaara', sargam: 'RMGRS', western: 'DFEDC' }
+        ],
+        guidance: 'Keep your breath steady on the low ascent (.P.DS) before lifting brightly into Shuddha Ga (RG MGG). Add a gentle, rolling gamak across RMGRS to give "Hamaara" its signature warmth.'
+      },
+      {
+        phraseNumber: 3,
+        lyric: 'Saare Jahan Se Achha, Hindostan Hamaara',
+        sargamNotes: 'ggR SR .N SS .P.DS RG MGG',
+        westernNotes: 'EbEbD CD .B CC .G.AC DE FEE',
+        units: [
+          { lyric: 'Saare', sargam: 'ggR', western: 'EbEbD' },
+          { lyric: 'Jahan', sargam: 'SR', western: 'CD' },
+          { lyric: 'Se', sargam: '.N', western: '.B' },
+          { lyric: 'Achha,', sargam: 'SS', western: 'CC' },
+          { lyric: 'Hindostan', sargam: '.P.DS RG', western: '.G.AC DE' },
+          { lyric: 'Hamaara', sargam: 'MGG', western: 'FEE' }
+        ],
+        guidance: 'Link the opening phrase directly into ".P.DS RG MGG" with one smooth breath pause after "Achha,", keeping Komal Ga (g) distinct from the Shuddha Ga (G) in "Hindostan Hamaara".'
+      },
+      {
+        phraseNumber: 4,
+        lyric: 'Hum BulBulein Hai Iski,',
+        sargamNotes: 'GM PPP G MDP',
+        westernNotes: 'EF GGG E FAG',
+        units: [
+          { lyric: 'Hum', sargam: 'GM', western: 'EF' },
+          { lyric: 'BulBulein', sargam: 'PPP', western: 'GGG' },
+          { lyric: 'Hai', sargam: 'G', western: 'E' },
+          { lyric: 'Iski,', sargam: 'MDP', western: 'FAG' }
+        ],
+        guidance: 'Lift proudly into Shuddha Ga–Ma (GM) and articulate the three Pa notes (PPP) cleanly. Let the short arch up to Madhya Dha (MDP) ring brightly before descending in Line 5.'
+      },
+      {
+        phraseNumber: 5,
+        lyric: 'Ye Gulsita Hamara Hamaara',
+        sargamNotes: 'GM PMg RSS .N S.N.D.P   (use gamak at S.N.D.P)',
+        westernNotes: 'EF GFEb DCC .B C.B.A.G   (use gamak at C.B.A.G)',
+        units: [
+          { lyric: 'Ye', sargam: 'GM', western: 'EF' },
+          { lyric: 'Gulsita', sargam: 'PMg', western: 'GFEb' },
+          { lyric: 'Hamara', sargam: 'RSS', western: 'DCC' },
+          { lyric: 'Hamaara', sargam: '.N S.N.D.P', western: '.B C.B.A.G' }
+        ],
+        guidance: 'Catch the tender Komal Ga (g) inside PMg on "Gulsita", land softly on RSS, and apply a smooth, rounded gamak through the descending Mandra phrase S.N.D.P. Then repeat lines 3, 4 and 5 again.'
+      },
+      {
+        phraseNumber: 6,
+        lyric: 'Saare Jahan Se Achha,',
+        sargamNotes: 'ggR SR .N SS-',
+        westernNotes: 'EbEbD CD .B CC-',
+        units: [
+          { lyric: 'Saare', sargam: 'ggR', western: 'EbEbD' },
+          { lyric: 'Jahan', sargam: 'SR', western: 'CD' },
+          { lyric: 'Se', sargam: '.N', western: '.B' },
+          { lyric: 'Achha,', sargam: 'SS-', western: 'CC-' }
+        ],
+        guidance: 'Return calmly to the opening motif and sustain the final Sa (SS-) warmly with gentle breath support for a dignified, resonant finish.'
+      }
+    ],
+    sargamPhrases: [
+      { phraseNumber: 1, notes: 'ggR SR .N SS', lyric: 'Saare Jahan Se Achha,' },
+      { phraseNumber: 2, notes: '.P.DS RG MGG RMGRS   (use gamak at RMGRS)', lyric: 'Hindostan Hamara Hamaara' },
+      { phraseNumber: 3, notes: 'ggR SR .N SS .P.DS RG MGG', lyric: 'Saare Jahan Se Achha, Hindostan Hamaara' },
+      { phraseNumber: 4, notes: 'GM PPP G MDP', lyric: 'Hum BulBulein Hai Iski,' },
+      { phraseNumber: 5, notes: 'GM PMg RSS .N S.N.D.P   (use gamak at S.N.D.P)', lyric: 'Ye Gulsita Hamara Hamaara' },
+      { phraseNumber: 6, notes: 'ggR SR .N SS-', lyric: 'Saare Jahan Se Achha,' }
+    ],
+    westernPhrases: [
+      { phraseNumber: 1, notes: 'EbEbD CD .B CC', lyric: 'Saare Jahan Se Achha,' },
+      { phraseNumber: 2, notes: '.G.AC DE FEE DFEDC   (use gamak at DFEDC)', lyric: 'Hindostan Hamara Hamaara' },
+      { phraseNumber: 3, notes: 'EbEbD CD .B CC .G.AC DE FEE', lyric: 'Saare Jahan Se Achha, Hindostan Hamaara' },
+      { phraseNumber: 4, notes: 'EF GGG E FAG', lyric: 'Hum BulBulein Hai Iski,' },
+      { phraseNumber: 5, notes: 'EF GFEb DCC .B C.B.A.G   (use gamak at C.B.A.G)', lyric: 'Ye Gulsita Hamara Hamaara' },
+      { phraseNumber: 6, notes: 'EbEbD CD .B CC-', lyric: 'Saare Jahan Se Achha,' }
+    ],
+    phraseGuidance: [
+      { phraseNumber: 1, guidance: 'Play Komal Ga (g) cleanly at half-hole opening, dip gently to .N, and settle on SS.' },
+      { phraseNumber: 2, guidance: 'Anchor Mandra .P.D firmly, brighten into RG MGG, and use a smooth gamak on RMGRS.' },
+      { phraseNumber: 3, guidance: 'Connect the hook smoothly into .P.DS RG MGG, keeping g and G clearly distinct.' },
+      { phraseNumber: 4, guidance: 'Articulate PPP softly yet clearly and lift cleanly to Madhya Dha inside MDP.' },
+      { phraseNumber: 5, guidance: 'Bring out Komal Ga (g) in PMg and roll warmly through the gamak on S.N.D.P before repeating lines 3–5.' },
+      { phraseNumber: 6, guidance: 'Close unhurriedly and hold the sustained final Sa (SS-) with steady breath.' }
+    ],
+    practiceMethod: [
+      'Warm up on your C Middle bansuri with slow long tones on Mandra .P, .D, .N and Madhya S, R, Komal g, Shuddha G, M, P, and D using our Online Tanpura Drone.',
+      'Practice the two-note contrast between Komal Ga (g) in Line 1 ("ggR") and Shuddha Ga (G) in Line 2 ("RG MGG") until both pitches speak cleanly without sliding out of tune.',
+      'Slowly drill the two gamak passages in isolation: RMGRS (Line 2) and the lower-octave descent S.N.D.P (Line 5), keeping every finger motion relaxed and even.',
+      'Connect Lines 3, 4, and 5 as one continuous phrase group, paying close attention to the Komal Ga return in PMg ("Gulsita"), then repeat Lines 3 to 5 again.',
+      'Practice the full melody with our Online Flute Metronome around 76–86 BPM and finish Line 6 with a calm, resonant hold on SS-.'
+    ],
+    commonMistakes: [
+      'Playing Shuddha Ga (G) instead of Komal Ga (g) on "Saare" (ggR) and "Gulsita" (PMg), which alters the iconic patriotic color of the melody',
+      'Overblowing Mandra Pa (.P) and Mandra Dha (.D) in ".P.DS" and "S.N.D.P", causing the lower octave notes to crack upward',
+      'Rushing the gamak turns on RMGRS and S.N.D.P so they sound stiff or uneven instead of fluid and vocal',
+      'Cutting the closing sustained Sa (SS-) short in Line 6 instead of letting it ring steadily with relaxed breath support'
+    ],
+    usefulTools: [
+      { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
+      { name: 'Online Tabla Player', url: '/tools/tabla', viewKey: 'riyaz_studio' },
+      { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
+      { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
+      { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
+      { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' },
+      { name: 'How to Read Bansuri Notation', url: '/learn/how-to-read-bansuri-notation', viewKey: 'how_to_read_bansuri_notation' }
+    ]
   }
 ];
 

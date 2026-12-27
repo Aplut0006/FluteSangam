@@ -425,6 +425,19 @@ export const SONG_MUSICAL_ANALYSIS_DATA: Record<string, SongMusicalAnalysis> = {
     rhythmAndBreathTitle: 'Solemn Tribute Pulse & Unhurried Phrase Breathing',
     rhythmAndBreathArchitecture:
       'Perform Aye Mere Watan Ke Logon at a dignified, reflective tempo around 66–76 BPM. Take calm diaphragm breaths at the end of each line, allow the final repeated Re notes of Line 4 and Line 8 (GRRR) to fade gently with warmth, and honor the repeat of Lines 1 to 4 with subtle dynamic shading on the second pass.'
+  },
+  'saare-jahan-se-achha-flute-notes': {
+    slug: 'saare-jahan-se-achha-flute-notes',
+    heading: 'Komal–Shuddha Ga Contrast, Gamak & Bansuri Guide: Saare Jahan Se Achha',
+    ragaAndScaleTitle: 'Balanced .P to D Range with Expressive Komal Ga (g) and Shuddha Ga (G)',
+    ragaAndScaleContext:
+      'Written by Muhammad Iqbal and set to its timeless melody by Pandit Ravi Shankar, Saare Jahan Se Achha spans comfortably from Mandra Pa (.P) up to Madhya Dha (D) on a C Middle bansuri. Its distinct emotional dignity comes from weaving Komal Ga (g) in the opening "Saare" (ggR) and "Gulsita" (PMg) against bright Shuddha Ga (G) phrases in "Hindostan Hamara" (RG MGG) and "Hum BulBulein" (GM PPP).',
+    ornamentationTitle: 'Graceful Gamak on RMGRS & Lower-Octave S.N.D.P',
+    ornamentationAndArticulation:
+      'Both signature ornaments in this arrangement occur on descending "Hamaara" cadences: RMGRS in Line 2 and the deep Mandra descent S.N.D.P in Line 5. Practice each with rounded, relaxed finger lifts and connected breath rather than sharp tonguing so the gamak feels vocal and stately. Keep your embouchure soft on every Mandra .P, .D, and .N note so low transitions speak warmly without jumping up an octave.',
+    rhythmAndBreathTitle: 'Stately Patriotic Pulse & Smooth Repeat Flow',
+    rhythmAndBreathArchitecture:
+      'Play Saare Jahan Se Achha at a proud, graceful tempo of 76–88 BPM. Use calm breaths between Lines 1–2 and before ".P.DS" in Line 3, give the repeated Pa notes (PPP) in Line 4 gentle crispness, repeat Lines 3–5 smoothly as one musical arc, and hold the closing SS- in Line 6 with steady diaphragm support.'
   }
 };
 

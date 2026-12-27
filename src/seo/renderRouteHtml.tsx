@@ -93,6 +93,7 @@ import { KrishnaThemeOmgNotationView } from '../components/KrishnaThemeOmgNotati
 import { KesariyaNotationView } from '../components/KesariyaNotationView';
 import { JeeneLagaHoonNotationView } from '../components/JeeneLagaHoonNotationView';
 import { AyeMereWatanKeLogonNotationView } from '../components/AyeMereWatanKeLogonNotationView';
+import { SaareJahanSeAchhaNotationView } from '../components/SaareJahanSeAchhaNotationView';
 import { AlankarsStoreView } from '../components/AlankarsStoreView';
 import { CommunityFeedView } from '../components/CommunityFeedView';
 import PostDetailView from '../components/PostDetailView';
@@ -4048,6 +4049,71 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
             },
             'datePublished': '2026-12-25T00:00:00Z',
             'dateModified': '2026-12-25T00:00:00Z'
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/notations/saare-jahan-se-achha-flute-notes') {
+    const title = 'Saare Jahan Se Achha Flute Notes | Sargam & Western';
+    const description = 'Learn Saare Jahan Se Achha flute notes with Sargam and Western notation. Play this iconic patriotic melody with octave markings and practical flute and bansuri playing tips.';
+    const canonicalUrl = `${DOMAIN}/notations/saare-jahan-se-achha-flute-notes`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: SaareJahanSeAchhaNotationView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Song Notation',
+                'item': `${DOMAIN}/notations`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': 'Saare Jahan Se Achha Flute Notes',
+                'item': canonicalUrl
+              }
+            ]
+          },
+          {
+            '@type': 'Article',
+            '@id': `${canonicalUrl}#article`,
+            'headline': 'Saare Jahan Se Achha Flute Notes – Sargam & Western Notation',
+            'description': description,
+            'mainEntityOfPage': canonicalUrl,
+            'author': {
+              '@type': 'Person',
+              'name': 'Aplut',
+              'url': `${DOMAIN}/founder`
+            },
+            'publisher': {
+              '@type': 'Organization',
+              'name': 'FluteSangam',
+              'url': DOMAIN,
+              'logo': {
+                '@type': 'ImageObject',
+                'url': `${DOMAIN}/flutesangam_logo.png`
+              }
+            },
+            'datePublished': '2026-12-27T00:00:00Z',
+            'dateModified': '2026-12-27T00:00:00Z'
           }
         ]
       }
