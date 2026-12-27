@@ -383,79 +383,78 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
   ];
 
   const komalTeevraSwaras = [
-    { label: 're (Komal)', id: 're-komal' },
-    { label: 'ga (Komal)', id: 'ga-komal' },
-    { label: "Ma' (Teevra)", id: 'ma-teevra' },
-    { label: 'dha (Komal)', id: 'dha-komal' },
-    { label: 'ni (Komal)', id: 'ni-komal' },
+    { label: 're (Komal)', short: 're', tag: 'Komal', id: 're-komal' },
+    { label: 'ga (Komal)', short: 'ga', tag: 'Komal', id: 'ga-komal' },
+    { label: "Ma' (Teevra)", short: "Ma'", tag: 'Teevra', id: 'ma-teevra' },
+    { label: 'dha (Komal)', short: 'dha', tag: 'Komal', id: 'dha-komal' },
+    { label: 'ni (Komal)', short: 'ni', tag: 'Komal', id: 'ni-komal' },
   ];
 
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-6" itemScope itemType="https://schema.org/LearningResource">
+    <div className="w-full max-w-6xl mx-auto space-y-3 sm:space-y-6" itemScope itemType="https://schema.org/LearningResource">
       {/* Top Header & Breadcrumb */}
-      <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-xs border border-bamboo-100 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 md:p-8 shadow-xs border border-bamboo-100 relative overflow-hidden">
+        <div className="hidden sm:block absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
 
-        <div className="relative z-10 space-y-3 sm:space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="relative z-10 space-y-2 sm:space-y-4">
+          <div className="flex items-center justify-between gap-2">
             <button
               onClick={() => onViewChange?.('learn_basics')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-bamboo-700 hover:text-bamboo-900 bg-bamboo-50 hover:bg-bamboo-100 px-3 py-1.5 rounded-xl transition cursor-pointer border border-bamboo-200/50"
+              className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-bamboo-700 hover:text-bamboo-900 bg-bamboo-50 hover:bg-bamboo-100 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl transition cursor-pointer border border-bamboo-200/50"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to The Basics</span>
+              <ArrowLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <span className="sm:hidden">Basics</span>
+              <span className="hidden sm:inline">Back to The Basics</span>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 font-extrabold text-[10px] sm:text-[11px] px-2.5 py-1 rounded-full uppercase tracking-wider">
-              <CircleDot className="w-3.5 h-3.5 text-amber-700" />
+            <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 font-extrabold text-[9px] sm:text-[11px] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider">
+              <CircleDot className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-700" />
               Interactive Chart
             </span>
           </div>
 
           <div>
-            <h1 className="text-xl sm:text-3xl md:text-4xl font-bold font-display text-bamboo-950 tracking-tight" itemProp="headline">
+            <h1 className="text-lg sm:text-3xl md:text-4xl font-bold font-display text-bamboo-950 tracking-tight leading-snug" itemProp="headline">
               Interactive Bansuri Fingering Chart
             </h1>
-            <p className="text-xs sm:text-sm text-gray-600 mt-1 font-medium max-w-2xl leading-relaxed">
-              Choose your Flute Scale and tap any note (Sa, Re, Ga, Ma, Pa, Dha, Ni) to see the exact Hindustani finger hole closures and listen to the real bamboo sound tone.
+            <p className="text-[11px] sm:text-sm text-gray-600 mt-0.5 sm:mt-1 font-medium max-w-2xl leading-snug sm:leading-relaxed">
+              <span className="sm:hidden">Pick your flute scale and tap any swara to view fingerings and hear the tone.</span>
+              <span className="hidden sm:inline">Choose your Flute Scale and tap any note (Sa, Re, Ga, Ma, Pa, Dha, Ni) to see the exact Hindustani finger hole closures and listen to the real bamboo sound tone.</span>
             </p>
           </div>
         </div>
       </div>
 
-      <AlankarsPdfPromoCard
-        onViewChange={onViewChange}
-        contextLabel="100 Alankars PDF"
-        compact
-      />
-
       {/* 1. STEP 1: Select Flute Scale */}
-      <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xs border border-bamboo-100 space-y-3 sm:space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-bamboo-100 pb-3">
-          <div className="flex items-center gap-2">
-            <Radio className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" />
-            <h2 className="text-base sm:text-lg font-bold text-bamboo-900">1. Select Your Flute Scale (Key)</h2>
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 shadow-xs border border-bamboo-100 space-y-2 sm:space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-bamboo-100 pb-2 sm:pb-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Radio className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-amber-600 shrink-0" />
+            <h2 className="text-sm sm:text-lg font-bold text-bamboo-900">
+              <span className="sm:hidden">1. Flute Scale</span>
+              <span className="hidden sm:inline">1. Select Your Flute Scale (Key)</span>
+            </h2>
           </div>
-          <span className="text-[11px] sm:text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/60 self-start sm:self-auto">
-            Selected Scale: <strong>{currentScale.name}</strong> ({currentScale.freq.toFixed(1)} Hz Sa)
+          <span className="text-[10px] sm:text-xs font-bold text-emerald-800 bg-emerald-50 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg border border-emerald-200/60">
+            <strong>{currentScale.name}</strong> ({currentScale.freq.toFixed(0)} Hz)
           </span>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1.5 sm:gap-2">
+        <div className="grid grid-cols-6 gap-1 sm:gap-2">
           {FLUTE_SCALES.map((sc) => {
             const isSelected = selectedScale === sc.key;
             return (
               <button
                 key={sc.key}
                 onClick={() => setSelectedScale(sc.key)}
-                className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl text-center transition flex flex-col items-center justify-center cursor-pointer border ${
+                className={`py-2 px-0.5 sm:p-3 rounded-lg sm:rounded-2xl text-center transition flex flex-col items-center justify-center cursor-pointer border ${
                   isSelected
                     ? 'bg-bamboo-800 text-white border-bamboo-900 shadow-xs ring-2 ring-amber-400'
                     : 'bg-bamboo-50/50 hover:bg-amber-50 text-gray-800 border-bamboo-100/80 hover:border-amber-300'
                 }`}
               >
-                <span className="text-xs sm:text-sm font-extrabold">{sc.key}</span>
-                <span className={`text-[9px] sm:text-[10px] mt-0.5 ${isSelected ? 'text-amber-200' : 'text-gray-500'}`}>
+                <span className="text-xs sm:text-sm font-extrabold leading-none">{sc.key}</span>
+                <span className={`hidden sm:block text-[10px] mt-0.5 ${isSelected ? 'text-amber-200' : 'text-gray-500'}`}>
                   {sc.tag}
                 </span>
               </button>
@@ -465,29 +464,31 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
       </div>
 
       {/* 2. STEP 2: Select Swara Note */}
-      <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xs border border-bamboo-100 space-y-3 sm:space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-bamboo-100 pb-3">
-          <div className="flex items-center gap-2">
-            <Music className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" />
-            <h2 className="text-base sm:text-lg font-bold text-bamboo-900">2. Choose Note (Swara)</h2>
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 shadow-xs border border-bamboo-100 space-y-2 sm:space-y-4">
+        <div className="flex items-center justify-between gap-2 border-b border-bamboo-100 pb-2 sm:pb-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Music className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-amber-600 shrink-0" />
+            <h2 className="text-sm sm:text-lg font-bold text-bamboo-900">
+              <span className="sm:hidden">2. Choose Note</span>
+              <span className="hidden sm:inline">2. Choose Note (Swara)</span>
+            </h2>
           </div>
-          <div className="flex items-center gap-2 text-xs">
-            <label className="flex items-center gap-1.5 cursor-pointer text-gray-600 font-medium select-none text-[11px] sm:text-xs">
-              <input
-                type="checkbox"
-                checked={autoPlayOnSelect}
-                onChange={(e) => setAutoPlayOnSelect(e.target.checked)}
-                className="w-3.5 h-3.5 sm:w-4 sm:h-4 accent-amber-600 rounded cursor-pointer"
-              />
-              <span>Auto-play sound on tap</span>
-            </label>
-          </div>
+          <label className="flex items-center gap-1.5 cursor-pointer text-gray-600 font-medium select-none text-[10px] sm:text-xs shrink-0">
+            <input
+              type="checkbox"
+              checked={autoPlayOnSelect}
+              onChange={(e) => setAutoPlayOnSelect(e.target.checked)}
+              className="w-3.5 h-3.5 sm:w-4 sm:h-4 accent-amber-600 rounded cursor-pointer"
+            />
+            <span className="sm:hidden">Auto-play</span>
+            <span className="hidden sm:inline">Auto-play sound on tap</span>
+          </label>
         </div>
 
         {/* Primary 7 Shuddha Swaras */}
         <div>
-          <span className="text-[10px] sm:text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-2">
-            Primary Shuddha Swaras (Pure Notes)
+          <span className="text-[9px] sm:text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-1 sm:mb-2">
+            Shuddha Swaras (Pure)
           </span>
           <div className="grid grid-cols-7 gap-1 sm:gap-2">
             {primarySwaras.map((s) => {
@@ -496,14 +497,14 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
                 <button
                   key={s.id}
                   onClick={() => setSelectedSwaraId(s.id)}
-                  className={`py-2.5 px-0.5 sm:px-3 rounded-xl sm:rounded-2xl text-center transition flex flex-col items-center justify-center cursor-pointer border ${
+                  className={`py-2 px-0.5 sm:py-2.5 sm:px-3 rounded-lg sm:rounded-2xl text-center transition flex flex-col items-center justify-center cursor-pointer border ${
                     isSelected
-                      ? 'bg-amber-500 text-white font-extrabold border-amber-600 shadow-md ring-2 ring-amber-300 scale-102 sm:scale-105'
+                      ? 'bg-amber-500 text-white font-extrabold border-amber-600 shadow-sm ring-2 ring-amber-300'
                       : 'bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-950 font-bold border-emerald-200/80'
                   }`}
                 >
-                  <span className="text-sm sm:text-xl font-display font-bold leading-tight">{s.label}</span>
-                  <span className={`text-[8px] sm:text-[9px] uppercase tracking-tighter mt-0.5 hidden xs:inline ${isSelected ? 'text-amber-100' : 'text-emerald-700'}`}>
+                  <span className="text-xs sm:text-xl font-display font-bold leading-tight">{s.label}</span>
+                  <span className={`hidden sm:inline text-[9px] uppercase tracking-tighter mt-0.5 ${isSelected ? 'text-amber-100' : 'text-emerald-700'}`}>
                     Shuddha
                   </span>
                 </button>
@@ -513,24 +514,26 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
         </div>
 
         {/* Komal & Teevra Swaras */}
-        <div className="pt-1">
-          <span className="text-[10px] sm:text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-2">
-            Komal &amp; Teevra Swaras (Flat &amp; Sharp Notes)
+        <div>
+          <span className="text-[9px] sm:text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-1 sm:mb-2">
+            Komal &amp; Teevra (Flat / Sharp)
           </span>
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-5 sm:flex sm:flex-wrap gap-1 sm:gap-2">
             {komalTeevraSwaras.map((s) => {
               const isSelected = selectedSwaraId === s.id;
               return (
                 <button
                   key={s.id}
                   onClick={() => setSelectedSwaraId(s.id)}
-                  className={`px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition cursor-pointer border text-center ${
+                  className={`px-1 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition cursor-pointer border flex flex-col sm:flex-row items-center justify-center text-center leading-tight ${
                     isSelected
                       ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                       : 'bg-gray-50 hover:bg-amber-50 text-gray-700 border-gray-200 hover:border-amber-300'
                   }`}
                 >
-                  {s.label}
+                  <span className="sm:hidden">{s.short}</span>
+                  <span className={`sm:hidden text-[8px] font-medium ${isSelected ? 'text-amber-100' : 'text-gray-500'}`}>{s.tag}</span>
+                  <span className="hidden sm:inline">{s.label}</span>
                 </button>
               );
             })}
@@ -539,22 +542,23 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
       </div>
 
       {/* 3. VISUAL BANSURI FLUTE & FINGERING DISPLAY */}
-      <div className="bg-gradient-to-br from-amber-950 via-bamboo-950 to-stone-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 text-white shadow-xl space-y-4 sm:space-y-6 border border-amber-800/40 relative overflow-hidden">
+      <div className="bg-gradient-to-br from-amber-950 via-bamboo-950 to-stone-900 rounded-2xl sm:rounded-3xl p-3 sm:p-6 md:p-8 text-white shadow-xl space-y-2.5 sm:space-y-6 border border-amber-800/40 relative overflow-hidden">
         {/* Subtle bamboo grain background glow */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(245,158,11,0.1),transparent)] pointer-events-none"></div>
 
-        <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-amber-800/50 pb-4">
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-xl sm:text-3xl font-display font-bold text-amber-300">
+        <div className="relative z-10 flex items-center justify-between gap-2 border-b border-amber-800/50 pb-2.5 sm:pb-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <h3 className="text-base sm:text-3xl font-display font-bold text-amber-300 truncate">
                 {currentSwara.fullName}
               </h3>
-              <span className="text-[10px] sm:text-xs bg-amber-400/20 text-amber-200 border border-amber-400/30 px-2.5 py-0.5 rounded-md font-semibold">
+              <span className="hidden sm:inline text-xs bg-amber-400/20 text-amber-200 border border-amber-400/30 px-2.5 py-0.5 rounded-md font-semibold">
                 {currentSwara.westernInterval}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-amber-100/80 mt-1 font-medium">
-              Flute Key: <strong className="text-white">{currentScale.name}</strong> • Pitch: <strong className="text-amber-300">{calculatedFrequency.toFixed(1)} Hz</strong>
+            <p className="text-[11px] sm:text-sm text-amber-100/80 mt-0.5 font-medium truncate">
+              <strong className="text-white">{currentScale.name}</strong> • <strong className="text-amber-300">{calculatedFrequency.toFixed(1)} Hz</strong>
+              <span className="sm:hidden text-amber-200/70"> • {currentSwara.westernInterval}</span>
             </p>
           </div>
 
@@ -562,32 +566,33 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
           <button
             onClick={handlePlaySound}
             disabled={isPlayingSound}
-            className={`w-full sm:w-auto px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg cursor-pointer shrink-0 ${
+            className={`px-3 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-2xl font-extrabold text-[11px] sm:text-sm transition flex items-center justify-center gap-1.5 shadow-lg cursor-pointer shrink-0 ${
               isPlayingSound
-                ? 'bg-amber-400 text-bamboo-950 scale-98 ring-4 ring-amber-300/50'
+                ? 'bg-amber-400 text-bamboo-950 scale-98 ring-2 sm:ring-4 ring-amber-300/50'
                 : 'bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-bamboo-950 hover:shadow-amber-500/20'
             }`}
           >
-            <Volume2 className={`w-4 h-4 sm:w-5 sm:h-5 ${isPlayingSound ? 'animate-bounce' : ''}`} />
-            <span>{isPlayingSound ? 'Playing Note...' : 'Play Flute Tone 🔊'}</span>
+            <Volume2 className={`w-3.5 h-3.5 sm:w-5 sm:h-5 ${isPlayingSound ? 'animate-bounce' : ''}`} />
+            <span className="sm:hidden">{isPlayingSound ? 'Playing' : 'Play'}</span>
+            <span className="hidden sm:inline">{isPlayingSound ? 'Playing Note...' : 'Play Flute Tone 🔊'}</span>
           </button>
         </div>
 
         {/* VISUAL BANSURI FLUTE GRAPHIC */}
-        <div className="relative z-10 py-4 sm:py-6 bg-stone-950/90 backdrop-blur-md rounded-2xl p-3 sm:p-6 border border-amber-500/30 shadow-2xl overflow-hidden">
+        <div className="relative z-10 bg-stone-950/90 backdrop-blur-md rounded-xl sm:rounded-2xl p-2 sm:p-6 border border-amber-500/30 shadow-2xl overflow-hidden">
           
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-amber-300 font-bold bg-amber-950/90 px-2.5 py-1 rounded-full border border-amber-700/60 shadow-xs">
-              Handcrafted Bamboo Bansuri (6-Hole Hindustani)
+          <div className="flex items-center justify-between gap-2 mb-1 sm:mb-4">
+            <span className="text-[9px] sm:text-[11px] uppercase tracking-wider text-amber-300 font-bold bg-amber-950/90 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-amber-700/60 shadow-xs">
+              6-Hole Hindustani Bansuri
             </span>
-            <span className="text-[10px] text-amber-400/80 font-medium sm:hidden">
-              Swipe left/right to view full flute →
+            <span className="text-[9px] sm:hidden text-amber-200/70 font-medium">
+              ● Closed  ◐ Half  ○ Open
             </span>
           </div>
 
-          {/* REALISTIC SVG BANSURI FLUTE CONTAINER */}
-          <div className="relative w-full overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-amber-700">
-            <svg viewBox="0 0 850 160" className="w-full h-auto min-w-[580px] sm:min-w-0 drop-shadow-2xl select-none">
+          {/* REALISTIC SVG BANSURI FLUTE CONTAINER (fits smartphone width without horizontal scroll) */}
+          <div className="relative w-full">
+            <svg viewBox="25 8 800 138" className="w-full h-auto drop-shadow-2xl select-none">
               <defs>
                 {/* Bamboo Tube Cylinder Radial/Linear Gradients */}
                 <linearGradient id="bambooBody" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -685,33 +690,33 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
                       <animate attributeName="opacity" values="0.9;0;0.9" dur="0.8s" repeatCount="indefinite" />
                     </circle>
                   )}
-                  <text x="135" y="125" textAnchor="middle" fill="#fde047" fontSize="10" fontWeight="bold">Blow Hole</text>
+                  <text x="135" y="128" textAnchor="middle" fill="#fde047" fontSize="13" fontWeight="bold">Blow Hole</text>
                 </g>
 
                 {/* 6 FINGER TONE HOLES & FINGER PADS */}
                 {currentSwara.holes.map((holeState, idx) => {
                   const holeX = idx < 3 ? 240 + idx * 60 : 480 + (idx - 3) * 70;
                   const holeNum = idx + 1;
-                  const fingerName = idx === 0 ? 'L-Index' : idx === 1 ? 'L-Middle' : idx === 2 ? 'L-Ring' : idx === 3 ? 'R-Index' : idx === 4 ? 'R-Middle' : 'R-Ring';
+                  const fingerName = idx === 0 ? 'L-Index' : idx === 1 ? 'L-Mid' : idx === 2 ? 'L-Ring' : idx === 3 ? 'R-Index' : idx === 4 ? 'R-Mid' : 'R-Ring';
 
                   return (
                     <g key={idx}>
-                      <text x={holeX} y="25" textAnchor="middle" fill="#fef3c7" fontSize="11" fontWeight="bold">
+                      <text x={holeX} y="26" textAnchor="middle" fill="#fef3c7" fontSize="13" fontWeight="bold">
                         {fingerName}
                       </text>
-                      <text x={holeX} y="38" textAnchor="middle" fill="#fbbf24" fontSize="9" opacity="0.8">
+                      <text x={holeX} y="41" textAnchor="middle" fill="#fbbf24" fontSize="11" opacity="0.9">
                         #{holeNum}
                       </text>
 
-                      <circle cx={holeX} cy="80" r="14" fill="#451a03" />
-                      <circle cx={holeX} cy="80" r="11" fill="url(#burnedHole)" stroke="#27272a" strokeWidth="1" />
+                      <circle cx={holeX} cy="80" r="15" fill="#451a03" />
+                      <circle cx={holeX} cy="80" r="12" fill="url(#burnedHole)" stroke="#27272a" strokeWidth="1" />
 
                       {/* HOLE STATE OVERLAYS */}
                       {holeState === 1 && (
                         <g>
-                          <circle cx={holeX} cy="80" r="13" fill="url(#fingerPad)" stroke="#fde047" strokeWidth="2.5" />
+                          <circle cx={holeX} cy="80" r="14" fill="url(#fingerPad)" stroke="#fde047" strokeWidth="2.5" />
                           <circle cx={holeX} cy="80" r="6" fill="#fef3c7" opacity="0.4" />
-                          <text x={holeX} y="84" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="900">
+                          <text x={holeX} y="85" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="900">
                             ✓
                           </text>
                         </g>
@@ -719,8 +724,8 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
 
                       {holeState === 0.5 && (
                         <g>
-                          <path d={`M ${holeX} ${80 - 13} A 13 13 0 0 1 ${holeX} ${80 + 13} Z`} fill="url(#fingerPad)" stroke="#fde047" strokeWidth="2" />
-                          <text x={holeX - 2} y="84" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="900">
+                          <path d={`M ${holeX} ${80 - 14} A 14 14 0 0 1 ${holeX} ${80 + 14} Z`} fill="url(#fingerPad)" stroke="#fde047" strokeWidth="2" />
+                          <text x={holeX - 2} y="85" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="900">
                             ½
                           </text>
                         </g>
@@ -728,24 +733,24 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
 
                       {holeState === 0 && (
                         <g>
-                          <circle cx={holeX} cy="80" r="12" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeDasharray="3,2" opacity="0.5" />
-                          <text x={holeX} y="83" textAnchor="middle" fill="#fbbf24" fontSize="9" opacity="0.6">
+                          <circle cx={holeX} cy="80" r="13" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeDasharray="3,2" opacity="0.65" />
+                          <text x={holeX} y="84" textAnchor="middle" fill="#fbbf24" fontSize="11" opacity="0.8">
                             ○
                           </text>
                         </g>
                       )}
 
                       <rect 
-                        x={holeX - 22} 
+                        x={holeX - 26} 
                         y="112" 
-                        width="44" 
-                        height="18" 
+                        width="52" 
+                        height="20" 
                         rx="5" 
                         fill={holeState === 1 ? "#065f46" : holeState === 0.5 ? "#92400e" : "#18181b"} 
                         stroke={holeState === 1 ? "#34d399" : holeState === 0.5 ? "#f59e0b" : "#52525b"}
                         strokeWidth="1"
                       />
-                      <text x={holeX} y="124" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="bold">
+                      <text x={holeX} y="126" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">
                         {holeState === 1 ? "CLOSED" : holeState === 0.5 ? "HALF" : "OPEN"}
                       </text>
                     </g>
@@ -756,20 +761,21 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
           </div>
 
           {/* SMARTPHONE 6-HOLE QUICK SUMMARY GRID */}
-          <div className="mt-4 pt-3 border-t border-amber-900/50">
-            <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block mb-2 text-center sm:text-left">
-              Finger Position Breakdown ({currentSwara.swara})
+          <div className="mt-2 sm:mt-4 pt-2 sm:pt-3 border-t border-amber-900/50">
+            <span className="text-[9px] sm:text-[10px] font-bold text-amber-400 uppercase tracking-wider block mb-1.5 sm:mb-2 text-center sm:text-left">
+              Finger Positions ({currentSwara.swara})
             </span>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <div className="grid grid-cols-6 gap-1 sm:gap-2">
               {currentSwara.holes.map((state, idx) => {
                 const holeNum = idx + 1;
                 const fingerLabel = idx === 0 ? 'L-Index' : idx === 1 ? 'L-Middle' : idx === 2 ? 'L-Ring' : idx === 3 ? 'R-Index' : idx === 4 ? 'R-Middle' : 'R-Ring';
+                const shortFinger = idx === 0 ? 'L-Idx' : idx === 1 ? 'L-Mid' : idx === 2 ? 'L-Rng' : idx === 3 ? 'R-Idx' : idx === 4 ? 'R-Mid' : 'R-Rng';
                 const handName = idx < 3 ? 'Left' : 'Right';
 
                 return (
                   <div 
                     key={idx}
-                    className={`p-2 rounded-xl border flex flex-col items-center justify-center text-center ${
+                    className={`p-1 sm:p-2 rounded-lg sm:rounded-xl border flex flex-col items-center justify-center text-center ${
                       state === 1
                         ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-200'
                         : state === 0.5
@@ -777,16 +783,23 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
                         : 'bg-stone-900/80 border-stone-700/60 text-stone-300'
                     }`}
                   >
-                    <span className="text-[9px] text-amber-400/80 font-bold uppercase">{handName} #{holeNum}</span>
-                    <span className="text-[11px] font-extrabold my-0.5">{fingerLabel}</span>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mt-0.5 ${
+                    <span className="text-[8px] sm:text-[9px] text-amber-400/80 font-bold uppercase leading-tight">
+                      <span className="sm:hidden">#{holeNum}</span>
+                      <span className="hidden sm:inline">{handName} #{holeNum}</span>
+                    </span>
+                    <span className="text-[9px] sm:text-[11px] font-extrabold my-0.5 leading-tight">
+                      <span className="sm:hidden">{shortFinger}</span>
+                      <span className="hidden sm:inline">{fingerLabel}</span>
+                    </span>
+                    <span className={`text-[9px] font-bold px-1 sm:px-1.5 py-0.5 rounded uppercase mt-0.5 leading-none ${
                       state === 1 
                         ? 'bg-emerald-800/80 text-emerald-100' 
                         : state === 0.5 
                         ? 'bg-amber-800/80 text-amber-100' 
                         : 'bg-stone-800 text-stone-400'
                     }`}>
-                      {state === 1 ? '● Closed' : state === 0.5 ? '◐ Half' : '○ Open'}
+                      <span className="sm:hidden">{state === 1 ? '●' : state === 0.5 ? '◐' : '○'}</span>
+                      <span className="hidden sm:inline">{state === 1 ? '● Closed' : state === 0.5 ? '◐ Half' : '○ Open'}</span>
                     </span>
                   </div>
                 );
@@ -795,24 +808,24 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
           </div>
 
           {/* Hands Legend Guides */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto pt-3 text-xs">
-            <div className="bg-amber-950/70 border border-amber-700/50 rounded-xl p-3 flex items-start gap-2.5">
-              <div className="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center font-bold text-xs shrink-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-3 max-w-2xl mx-auto pt-2 sm:pt-3 text-xs">
+            <div className="bg-amber-950/70 border border-amber-700/50 rounded-lg sm:rounded-xl p-2 sm:p-3 flex items-start gap-2">
+              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0">
                 L
               </div>
               <div>
-                <span className="font-bold text-amber-300 block text-xs">Left Hand (Top 3 Holes)</span>
-                <span className="text-[11px] text-amber-100/80 leading-snug block mt-0.5">{currentSwara.leftHandGuide}</span>
+                <span className="font-bold text-amber-300 block text-[11px] sm:text-xs">Left Hand (Top 3)</span>
+                <span className="text-[10px] sm:text-[11px] text-amber-100/80 leading-snug block mt-0.5">{currentSwara.leftHandGuide}</span>
               </div>
             </div>
 
-            <div className="bg-amber-950/70 border border-amber-700/50 rounded-xl p-3 flex items-start gap-2.5">
-              <div className="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="bg-amber-950/70 border border-amber-700/50 rounded-lg sm:rounded-xl p-2 sm:p-3 flex items-start gap-2">
+              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0">
                 R
               </div>
               <div>
-                <span className="font-bold text-amber-300 block text-xs">Right Hand (Bottom 3 Holes)</span>
-                <span className="text-[11px] text-amber-100/80 leading-snug block mt-0.5">{currentSwara.rightHandGuide}</span>
+                <span className="font-bold text-amber-300 block text-[11px] sm:text-xs">Right Hand (Bottom 3)</span>
+                <span className="text-[10px] sm:text-[11px] text-amber-100/80 leading-snug block mt-0.5">{currentSwara.rightHandGuide}</span>
               </div>
             </div>
           </div>
@@ -820,23 +833,23 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
         </div>
 
         {/* Note Explanation & Pro Tip */}
-        <div className="grid md:grid-cols-2 gap-3 sm:gap-4 relative z-10 pt-1">
-          <div className="bg-amber-900/30 border border-amber-700/50 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 space-y-1">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-              <Info className="w-4 h-4 text-amber-400" />
+        <div className="grid md:grid-cols-2 gap-2 sm:gap-4 relative z-10">
+          <div className="bg-amber-900/30 border border-amber-700/50 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 space-y-0.5 sm:space-y-1">
+            <h4 className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
               Fingering Description
             </h4>
-            <p className="text-xs text-amber-100/90 leading-relaxed font-medium">
+            <p className="text-[11px] sm:text-xs text-amber-100/90 leading-snug sm:leading-relaxed font-medium">
               {currentSwara.description}
             </p>
           </div>
 
-          <div className="bg-amber-900/30 border border-amber-700/50 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 space-y-1">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-              <Wind className="w-4 h-4 text-amber-400" />
+          <div className="bg-amber-900/30 border border-amber-700/50 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 space-y-0.5 sm:space-y-1">
+            <h4 className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <Wind className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />
               Riyaz Practice Tip
             </h4>
-            <p className="text-xs text-amber-100/90 leading-relaxed font-medium">
+            <p className="text-[11px] sm:text-xs text-amber-100/90 leading-snug sm:leading-relaxed font-medium">
               {currentSwara.tip}
             </p>
           </div>
@@ -845,24 +858,27 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
       </div>
 
       {/* 4. QUICK REFERENCE SUMMARY TABLE */}
-      <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xs border border-bamboo-100 space-y-3 sm:space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-bamboo-100 pb-3">
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-bamboo-700" />
-            <h3 className="text-base sm:text-lg font-bold text-bamboo-900">Shuddha Swara Quick Reference Summary</h3>
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 shadow-xs border border-bamboo-100 space-y-2.5 sm:space-y-4">
+        <div className="flex items-center justify-between gap-2 border-b border-bamboo-100 pb-2 sm:pb-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <BookOpen className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-bamboo-700 shrink-0" />
+            <h3 className="text-sm sm:text-lg font-bold text-bamboo-900">
+              <span className="sm:hidden">Swara Reference</span>
+              <span className="hidden sm:inline">Shuddha Swara Quick Reference Summary</span>
+            </h3>
           </div>
-          <span className="text-[11px] sm:text-xs text-gray-500 font-medium">6-Hole Hindustani Convention</span>
+          <span className="text-[10px] sm:text-xs text-gray-500 font-medium shrink-0">6-Hole</span>
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-bamboo-100">
-          <table className="w-full text-left text-xs min-w-[500px]">
+          <table className="w-full text-left text-xs">
             <thead>
               <tr className="bg-bamboo-50 text-bamboo-950 font-bold border-b border-bamboo-100">
-                <th className="p-2.5 sm:p-3">Swara</th>
-                <th className="p-2.5 sm:p-3">Full Name</th>
-                <th className="p-2.5 sm:p-3">Interval</th>
-                <th className="p-2.5 sm:p-3">Holes (Top to Bottom)</th>
-                <th className="p-2.5 sm:p-3 text-center">Action</th>
+                <th className="p-2 sm:p-3">Swara</th>
+                <th className="hidden sm:table-cell p-2 sm:p-3">Full Name</th>
+                <th className="hidden md:table-cell p-2 sm:p-3">Interval</th>
+                <th className="p-2 sm:p-3">Holes <span className="hidden sm:inline">(Top to Bottom)</span></th>
+                <th className="p-2 sm:p-3 text-center">Play</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 text-gray-700">
@@ -877,27 +893,31 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
                     className={`hover:bg-amber-50/50 transition cursor-pointer ${isCurrent ? 'bg-amber-100/60 font-semibold' : ''}`}
                     onClick={() => setSelectedSwaraId(p.id)}
                   >
-                    <td className="p-2.5 sm:p-3 font-extrabold text-bamboo-900 text-xs sm:text-sm">{sData.swara}</td>
-                    <td className="p-2.5 sm:p-3 font-medium text-xs">{sData.fullName}</td>
-                    <td className="p-2.5 sm:p-3 text-gray-500 text-[11px]">{sData.westernInterval}</td>
-                    <td className="p-2.5 sm:p-3 font-mono text-xs">
+                    <td className="p-2 sm:p-3 font-extrabold text-bamboo-900 text-xs sm:text-sm whitespace-nowrap">
+                      {sData.swara}
+                      <span className="block sm:hidden text-[9px] font-normal text-gray-500 leading-tight">{sData.westernInterval}</span>
+                    </td>
+                    <td className="hidden sm:table-cell p-2 sm:p-3 font-medium text-xs">{sData.fullName}</td>
+                    <td className="hidden md:table-cell p-2 sm:p-3 text-gray-500 text-[11px]">{sData.westernInterval}</td>
+                    <td className="p-2 sm:p-3 font-mono text-sm sm:text-xs whitespace-nowrap">
                       {sData.holes.map((h, i) => (
                         <span key={i} className={`mr-1 ${h === 1 ? 'text-amber-800 font-bold' : h === 0.5 ? 'text-amber-600 font-bold' : 'text-gray-300'}`}>
                           {h === 1 ? '●' : h === 0.5 ? '◐' : '○'}
                         </span>
                       ))}
                     </td>
-                    <td className="p-2.5 sm:p-3 text-center">
+                    <td className="p-2 sm:p-3 text-center">
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedSwaraId(p.id);
                           handlePlaySound();
                         }}
-                        className="px-2 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-[10px] transition cursor-pointer inline-flex items-center gap-1 shadow-2xs"
+                        aria-label={`Play ${sData.swara}`}
+                        className="px-2 sm:px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-[10px] transition cursor-pointer inline-flex items-center gap-1 shadow-2xs"
                       >
                         <Volume2 className="w-3 h-3" />
-                        <span>Play</span>
+                        <span className="hidden sm:inline">Play</span>
                       </button>
                     </td>
                   </tr>
@@ -908,29 +928,36 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
         </div>
       </div>
 
+      {/* Promo Card relocated below the interactive chart & table so smartphone users see the tool first */}
+      <AlankarsPdfPromoCard
+        onViewChange={onViewChange}
+        contextLabel="100 Alankars PDF"
+        compact
+      />
+
       {/* COMPREHENSIVE GUIDE TO BANSURI FINGERINGS & SWARA MECHANICS */}
-      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-bamboo-200/80 shadow-xs space-y-8 text-gray-700">
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-bamboo-200/80 shadow-xs space-y-5 sm:space-y-8 text-gray-700">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/70 px-3 py-1 rounded-full border border-amber-200">
+          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/70 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-amber-200">
             Performance Anatomy &amp; Hand Mechanics
           </span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-bamboo-950 mt-3 mb-3">
+          <h2 className="text-lg sm:text-3xl font-display font-bold text-bamboo-950 mt-2.5 sm:mt-3 mb-2 sm:mb-3 leading-snug">
             How to Read Bansuri Fingerings, Half-Hole Techniques &amp; Saptak Octaves
           </h2>
-          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+          <p className="text-xs sm:text-base text-gray-600 leading-relaxed">
             Unlike Western orchestral woodwinds that rely on metal key pads, rods, and leverage springs, the Indian bansuri is an ancient pure-wood instrument where sound depends entirely on the tactile interface between human finger flesh and organic bamboo tone holes.
           </p>
         </div>
 
         {/* 1. Finger Placement & Grip */}
-        <div className="space-y-3">
-          <h3 className="text-lg sm:text-xl font-bold text-bamboo-900">
+        <div className="space-y-2 sm:space-y-3">
+          <h3 className="text-base sm:text-xl font-bold text-bamboo-900">
             1. Finger Pad vs. Fingertip Placement (The Pandit Pannalal Ghosh Grip)
           </h3>
           <p className="text-xs sm:text-sm leading-relaxed">
             One of the most critical beginner mistakes is pressing tone holes with the very tips of fingers (curling fingers into claws). On medium and bass bansuris (such as E Bass or G Bass), tone holes are spaced 4 to 6 centimeters apart. Reaching these holes with fingertips creates severe forearm tendon tension and guarantees air leaks.
           </p>
-          <div className="p-4 bg-bamboo-50/60 rounded-2xl border border-bamboo-200 text-xs sm:text-sm leading-relaxed space-y-2">
+          <div className="p-3 sm:p-4 bg-bamboo-50/60 rounded-xl sm:rounded-2xl border border-bamboo-200 text-xs sm:text-sm leading-relaxed space-y-2">
             <p>
               <strong>The Flat-Pad Method:</strong> Lay the flat fleshy pads of your middle phalanges (between the first and second finger joints) across the tone holes. Keep fingers relatively flat and relaxed. This creates an airtight seal with minimal muscular downward pressure.
             </p>
@@ -941,22 +968,22 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
         </div>
 
         {/* 2. Half-Hole Technique */}
-        <div className="space-y-3">
-          <h3 className="text-lg sm:text-xl font-bold text-bamboo-900">
+        <div className="space-y-2 sm:space-y-3">
+          <h3 className="text-base sm:text-xl font-bold text-bamboo-900">
             2. The Art of Half-Hole (Komal &amp; Tivra Swaras) Modulation
           </h3>
           <p className="text-xs sm:text-sm leading-relaxed">
             A 6-hole bansuri naturally sounds the 7 natural notes of the Bilawal Thaat (Major Scale). To produce the 5 microtonal flat and sharp swaras (Komal Re, Komal Ga, Tivra Ma, Komal Dha, and Komal Ni), you must partially uncover specific tone holes:
           </p>
-          <div className="grid sm:grid-cols-2 gap-4 text-xs pt-1">
-            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-2">
-              <strong className="text-amber-950 font-bold block text-sm">The Rolling Method (Preferred)</strong>
+          <div className="grid sm:grid-cols-2 gap-3 sm:gap-4 text-xs pt-1">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-1.5 sm:space-y-2">
+              <strong className="text-amber-950 font-bold block text-xs sm:text-sm">The Rolling Method (Preferred)</strong>
               <p className="text-gray-600 leading-relaxed">
                 Rather than lifting your finger into the air, simply roll the finger pad slightly upward or to the side. Rolling maintains continuous skin contact with the bamboo edge, producing a smooth glissando (<em>Meend</em>) without sudden volume drops.
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-2">
-              <strong className="text-amber-950 font-bold block text-sm">The Sliding Method</strong>
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-1.5 sm:space-y-2">
+              <strong className="text-amber-950 font-bold block text-xs sm:text-sm">The Sliding Method</strong>
               <p className="text-gray-600 leading-relaxed">
                 Slowly slide the finger pad along the longitudinal axis of the flute to expose 50% of the hole circumference. This is particularly effective for Tivra Ma (hole 4) when executing rapid ornamentations (Khatkas and Murkis).
               </p>
@@ -965,28 +992,28 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
         </div>
 
         {/* 3. The Three Saptaks */}
-        <div className="space-y-3">
-          <h3 className="text-lg sm:text-xl font-bold text-bamboo-900">
+        <div className="space-y-2 sm:space-y-3">
+          <h3 className="text-base sm:text-xl font-bold text-bamboo-900">
             3. Transitioning Across the Three Octaves (Saptaks)
           </h3>
           <p className="text-xs sm:text-sm leading-relaxed">
             The bansuri covers a 2.5 to 3-octave span without changing fingering positions between lower and higher registers:
           </p>
-          <div className="grid sm:grid-cols-3 gap-4 text-xs pt-1">
-            <div className="p-4 rounded-2xl bg-bamboo-50/70 border border-bamboo-200 space-y-1.5">
-              <strong className="block text-bamboo-900 text-sm">Mandra Saptak (Lower Octave)</strong>
+          <div className="grid sm:grid-cols-3 gap-3 sm:gap-4 text-xs pt-1">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-bamboo-50/70 border border-bamboo-200 space-y-1.5">
+              <strong className="block text-bamboo-900 text-xs sm:text-sm">Mandra Saptak (Lower Octave)</strong>
               <p className="text-gray-600">
                 Notes below Madhya Sa (represented with a dot before: .N, .D, .P, .M). Played with warm, relaxed breath from deep in the abdomen. Lower jaw drops slightly to direct air downward into the blow hole.
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-bamboo-50/70 border border-bamboo-200 space-y-1.5">
-              <strong className="block text-bamboo-900 text-sm">Madhya Saptak (Middle Octave)</strong>
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-bamboo-50/70 border border-bamboo-200 space-y-1.5">
+              <strong className="block text-bamboo-900 text-xs sm:text-sm">Madhya Saptak (Middle Octave)</strong>
               <p className="text-gray-600">
                 The primary vocal register (S, R, G, M, P, D, N). Played with natural speaking-breath velocity and neutral lip embouchure. This is the foundation of all basic alankars.
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-bamboo-50/70 border border-bamboo-200 space-y-1.5">
-              <strong className="block text-bamboo-900 text-sm">Taar Saptak (Upper Octave)</strong>
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-bamboo-50/70 border border-bamboo-200 space-y-1.5">
+              <strong className="block text-bamboo-900 text-xs sm:text-sm">Taar Saptak (Upper Octave)</strong>
               <p className="text-gray-600">
                 Notes marked with an apostrophe (S', R', G', M', P'). Generated by <strong>harmonic overblowing</strong> (doubling air stream velocity through a tighter, narrower lip aperture) rather than shifting fingers.
               </p>
@@ -995,8 +1022,8 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
         </div>
 
         {/* 4. Ergonomics & Hand Strain Prevention */}
-        <div className="space-y-3 pt-2 border-t border-bamboo-100">
-          <h3 className="text-lg sm:text-xl font-bold text-bamboo-900">
+        <div className="space-y-2 sm:space-y-3 pt-2 border-t border-bamboo-100">
+          <h3 className="text-base sm:text-xl font-bold text-bamboo-900">
             4. Ergonomic Guidelines to Prevent Hand Cramps and Tendonitis
           </h3>
           <ul className="list-disc list-inside text-xs sm:text-sm space-y-2 text-gray-600 leading-relaxed">
@@ -1008,10 +1035,10 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
       </div>
 
       {/* Navigation Footer */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-bamboo-100">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 pt-3 sm:pt-4 border-t border-bamboo-100">
         <button
           onClick={() => onViewChange?.('learn_basics')}
-          className="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-bamboo-50 border border-bamboo-200 text-bamboo-900 font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-2 shadow-2xs"
+          className="w-full sm:w-auto px-4 sm:px-5 py-2.5 bg-white hover:bg-bamboo-50 border border-bamboo-200 text-bamboo-900 font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-2 shadow-2xs"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Previous: The Basics of Blowing</span>
@@ -1019,7 +1046,7 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
 
         <button
           onClick={() => onViewChange?.('learn_alankaras')}
-          className="w-full sm:w-auto px-6 py-2.5 bg-bamboo-800 hover:bg-bamboo-900 text-white font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-2 shadow-md"
+          className="w-full sm:w-auto px-5 sm:px-6 py-2.5 bg-bamboo-800 hover:bg-bamboo-900 text-white font-bold text-xs rounded-xl transition cursor-pointer flex items-center justify-center gap-2 shadow-md"
         >
           <span>Next: Practice Alankaras</span>
           <ChevronRight className="w-4 h-4" />
