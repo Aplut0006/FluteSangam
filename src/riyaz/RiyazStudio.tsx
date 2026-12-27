@@ -32,6 +32,7 @@ import type {
   TaalId,
 } from './types';
 import { useWakeLock } from './useWakeLock';
+import { AlankarsPdfPromoCard } from '../components/AlankarsPdfPromoCard';
 
 const STORAGE_SETTINGS_KEY = 'flutesangam_riyaz_settings_v1';
 const MIN_BPM = 30;
@@ -1284,6 +1285,10 @@ export function RiyazStudio({ onBack, onOpenTanpura }: RiyazStudioProps) {
           </div>
         </div>
       </article>
+
+      <div className="mt-5 sm:mt-6">
+        <AlankarsPdfPromoCard contextLabel="Riyaz Workbook" />
+      </div>
     </div>
   );
 }

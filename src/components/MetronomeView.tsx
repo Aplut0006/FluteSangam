@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AppView } from '../types';
+import { AlankarsPdfPromoCard } from './AlankarsPdfPromoCard';
 
 interface MetronomeViewProps {
   onViewChange?: (view: AppView) => void;
@@ -1293,6 +1294,8 @@ export const MetronomeView: React.FC<MetronomeViewProps> = ({ onViewChange, onBa
             </Link>
           </div>
         </section>
+
+        <AlankarsPdfPromoCard onViewChange={onViewChange} contextLabel="BPM Workbook" />
       </div>
     </motion.div>
   );

@@ -168,6 +168,11 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
                   Online Flute Tuner (440Hz)
                 </Link>
               </li>
+              <li>
+                <Link to="/store/100_alankars-pdf" onClick={(e) => handleLinkClick('store_alankars_pdf', e)} className="hover:text-amber-300 transition font-bold text-amber-300">
+                  100 Alankars PDF Workbook
+                </Link>
+              </li>
             </ul>
           </div>
 

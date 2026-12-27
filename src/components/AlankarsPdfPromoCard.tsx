@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { AppView } from '../types';
 import { ALANKARS_PDF_PRODUCT } from '../data/storeProducts';
 import { useStorePricing } from '../hooks/useStorePricing';
@@ -19,102 +19,66 @@ export const AlankarsPdfPromoCard: React.FC<AlankarsPdfPromoCardProps> = ({
   const handleClick = (e: React.MouseEvent) => {
     if (onViewChange && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       onViewChange('store_alankars_pdf');
     }
   };
 
   return (
     <aside
-      aria-label="100 Bansuri Alankars PDF Offer"
-      className="promo-card-glow relative rounded-2xl overflow-hidden border-2 border-amber-400/95 bg-gradient-to-r from-[#2c1306] via-[#59260b] to-[#3a1907] text-white transition-transform duration-200 hover:-translate-y-0.5"
+      aria-label="100 Bansuri Alankars PDF Workbook"
+      className="rounded-2xl border border-amber-200 bg-gradient-to-br from-[#fffdf9] via-amber-50/60 to-orange-50/40 shadow-xs hover:border-amber-400 hover:shadow-sm transition-all"
     >
-      {/* Animated golden shimmer sweep across card */}
-      <div
-        aria-hidden="true"
-        className="offer-banner-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-amber-200/25 to-transparent"
-      />
-
-      {/* Warm subtle spotlight glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-10 -left-10 w-36 h-36 rounded-full bg-amber-400/20 blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 right-8 w-44 h-44 rounded-full bg-yellow-400/20 blur-2xl"
-      />
-
       <Link
         to={ALANKARS_PDF_PRODUCT.slug}
         onClick={handleClick}
-        className="group relative z-10 flex items-center gap-3 sm:gap-4 px-3 py-2.5 sm:px-4 sm:py-3 hover:bg-white/[0.04] transition-colors"
+        className="group flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 p-4 sm:p-5 text-left"
       >
-        {/* Crisp slightly tilted PDF cover thumbnail */}
-        <div className="shrink-0 w-11 sm:w-12 rounded-md overflow-hidden shadow-[0_4px_14px_rgba(251,191,36,0.38)] ring-2 ring-amber-300/90 bg-white -rotate-3 group-hover:rotate-0 transition-transform duration-300">
-          <img
-            src="/assets/store/alankars-preview/page-1.png"
-            alt="100 Bansuri Alankars PDF cover"
-            className="w-full h-auto object-contain block"
-            loading="lazy"
-          />
-        </div>
+        {/* Fixed aspect-ratio PDF page preview for zero layout shift (CLS = 0) */}
+        <div className="flex items-center gap-3.5 sm:gap-4 flex-1 min-w-0">
+          <div className="shrink-0 w-14 sm:w-16 aspect-[210/297] rounded-lg overflow-hidden border border-amber-200/90 bg-white shadow-xs group-hover:shadow-md transition-shadow">
+            <img
+              src="/assets/store/alankars-preview/page-1.png"
+              alt="100 Bansuri Alankars PDF workbook cover preview"
+              width={64}
+              height={91}
+              className="w-full h-full object-cover block"
+              loading="lazy"
+            />
+          </div>
 
-        {/* Concise high-contrast copy */}
-        <div className="flex-1 min-w-0 space-y-0.5 text-left">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="inline-flex items-center gap-1 bg-gradient-to-r from-yellow-300 via-amber-300 to-orange-300 text-bamboo-950 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded leading-none shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 animate-pulse" />
-              <span className="sm:hidden">{pricing.saleShortLabel}</span>
-              <span className="hidden sm:inline">{pricing.saleLabel} &bull; {pricing.saleShortLabel}</span>
-            </span>
-            {contextLabel && (
-              <span className="hidden lg:inline-flex items-center text-[9px] font-bold uppercase tracking-wider text-amber-200/90 border border-amber-300/35 bg-white/5 px-1.5 py-0.5 rounded leading-none">
-                {contextLabel}
+          <div className="flex-1 min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/90 border border-amber-200/80 px-2 py-0.5 rounded-md">
+                <BookOpen className="w-3 h-3 text-amber-700 shrink-0" />
+                <span>{contextLabel || 'Printable PDF'}</span>
               </span>
-            )}
-            <h2 className="text-[13px] sm:text-base font-display font-black text-white leading-snug tracking-tight">
-              100 Bansuri Alankars PDF{' '}
-              <span className="whitespace-nowrap inline-flex items-baseline gap-1.5">
-                <span className="text-amber-200/75 line-through font-bold text-[11px] sm:text-xs">
+              <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">
+                {pricing.displayPrice}
+                <span className="ml-1 font-normal text-slate-400 line-through">
                   {pricing.originalDisplayPrice}
                 </span>
-                <span className="text-yellow-300 drop-shadow-[0_1px_8px_rgba(253,224,71,0.45)]">
-                  {pricing.displayPrice}
-                </span>
-              </span>
-            </h2>
-          </div>
-
-          <p className="text-[11px] sm:text-xs text-amber-100/90 font-medium leading-snug line-clamp-1 sm:line-clamp-none">
-            Unique patterns &bull; Fingering chart &bull; BPM ladders &bull; Riyaz tips
-          </p>
-        </div>
-
-        {/* Compact right price + shining CTA button */}
-        <div className="shrink-0 flex items-center gap-2.5 sm:gap-3">
-          <div className="hidden md:flex flex-col items-end leading-none">
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-xs font-bold text-amber-200/70 line-through">
-                {pricing.originalDisplayPrice}
-              </span>
-              <span className="text-xl font-display font-black text-yellow-300 drop-shadow-[0_1px_10px_rgba(253,224,71,0.4)]">
-                {pricing.displayPrice}
               </span>
             </div>
-            <span className="text-[10px] text-emerald-300 font-bold mt-0.5">
-              {pricing.discountPercent}% Off &bull; {pricing.perAlankarShort}
-            </span>
-          </div>
 
-          <span className="relative overflow-hidden inline-flex items-center justify-center gap-1 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-400 group-hover:from-yellow-200 group-hover:via-amber-300 group-hover:to-orange-300 text-bamboo-950 font-display font-black text-[11px] sm:text-xs shadow-[0_3px_14px_rgba(251,191,36,0.45)] transition-all whitespace-nowrap">
-            {/* Diagonal light sweep across button */}
-            <span
-              aria-hidden="true"
-              className="promo-btn-shine pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent"
-            />
-            <span className="relative sm:hidden">Get PDF</span>
-            <span className="relative hidden sm:inline">Preview &amp; Buy</span>
-            <ArrowRight className="relative w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+            <h3 className="text-sm sm:text-base font-display font-bold text-bamboo-950 leading-snug group-hover:text-amber-900 transition-colors">
+              100 Bansuri Alankars Workbook
+            </h3>
+
+            <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Build finger speed &amp; breath control in 30 days — 30 printable pages with 6-hole charts, BPM ladders &amp; riyaz log.
+            </p>
+          </div>
+        </div>
+
+        {/* Low-friction sample-first CTA */}
+        <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-1 sm:pt-0 border-t sm:border-t-0 border-amber-200/60">
+          <span className="text-[11px] font-medium text-slate-500 sm:text-right">
+            6 free pages inside
+          </span>
+          <span className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-bamboo-900 group-hover:bg-amber-800 text-white font-display font-bold text-xs shadow-2xs transition-colors whitespace-nowrap">
+            <span>See Free Samples</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
       </Link>

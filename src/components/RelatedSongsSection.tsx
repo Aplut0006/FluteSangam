@@ -4,7 +4,9 @@ import { Music, ChevronRight, Film, Mic, Layers, ArrowRight } from 'lucide-react
 import { AppView } from '../types';
 import { VIEW_URLS } from '../routes';
 import { PUBLISHED_SONG_NOTATIONS, SongNotationItem } from '../data/songNotationsData';
-import { SupportNotationCard } from './SupportFluteSangam';
+import { Coffee } from 'lucide-react';
+import { AlankarsPdfPromoCard } from './AlankarsPdfPromoCard';
+import { useTipModal } from './TipModalContext';
 
 export interface RelatedSongsSectionProps {
   currentSlug: string;
@@ -18,6 +20,7 @@ export const RelatedSongsSection: React.FC<RelatedSongsSectionProps> = ({
   maxSongs = 4
 }) => {
   const currentSong = PUBLISHED_SONG_NOTATIONS.find(s => s.slug === currentSlug);
+  const { openTipModal } = useTipModal();
 
   // Find related songs based on category and difficulty
   const relatedSongs = React.useMemo(() => {
@@ -63,7 +66,20 @@ export const RelatedSongsSection: React.FC<RelatedSongsSectionProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      <SupportNotationCard onViewChange={onViewChange} />
+      <div className="space-y-2">
+        <AlankarsPdfPromoCard onViewChange={onViewChange} contextLabel="Printable Workbook" />
+        <p className="text-[11px] sm:text-xs text-center text-slate-500">
+          All notations are free forever.{' '}
+          <button
+            type="button"
+            onClick={() => openTipModal()}
+            className="inline-flex items-center gap-1 font-semibold text-amber-800 hover:text-amber-950 underline underline-offset-2 cursor-pointer"
+          >
+            <span>Send a small tip</span>
+            <Coffee className="w-3 h-3 text-amber-700 shrink-0" aria-hidden="true" />
+          </button>
+        </p>
+      </div>
       <section 
         aria-label="Related Song Notations" 
         className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-amber-200/90 shadow-sm space-y-4 sm:space-y-6"

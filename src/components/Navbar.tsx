@@ -627,6 +627,21 @@ export default function Navbar({
             <span>Song Notation</span>
           </a>
 
+          {/* 6b. PDF Workbook Store */}
+          <a
+            href={VIEW_URLS['store_alankars_pdf'] || '/store/100_alankars-pdf'}
+            onClick={(e) => { e.preventDefault(); onViewChange?.('store_alankars_pdf'); }}
+            className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+              currentView === 'store_alankars_pdf'
+                ? 'bg-bamboo-900 text-white shadow-xs'
+                : 'text-bamboo-900 hover:text-amber-900 hover:bg-amber-100/70'
+            }`}
+            title="100 Bansuri Alankars PDF Workbook"
+          >
+            <BookOpen className={`w-3.5 h-3.5 ${currentView === 'store_alankars_pdf' ? 'text-amber-300' : 'text-amber-700'}`} />
+            <span>PDF Book</span>
+          </a>
+
           {/* 6. More Dropdown (Members & About Us) */}
           <div className="relative" ref={moreDropdownRef}>
             <button
@@ -1066,6 +1081,19 @@ export default function Navbar({
               >
                 <Music className={`w-4 h-4 shrink-0 ${currentView === 'notation_requests' || currentView?.startsWith('notation_') ? 'text-white' : 'text-amber-700'}`} />
                 <span className="truncate">Song Notation</span>
+              </a>
+
+              <a
+                href={VIEW_URLS['store_alankars_pdf'] || '/store/100_alankars-pdf'}
+                onClick={(e) => { e.preventDefault(); onViewChange?.('store_alankars_pdf'); setShowMobileMenu(false); }}
+                className={`flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl text-xs font-bold border transition text-left cursor-pointer ${
+                  currentView === 'store_alankars_pdf'
+                    ? 'bg-bamboo-900 text-white border-bamboo-950 shadow-xs'
+                    : 'bg-amber-50 text-bamboo-900 border-amber-200 hover:bg-amber-100/80'
+                }`}
+              >
+                <BookOpen className={`w-4 h-4 shrink-0 ${currentView === 'store_alankars_pdf' ? 'text-amber-300' : 'text-amber-700'}`} />
+                <span className="truncate">100 Alankars PDF</span>
               </a>
 
               <a
