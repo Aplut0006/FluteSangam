@@ -187,9 +187,8 @@ export const KrrishThemeNotationView: React.FC<KrrishThemeNotationViewProps> = (
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1.5 sm:gap-2 text-center text-xs">
                   {phrase.units.map((unit, uIdx) => (
-                    <div key={uIdx} className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-2.5 border border-amber-200/80 shadow-3xs flex flex-col justify-center min-h-[54px] sm:min-h-[58px]">
-                      <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate px-0.5">{unit.lyric}</div>
-                      <div className="font-mono font-bold text-amber-950 text-xs sm:text-base mt-0.5 tracking-tight break-words">{unit.sargam}</div>
+                    <div key={uIdx} className="bg-white rounded-lg sm:rounded-xl p-2 sm:p-2.5 border border-amber-200/80 shadow-3xs flex flex-col justify-center min-h-[46px] sm:min-h-[50px]">
+                      <div className="font-mono font-bold text-amber-950 text-xs sm:text-base tracking-tight break-words">{unit.sargam}</div>
                     </div>
                   ))}
                 </div>
