@@ -24,6 +24,9 @@ export default defineConfig(() => {
       rollupOptions: {
         output: {
           manualChunks(id) {
+            if (id.includes('vite/preload-helper')) {
+              return 'vendor-react';
+            }
             if (id.includes('node_modules')) {
               if (id.includes('firebase')) {
                 return 'vendor-firebase';
@@ -34,11 +37,25 @@ export default defineConfig(() => {
               if (id.includes('motion')) {
                 return 'vendor-motion';
               }
-              if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
+              if (
+                id.includes('/node_modules/react/') ||
+                id.includes('/node_modules/react-dom/') ||
+                id.includes('/node_modules/react-router/') ||
+                id.includes('/node_modules/react-router-dom/') ||
+                id.includes('/node_modules/scheduler/')
+              ) {
                 return 'vendor-react';
               }
-              if (id.includes('tone')) {
+              if (id.includes('/node_modules/tone/')) {
                 return 'vendor-audio';
+              }
+              if (
+                id.includes('@react-three') ||
+                id.includes('/node_modules/three/') ||
+                id.includes('/node_modules/three-stdlib/') ||
+                id.includes('/node_modules/troika-')
+              ) {
+                return 'vendor-three';
               }
             }
           },

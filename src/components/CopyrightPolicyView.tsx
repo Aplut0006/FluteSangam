@@ -84,7 +84,7 @@ export const CopyrightPolicyView: React.FC<CopyrightPolicyViewProps> = ({
             Respecting intellectual property rights, educational transcription guidelines, and our streamlined infringement review procedure.
           </p>
           <div className="mt-4 pt-4 border-t border-bamboo-700/60 text-xs text-amber-300/90 font-medium">
-            <strong>Last updated:</strong> December 26, 2026
+            <strong>Last updated:</strong> December 31, 2026
           </div>
         </div>
 
@@ -214,6 +214,9 @@ export const CopyrightPolicyView: React.FC<CopyrightPolicyViewProps> = ({
                 </a>
                 . These audio recordings remain the property of their respective creator and are used under their applicable royalty-free license terms. Users may not extract, download, resell, or redistribute these audio files (in original or modified form) as standalone sound files, sample packs, or loop libraries.
               </p>
+              <p className="pt-1.5 border-t border-amber-200/60">
+                <strong>3D Hand Models (MIT License):</strong> The <em>3D Bansuri Player</em> displays realistic 3D hand models (<code>left.glb</code> and <code>right.glb</code>) sourced from <code>@webxr-input-profiles/assets</code>, Copyright &copy; 2019 Amazon, used under the MIT License (full license text included at <code>/models/hands/LICENSE.md</code>).
+              </p>
             </div>
           </section>
 
@@ -232,6 +235,15 @@ export const CopyrightPolicyView: React.FC<CopyrightPolicyViewProps> = ({
             <p>
               Paid downloadable PDFs and practice workbooks purchased from FluteSangam (such as the <em>100 Bansuri Alankars PDF</em>) are licensed strictly for the buyer&apos;s individual personal practice and home printing only. They may not be shared, forwarded, uploaded publicly, resold, sublicensed, or redistributed in whole or in part.
             </p>
+            <div className="bg-bamboo-50/80 border border-bamboo-200 rounded-2xl p-4 space-y-1.5 text-slate-800">
+              <p className="font-semibold text-bamboo-950">Original Bansuri Audio Recordings (All Rights Reserved)</p>
+              <p>
+                All original flute audio recordings used in the <em>3D Bansuri Player</em> (including the 9 recorded G Bass bansuri note samples spanning Mandra, Madhya, and Taar octaves) are the exclusive copyrighted property of <strong>FluteSangam</strong>. Access is permitted solely for interactive listening and personal practice within the FluteSangam web player.
+              </p>
+              <p>
+                You may <strong>not</strong> download, extract, rip, record, scrape, copy, modify, pitch-shift, sample, resell, sublicense, redistribute, embed in external apps, websites, videos, or sample packs, or use these audio recordings for artificial intelligence or machine-learning model training without prior written permission from FluteSangam.
+              </p>
+            </div>
             <p>
               If you would like to reproduce or republish FluteSangam&apos;s original instructional material, please contact us for permission.
             </p>

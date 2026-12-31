@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Volume2, RotateCcw, Info, Music, ChevronRight, BookOpen, CheckCircle2, ArrowLeft, Radio, Wind, CircleDot } from 'lucide-react';
 import { AppView } from '../types';
+import { fluteEngine } from '../audio/fluteEngine';
 import AboutAuthorSection from './AboutAuthorSection';
 import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 
@@ -9,20 +10,20 @@ interface LearnFingeringChartViewProps {
   onViewChange?: (view: AppView) => void;
 }
 
-// Flute Key Base Frequencies (Hz) for Middle Octave Sa (3 top holes covered = Sa in Hindustani convention)
+// Flute Key Base Frequencies (Hz) & natural Bansuri MIDI tonic for Middle Octave Sa
 const FLUTE_SCALES = [
-  { key: 'C', name: 'C Natural', freq: 261.63, tag: 'Medium' },
-  { key: 'C#', name: 'C# / Db', freq: 277.18, tag: 'Medium' },
-  { key: 'D', name: 'D Natural', freq: 293.66, tag: 'Medium' },
-  { key: 'D#', name: 'D# / Eb', freq: 311.13, tag: 'Medium' },
-  { key: 'E', name: 'E Bass', freq: 164.81, tag: 'Popular Bass' },
-  { key: 'F', name: 'F Bass', freq: 174.61, tag: 'Bass' },
-  { key: 'F#', name: 'F# Bass', freq: 185.00, tag: 'Popular Bass' },
-  { key: 'G', name: 'G Medium', freq: 392.00, tag: 'Popular Medium' },
-  { key: 'G#', name: 'G# / Ab', freq: 415.30, tag: 'Treble' },
-  { key: 'A', name: 'A Treble', freq: 440.00, tag: 'Treble' },
-  { key: 'A#', name: 'A# / Bb', freq: 466.16, tag: 'Treble' },
-  { key: 'B', name: 'B Natural', freq: 493.88, tag: 'Treble' },
+  { key: 'C', name: 'C Natural', freq: 261.63, saMidi: 72, tag: 'Medium' },
+  { key: 'C#', name: 'C# / Db', freq: 277.18, saMidi: 73, tag: 'Medium' },
+  { key: 'D', name: 'D Natural', freq: 293.66, saMidi: 74, tag: 'Medium' },
+  { key: 'D#', name: 'D# / Eb', freq: 311.13, saMidi: 75, tag: 'Medium' },
+  { key: 'E', name: 'E Bass', freq: 164.81, saMidi: 64, tag: 'Popular Bass' },
+  { key: 'F', name: 'F Bass', freq: 174.61, saMidi: 65, tag: 'Bass' },
+  { key: 'F#', name: 'F# Bass', freq: 185.00, saMidi: 66, tag: 'Popular Bass' },
+  { key: 'G', name: 'G Medium', freq: 392.00, saMidi: 67, tag: 'Popular Medium' },
+  { key: 'G#', name: 'G# / Ab', freq: 415.30, saMidi: 68, tag: 'Treble' },
+  { key: 'A', name: 'A Treble', freq: 440.00, saMidi: 69, tag: 'Treble' },
+  { key: 'A#', name: 'A# / Bb', freq: 466.16, saMidi: 70, tag: 'Treble' },
+  { key: 'B', name: 'B Natural', freq: 493.88, saMidi: 71, tag: 'Treble' },
 ];
 
 export interface SwaraDefinition {
@@ -199,153 +200,14 @@ const SWARA_LIST: SwaraDefinition[] = [
   }
 ];
 
-// Helper to synthesize authentic acoustic Indian bamboo bansuri flute voice
-function playFluteTone(freq: number, durationSec: number = 2.0) {
-  try {
-    const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
-    if (!AudioContext) return;
-    const ctx = new AudioContext();
-    if (ctx.state === 'suspended') {
-      ctx.resume();
-    }
-
-    const now = ctx.currentTime;
-
-    // Master Output Gain
-    const masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime(0.85, now);
-
-    // Warm Room Acoustic Reverb (Delay + Lowpass feedback for organic bamboo resonance)
-    const roomDelay = ctx.createDelay();
-    roomDelay.delayTime.setValueAtTime(0.08, now); // 80ms room reflection
-    const delayFilter = ctx.createBiquadFilter();
-    delayFilter.type = 'lowpass';
-    delayFilter.frequency.setValueAtTime(1200, now); // Warm room absorption
-    const delayFeedback = ctx.createGain();
-    delayFeedback.gain.setValueAtTime(0.20, now);
-    
-    roomDelay.connect(delayFilter);
-    delayFilter.connect(delayFeedback);
-    delayFeedback.connect(roomDelay);
-
-    masterGain.connect(ctx.destination);
-    masterGain.connect(roomDelay);
-    roomDelay.connect(ctx.destination);
-
-    // 1. ACOUSTIC BANSURI HARMONIC TIMBRE (Pure Fundamental + Warm Bamboo Overtones)
-    const harmonics = [
-      { ratio: 1.0, gain: 0.72, type: 'sine' },       // Dominant pure fundamental
-      { ratio: 2.0, gain: 0.18, type: 'sine' },       // 2nd Harmonic (octave warm bamboo body)
-      { ratio: 3.0, gain: 0.05, type: 'triangle' },   // 3rd Harmonic (hollow pipe warmth)
-      { ratio: 4.0, gain: 0.02, type: 'sine' },       // Subtle brilliance
-    ];
-
-    // Micro-Meend Attack: Start ~12 cents lower and smoothly glide to pitch over 60ms
-    const startFreq = freq * Math.pow(2, -12 / 1200);
-
-    const mainGainNode = ctx.createGain();
-    
-    // Natural human breath envelope (soft attack -> steady sustain -> gentle decay)
-    mainGainNode.gain.setValueAtTime(0, now);
-    mainGainNode.gain.linearRampToValueAtTime(0.70, now + 0.10); // Smooth breath onset
-    mainGainNode.gain.setValueAtTime(0.70, now + durationSec - 0.35);
-    mainGainNode.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-
-    // Expressive Vibrato & Breath Tremolo (starts after 0.20s at 5.2Hz)
-    const vibratoLfo = ctx.createOscillator();
-    const vibratoGain = ctx.createGain();
-    vibratoLfo.frequency.setValueAtTime(5.2, now); // 5.2 Hz natural bansuri vibrato
-    vibratoGain.gain.setValueAtTime(0, now);
-    vibratoGain.gain.setValueAtTime(0, now + 0.20);
-    vibratoGain.gain.linearRampToValueAtTime(freq * 0.010, now + 0.5); // 1.0% pitch modulation depth
-    vibratoLfo.start(now);
-    vibratoLfo.stop(now + durationSec);
-
-    // Subtle breath volume tremolo synced with vibrato
-    const tremoloGain = ctx.createGain();
-    const tremoloLfo = ctx.createOscillator();
-    tremoloLfo.frequency.setValueAtTime(5.2, now);
-    const tremoloDepth = ctx.createGain();
-    tremoloDepth.gain.setValueAtTime(0, now);
-    tremoloDepth.gain.setValueAtTime(0, now + 0.20);
-    tremoloDepth.gain.linearRampToValueAtTime(0.04, now + 0.5);
-    tremoloLfo.connect(tremoloDepth);
-    tremoloDepth.connect(mainGainNode.gain);
-    tremoloLfo.start(now);
-    tremoloLfo.stop(now + durationSec);
-
-    harmonics.forEach(h => {
-      const osc = ctx.createOscillator();
-      osc.type = h.type as OscillatorType;
-      
-      const targetFreq = freq * h.ratio;
-      const initialFreq = startFreq * h.ratio;
-      
-      osc.frequency.setValueAtTime(initialFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(targetFreq, now + 0.06); // Micro-meend glide
-
-      vibratoLfo.connect(osc.frequency);
-
-      const hGain = ctx.createGain();
-      hGain.gain.setValueAtTime(h.gain, now);
-
-      osc.connect(hGain);
-      hGain.connect(mainGainNode);
-
-      osc.start(now);
-      osc.stop(now + durationSec);
-    });
-
-    // 2. REAL BREEZY CHIFF & AIR FLOW NOISE
-    const bufferSize = Math.floor(ctx.sampleRate * durationSec);
-    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = Math.random() * 2 - 1;
-    }
-
-    const noiseSource = ctx.createBufferSource();
-    noiseSource.buffer = noiseBuffer;
-
-    // Filter breath noise through narrow bandpass focused near embouchure resonance
-    const noiseFilter = ctx.createBiquadFilter();
-    noiseFilter.type = 'bandpass';
-    noiseFilter.frequency.setValueAtTime(freq * 2.2, now);
-    noiseFilter.Q.setValueAtTime(3.0, now);
-
-    const noiseGain = ctx.createGain();
-    // Chiff attack (soft puff at 0-0.08s) + faint steady air stream
-    noiseGain.gain.setValueAtTime(0.12, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.015, now + 0.10);
-    noiseGain.gain.linearRampToValueAtTime(0.010, now + durationSec - 0.3);
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-
-    noiseSource.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(mainGainNode);
-
-    noiseSource.start(now);
-    noiseSource.stop(now + durationSec);
-
-    // 3. BAMBOO TUBE BODY ACOUSTIC RESONANCE FILTER
-    const bodyResonance = ctx.createBiquadFilter();
-    bodyResonance.type = 'lowpass';
-    bodyResonance.frequency.setValueAtTime(freq * 3.2, now);
-    bodyResonance.Q.setValueAtTime(1.5, now);
-
-    mainGainNode.connect(bodyResonance);
-    bodyResonance.connect(masterGain);
-
-  } catch (e) {
-    console.error("Flute sound synthesis error:", e);
-  }
-}
-
 export default function LearnFingeringChartView({ onViewChange }: LearnFingeringChartViewProps) {
   const [selectedScale, setSelectedScale] = useState<string>('E');
   const [selectedSwaraId, setSelectedSwaraId] = useState<string>('sa');
   const [isPlayingSound, setIsPlayingSound] = useState<boolean>(false);
   const [autoPlayOnSelect, setAutoPlayOnSelect] = useState<boolean>(true);
+  const soundTimerRef = useRef<number | null>(null);
+  const hasMountedRef = useRef<boolean>(false);
+  const skipNextAutoPlayRef = useRef<boolean>(false);
 
   // Find active scale object
   const currentScale = FLUTE_SCALES.find(s => s.key === selectedScale) || FLUTE_SCALES[4]; // Default E
@@ -356,20 +218,55 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
   // Calculate exact frequency for current note on selected flute key
   const calculatedFrequency = currentScale.freq * Math.pow(2, currentSwara.semitonesFromSa / 12);
 
-  // Trigger sound when swara or scale changes (if autoPlay is enabled)
+  // Preload original G Bass bansuri recordings from /public/audio/flute/
   useEffect(() => {
-    if (autoPlayOnSelect) {
-      handlePlaySound();
-    }
-  }, [selectedSwaraId, selectedScale]);
+    void fluteEngine.preload();
+    return () => {
+      if (soundTimerRef.current !== null) {
+        window.clearTimeout(soundTimerRef.current);
+      }
+      fluteEngine.stopAll(0.05);
+    };
+  }, []);
 
-  const handlePlaySound = () => {
+  const playSwara = useCallback((swaraId: string, scaleKey: string) => {
+    const scale = FLUTE_SCALES.find(s => s.key === scaleKey) || FLUTE_SCALES[4];
+    const swara = SWARA_LIST.find(s => s.id === swaraId) || SWARA_LIST[0];
+    const targetMidi = scale.saMidi + swara.semitonesFromSa;
+    const blowing = swara.semitonesFromSa >= 12 ? 'strong' : swara.semitonesFromSa < 0 ? 'soft' : 'medium';
+
     setIsPlayingSound(true);
-    playFluteTone(calculatedFrequency, 1.6);
-    setTimeout(() => {
+    if (soundTimerRef.current !== null) {
+      window.clearTimeout(soundTimerRef.current);
+    }
+
+    void fluteEngine.resume();
+    fluteEngine.playNote(targetMidi, 1.6, blowing);
+
+    soundTimerRef.current = window.setTimeout(() => {
       setIsPlayingSound(false);
+      soundTimerRef.current = null;
     }, 1600);
-  };
+  }, []);
+
+  const handlePlaySound = useCallback(() => {
+    playSwara(selectedSwaraId, selectedScale);
+  }, [playSwara, selectedSwaraId, selectedScale]);
+
+  // Trigger sound when swara or scale changes (if autoPlay is enabled), skipping initial mount
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    if (skipNextAutoPlayRef.current) {
+      skipNextAutoPlayRef.current = false;
+      return;
+    }
+    if (autoPlayOnSelect) {
+      playSwara(selectedSwaraId, selectedScale);
+    }
+  }, [selectedSwaraId, selectedScale, autoPlayOnSelect, playSwara]);
 
   // Main 7 primary Swaras for quick tabs (Sa, Re, Ga, Ma, Pa, Dha, Ni)
   const primarySwaras = [
@@ -565,7 +462,6 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
           {/* PLAY / REPEAT SOUND BUTTON */}
           <button
             onClick={handlePlaySound}
-            disabled={isPlayingSound}
             className={`px-3 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-2xl font-extrabold text-[11px] sm:text-sm transition flex items-center justify-center gap-1.5 shadow-lg cursor-pointer shrink-0 ${
               isPlayingSound
                 ? 'bg-amber-400 text-bamboo-950 scale-98 ring-2 sm:ring-4 ring-amber-300/50'
@@ -910,8 +806,11 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          setSelectedSwaraId(p.id);
-                          handlePlaySound();
+                          if (p.id !== selectedSwaraId) {
+                            skipNextAutoPlayRef.current = true;
+                            setSelectedSwaraId(p.id);
+                          }
+                          playSwara(p.id, selectedScale);
                         }}
                         aria-label={`Play ${sData.swara}`}
                         className="px-2 sm:px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-[10px] transition cursor-pointer inline-flex items-center gap-1 shadow-2xs"

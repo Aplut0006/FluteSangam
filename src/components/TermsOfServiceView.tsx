@@ -160,6 +160,9 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
               You retain ownership of your original musical recordings, audio recitals, and notation requests published on FluteSangam. By posting content to public community areas of the platform, you grant FluteSangam a non-exclusive, worldwide, royalty-free license to host, display, and distribute your content to other users on the platform solely for community and educational purposes.
             </p>
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+              <strong>FluteSangam Original Audio Recordings:</strong> All original bansuri audio recordings provided in the <em>3D Bansuri Player</em> (including the 9 G Bass flute note recordings) are the exclusive copyrighted property of FluteSangam (All Rights Reserved). You may listen to them strictly within the FluteSangam platform for personal practice. Downloading, extracting, recording, copying, modifying, sampling, redistributing, embedding in other websites/apps/videos/sample packs, or using these audio files for AI or machine-learning training without prior written permission is strictly prohibited.
+            </p>
           </section>
 
           {/* Section 6: Copyright Complaints */}
@@ -359,7 +362,7 @@ export const TermsOfServiceView: React.FC<TermsOfServiceViewProps> = ({
           {/* Section 16: Last Updated */}
           <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2 font-medium">
             <span>FluteSangam • Official Terms of Service</span>
-            <span>Last Updated: December 26, 2026</span>
+            <span>Last Updated: December 31, 2026</span>
           </div>
 
         </div>

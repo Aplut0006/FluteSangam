@@ -3,7 +3,7 @@ import { UserProfile, AppView } from '../types';
 import { VIEW_URLS } from '../routes';
 import { auth } from '../lib/firebase';
 import { updateUserProfile, isEmailTaken, isPhoneTaken, isUsernameTaken, deleteUserAccount } from '../lib/db';
-import { Music, LogOut, User, Globe, Edit3, Check, X, ShieldAlert, MapPin, Feather, Phone, Mail, MessageSquare, Wind, BookOpen, ChevronDown, Users, Zap, Menu, Info, Radio, Trash2, Sliders, CircleDot, HelpCircle, Clock, Mic } from 'lucide-react';
+import { Music, LogOut, User, Globe, Edit3, Check, X, ShieldAlert, MapPin, Feather, Phone, Mail, MessageSquare, Wind, BookOpen, ChevronDown, Users, Zap, Menu, Info, Radio, Trash2, Sliders, CircleDot, HelpCircle, Clock, Mic, Box } from 'lucide-react';
 import { CARTOON_AVATARS, getDeterministicAvatar, getSafeAvatarUrl } from '../constants/avatars';
 import NotificationsDropdown from './NotificationsDropdown';
 
@@ -338,17 +338,32 @@ export default function Navbar({
             <button
               onClick={() => setShowToolsDropdown(!showToolsDropdown)}
               className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'alankar_generator' || currentView === 'note_key_converter'
+                currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'flute_3d' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'alankar_generator' || currentView === 'note_key_converter'
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'text-amber-950 bg-amber-100/70 hover:bg-amber-200/80 border border-amber-300/60'
               }`}
             >
-              <Radio className={`w-3.5 h-3.5 ${currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'alankar_generator' || currentView === 'note_key_converter' ? 'text-white' : 'text-amber-700 animate-pulse'}`} />
+              <Radio className={`w-3.5 h-3.5 ${currentView === 'learn_tuner' || currentView === 'flute_note_detector' || currentView === 'flute_3d' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'alankar_generator' || currentView === 'note_key_converter' ? 'text-white' : 'text-amber-700 animate-pulse'}`} />
               <span>Practice Tools</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-70" />
             </button>
             
             <div className={`${showToolsDropdown ? 'block' : 'hidden'} absolute top-full mt-2 left-0 w-64 bg-white rounded-xl shadow-xl border border-bamboo-100 py-1.5 z-50 overflow-hidden`}>
+                <a
+                  href={VIEW_URLS['flute_3d'] || '/tools/3d-bansuri-player'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onViewChange?.('flute_3d');
+                    setShowToolsDropdown(false);
+                  }}
+                  className="w-full text-left px-4 py-2.5 text-xs font-bold text-amber-950 bg-amber-50/90 hover:bg-amber-100 transition border-b border-bamboo-100 cursor-pointer flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    <Box className="w-3.5 h-3.5 text-amber-600" />
+                    <span>3D Bansuri Sargam Player</span>
+                  </span>
+                  <span className="text-[9px] bg-emerald-100 text-emerald-900 font-black px-1.5 py-0.5 rounded-full">New</span>
+                </a>
                 <a
                   href={VIEW_URLS['flute_note_detector'] || '/tools/flute-note-detector'}
                   onClick={(e) => {
@@ -362,7 +377,6 @@ export default function Navbar({
                     <Mic className="w-3.5 h-3.5 text-amber-600" />
                     <span>Flute Note Detector</span>
                   </span>
-                  <span className="text-[9px] bg-emerald-100 text-emerald-900 font-black px-1.5 py-0.5 rounded-full">New</span>
                 </a>
                 <a
                   href={VIEW_URLS['note_key_converter'] || '/tools/flute-note-key-converter'}
@@ -838,39 +852,39 @@ export default function Navbar({
       {showMobileMenu && (
         <div 
           ref={mobileMenuRef}
-          className="fixed top-14 sm:top-16 left-2.5 right-2.5 sm:left-4 sm:right-4 max-h-[calc(100dvh-8.25rem-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain bg-white/98 backdrop-blur-xl border border-bamboo-200/90 shadow-2xl rounded-2xl p-3 sm:p-4 z-[1060] lg:hidden space-y-3.5 text-left pb-8"
+          className="fixed top-14 sm:top-16 left-2.5 right-2.5 sm:left-4 sm:right-4 max-h-[calc(100dvh-7.5rem-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain bg-white/98 backdrop-blur-xl border border-bamboo-200/90 shadow-2xl rounded-2xl p-2.5 sm:p-3.5 z-[1060] lg:hidden space-y-2.5 text-left pb-4"
           style={{
             WebkitOverflowScrolling: 'touch',
           }}
         >
           {/* Quick Practice Tools */}
           <div>
-            <div className="flex items-center justify-between px-1 mb-1.5">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-800/80">
+            <div className="flex items-center justify-between px-0.5 mb-1">
+              <span className="text-[9.5px] font-black uppercase tracking-wider text-amber-800/80">
                 Practice Tools
               </span>
-              <span className="text-[10px] text-gray-500 font-medium">Quick Access</span>
+              <span className="text-[9.5px] text-gray-500 font-medium">Quick Access</span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1.5">
               <a
                 href={VIEW_URLS['flute_note_detector'] || '/tools/flute-note-detector'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('flute_note_detector'); setShowMobileMenu(false); }}
-                className={`w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[58px] sm:min-h-[62px] border rounded-xl transition cursor-pointer text-left ${
+                className={`w-full flex items-center gap-1.5 px-2 py-1.5 min-h-[38px] sm:min-h-[48px] border rounded-lg transition cursor-pointer text-left ${
                   currentView === 'flute_note_detector'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-amber-50/90 border-amber-300/80 hover:bg-amber-100/80'
                 }`}
               >
-                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md shrink-0 flex items-center justify-center ${
                   currentView === 'flute_note_detector' ? 'bg-white/20 text-white' : 'bg-amber-600 text-white'
                 }`}>
-                  <Mic className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <Mic className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'flute_note_detector' ? 'text-white' : 'text-bamboo-950'}`}>
+                  <div className={`text-[11px] sm:text-xs font-bold leading-tight truncate ${currentView === 'flute_note_detector' ? 'text-white' : 'text-bamboo-950'}`}>
                     Note Detector
                   </div>
-                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'flute_note_detector' ? 'text-amber-100' : 'text-gray-600'}`}>
+                  <div className={`hidden sm:block text-[9.5px] leading-tight truncate ${currentView === 'flute_note_detector' ? 'text-amber-100' : 'text-gray-600'}`}>
                     Live Notes &amp; Octave
                   </div>
                 </div>
@@ -879,22 +893,22 @@ export default function Navbar({
               <a
                 href={VIEW_URLS['note_key_converter'] || '/converter'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('note_key_converter'); setShowMobileMenu(false); }}
-                className={`w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[58px] sm:min-h-[62px] border rounded-xl transition cursor-pointer text-left ${
+                className={`w-full flex items-center gap-1.5 px-2 py-1.5 min-h-[38px] sm:min-h-[48px] border rounded-lg transition cursor-pointer text-left ${
                   currentView === 'note_key_converter'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-emerald-50/70 border-emerald-200/80 hover:bg-emerald-100/80'
                 }`}
               >
-                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md shrink-0 flex items-center justify-center ${
                   currentView === 'note_key_converter' ? 'bg-white/20 text-white' : 'bg-emerald-600 text-white'
                 }`}>
-                  <Music className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <Music className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'note_key_converter' ? 'text-white' : 'text-bamboo-950'}`}>
+                  <div className={`text-[11px] sm:text-xs font-bold leading-tight truncate ${currentView === 'note_key_converter' ? 'text-white' : 'text-bamboo-950'}`}>
                     Note Converter
                   </div>
-                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'note_key_converter' ? 'text-emerald-100' : 'text-gray-600'}`}>
+                  <div className={`hidden sm:block text-[9.5px] leading-tight truncate ${currentView === 'note_key_converter' ? 'text-emerald-100' : 'text-gray-600'}`}>
                     Swaras ⇄ Keys
                   </div>
                 </div>
@@ -903,22 +917,22 @@ export default function Navbar({
               <a
                 href={VIEW_URLS['learn_tuner'] || '/tuner'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('learn_tuner'); setShowMobileMenu(false); }}
-                className={`w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[58px] sm:min-h-[62px] border rounded-xl transition cursor-pointer text-left ${
+                className={`w-full flex items-center gap-1.5 px-2 py-1.5 min-h-[38px] sm:min-h-[48px] border rounded-lg transition cursor-pointer text-left ${
                   currentView === 'learn_tuner'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-gradient-to-br from-amber-500/10 via-amber-100/40 to-bamboo-100/30 border-amber-300/80 hover:bg-amber-100/70'
                 }`}
               >
-                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md shrink-0 flex items-center justify-center ${
                   currentView === 'learn_tuner' ? 'bg-white/20 text-white' : 'bg-amber-500 text-white'
                 }`}>
-                  <Radio className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-pulse" />
+                  <Radio className="w-3 h-3 sm:w-3.5 sm:h-3.5 animate-pulse" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'learn_tuner' ? 'text-white' : 'text-bamboo-950'}`}>
+                  <div className={`text-[11px] sm:text-xs font-bold leading-tight truncate ${currentView === 'learn_tuner' ? 'text-white' : 'text-bamboo-950'}`}>
                     Flute Tuner
                   </div>
-                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'learn_tuner' ? 'text-amber-100' : 'text-gray-500'}`}>
+                  <div className={`hidden sm:block text-[9.5px] leading-tight truncate ${currentView === 'learn_tuner' ? 'text-amber-100' : 'text-gray-500'}`}>
                     Live Pitch A=440
                   </div>
                 </div>
@@ -927,22 +941,22 @@ export default function Navbar({
               <a
                 href={VIEW_URLS['alankar_generator'] || '/alankar-generator'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('alankar_generator'); setShowMobileMenu(false); }}
-                className={`w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[58px] sm:min-h-[62px] border rounded-xl transition cursor-pointer text-left ${
+                className={`w-full flex items-center gap-1.5 px-2 py-1.5 min-h-[38px] sm:min-h-[48px] border rounded-lg transition cursor-pointer text-left ${
                   currentView === 'alankar_generator'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-amber-50/70 border-amber-200/80 hover:bg-amber-100/80'
                 }`}
               >
-                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md shrink-0 flex items-center justify-center ${
                   currentView === 'alankar_generator' ? 'bg-white/20 text-white' : 'bg-amber-500 text-white'
                 }`}>
-                  <Sliders className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <Sliders className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'alankar_generator' ? 'text-white' : 'text-bamboo-950'}`}>
+                  <div className={`text-[11px] sm:text-xs font-bold leading-tight truncate ${currentView === 'alankar_generator' ? 'text-white' : 'text-bamboo-950'}`}>
                     Alankar Generator
                   </div>
-                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'alankar_generator' ? 'text-amber-100' : 'text-gray-500'}`}>
+                  <div className={`hidden sm:block text-[9.5px] leading-tight truncate ${currentView === 'alankar_generator' ? 'text-amber-100' : 'text-gray-500'}`}>
                     Custom Patterns
                   </div>
                 </div>
@@ -951,22 +965,22 @@ export default function Navbar({
               <a
                 href={VIEW_URLS['tanpura'] || '/tools/tanpura'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('tanpura'); setShowMobileMenu(false); }}
-                className={`w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[58px] sm:min-h-[62px] border rounded-xl transition cursor-pointer text-left ${
+                className={`w-full flex items-center gap-1.5 px-2 py-1.5 min-h-[38px] sm:min-h-[48px] border rounded-lg transition cursor-pointer text-left ${
                   currentView === 'tanpura'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-gradient-to-br from-amber-500/10 via-amber-100/40 to-bamboo-100/30 border-amber-300/80 hover:bg-amber-100/70'
                 }`}
               >
-                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md shrink-0 flex items-center justify-center ${
                   currentView === 'tanpura' ? 'bg-white/20 text-white' : 'bg-amber-600 text-white'
                 }`}>
-                  <Radio className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-pulse" />
+                  <Radio className="w-3 h-3 sm:w-3.5 sm:h-3.5 animate-pulse" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'tanpura' ? 'text-white' : 'text-bamboo-950'}`}>
+                  <div className={`text-[11px] sm:text-xs font-bold leading-tight truncate ${currentView === 'tanpura' ? 'text-white' : 'text-bamboo-950'}`}>
                     Tanpura Drone
                   </div>
-                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'tanpura' ? 'text-amber-100' : 'text-gray-500'}`}>
+                  <div className={`hidden sm:block text-[9.5px] leading-tight truncate ${currentView === 'tanpura' ? 'text-amber-100' : 'text-gray-500'}`}>
                     Acoustic Swar
                   </div>
                 </div>
@@ -975,46 +989,73 @@ export default function Navbar({
               <a
                 href={VIEW_URLS['metronome'] || '/tools/metronome'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('metronome'); setShowMobileMenu(false); }}
-                className={`w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[58px] sm:min-h-[62px] border rounded-xl transition cursor-pointer text-left ${
+                className={`w-full flex items-center gap-1.5 px-2 py-1.5 min-h-[38px] sm:min-h-[48px] border rounded-lg transition cursor-pointer text-left ${
                   currentView === 'metronome'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-amber-50/70 border-amber-200/80 hover:bg-amber-100/80'
                 }`}
               >
-                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md shrink-0 flex items-center justify-center ${
                   currentView === 'metronome' ? 'bg-white/20 text-white' : 'bg-amber-600 text-white'
                 }`}>
-                  <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'metronome' ? 'text-white' : 'text-bamboo-950'}`}>
-                    Online Metronome
+                  <div className={`text-[11px] sm:text-xs font-bold leading-tight truncate ${currentView === 'metronome' ? 'text-white' : 'text-bamboo-950'}`}>
+                    Metronome
                   </div>
-                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'metronome' ? 'text-amber-100' : 'text-gray-500'}`}>
+                  <div className={`hidden sm:block text-[9.5px] leading-tight truncate ${currentView === 'metronome' ? 'text-amber-100' : 'text-gray-500'}`}>
                     Taal &amp; BPM Click
                   </div>
                 </div>
               </a>
 
               <a
+                href={VIEW_URLS['flute_3d'] || '/tools/3d-bansuri-player'}
+                onClick={(e) => { e.preventDefault(); onViewChange?.('flute_3d'); setShowMobileMenu(false); }}
+                className={`col-span-2 w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[40px] sm:min-h-[48px] border rounded-lg transition cursor-pointer text-left ${
+                  currentView === 'flute_3d'
+                    ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
+                    : 'bg-stone-900 border-amber-500/40 hover:bg-stone-800'
+                }`}
+              >
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md shrink-0 flex items-center justify-center ${
+                  currentView === 'flute_3d' ? 'bg-white/20 text-white' : 'bg-amber-500 text-stone-950'
+                }`}>
+                  <Box className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight truncate ${currentView === 'flute_3d' ? 'text-white' : 'text-amber-100'}`}>
+                    3D Bansuri Sargam Player
+                  </div>
+                  <div className={`hidden sm:block text-[9.5px] leading-tight truncate ${currentView === 'flute_3d' ? 'text-amber-100' : 'text-stone-400'}`}>
+                    Interactive 3D Holes · Half-Notes · 13 Scales
+                  </div>
+                </div>
+                <span className={`text-[8.5px] font-black px-1.5 py-0.5 rounded-full shrink-0 ${currentView === 'flute_3d' ? 'bg-white/20 text-white' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'}`}>
+                  New
+                </span>
+              </a>
+
+              <a
                 href={VIEW_URLS['riyaz_studio'] || '/tools/tabla'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('riyaz_studio'); setShowMobileMenu(false); }}
-                className={`col-span-2 w-full flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 min-h-[54px] sm:min-h-[58px] border rounded-xl transition cursor-pointer text-left ${
+                className={`col-span-2 w-full flex items-center gap-2 px-2.5 py-1.5 min-h-[38px] sm:min-h-[46px] border rounded-lg transition cursor-pointer text-left ${
                   currentView === 'riyaz_studio'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-amber-50/70 border-amber-200/80 hover:bg-amber-100/80'
                 }`}
               >
-                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 flex items-center justify-center shadow-2xs ${
+                <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md shrink-0 flex items-center justify-center ${
                   currentView === 'riyaz_studio' ? 'bg-white/20 text-white' : 'bg-amber-600 text-white'
                 }`}>
-                  <CircleDot className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <CircleDot className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight whitespace-normal break-words ${currentView === 'riyaz_studio' ? 'text-white' : 'text-bamboo-950'}`}>
+                  <div className={`text-[11.5px] sm:text-xs font-bold leading-tight truncate ${currentView === 'riyaz_studio' ? 'text-white' : 'text-bamboo-950'}`}>
                     Tabla &amp; Taal Studio (Riyaz)
                   </div>
-                  <div className={`text-[9.5px] sm:text-[10px] leading-tight truncate mt-0.5 ${currentView === 'riyaz_studio' ? 'text-amber-100' : 'text-gray-500'}`}>
+                  <div className={`hidden sm:block text-[9.5px] leading-tight truncate ${currentView === 'riyaz_studio' ? 'text-amber-100' : 'text-gray-500'}`}>
                     8 Taals · Smart Sa · Auto-Rise Tempo
                   </div>
                 </div>
@@ -1024,10 +1065,10 @@ export default function Navbar({
 
           {/* Community Section */}
           <div>
-            <span className="text-[10px] font-black uppercase tracking-wider text-gray-600 px-1 mb-1.5 block">
+            <span className="text-[9.5px] font-black uppercase tracking-wider text-gray-600 px-0.5 mb-1 block">
               Community &amp; Resources
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1.5">
               <a
                 href={VIEW_URLS['community'] || '/community'}
                 onClick={(e) => { 
@@ -1036,13 +1077,13 @@ export default function Navbar({
                   setShowMobileMenu(false); 
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl text-xs font-bold border transition text-left cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold border transition text-left cursor-pointer ${
                   currentView === 'community'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-bamboo-50/60 text-gray-700 border-bamboo-100 hover:bg-bamboo-100/60'
                 }`}
               >
-                <Globe className={`w-4 h-4 shrink-0 ${currentView === 'community' ? 'text-white' : 'text-amber-600'}`} />
+                <Globe className={`w-3.5 h-3.5 shrink-0 ${currentView === 'community' ? 'text-white' : 'text-amber-600'}`} />
                 <span className="truncate">Feed</span>
               </a>
 
@@ -1054,16 +1095,16 @@ export default function Navbar({
                     onViewChange?.('chats'); 
                     setShowMobileMenu(false); 
                   }}
-                  className={`flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl text-xs font-bold border transition text-left relative cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold border transition text-left relative cursor-pointer ${
                     currentView === 'chats'
                       ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                       : 'bg-bamboo-50/60 text-gray-700 border-bamboo-100 hover:bg-bamboo-100/60'
                   }`}
                 >
-                  <MessageSquare className={`w-4 h-4 shrink-0 ${currentView === 'chats' ? 'text-white' : 'text-amber-600'}`} />
+                  <MessageSquare className={`w-3.5 h-3.5 shrink-0 ${currentView === 'chats' ? 'text-white' : 'text-amber-600'}`} />
                   <span className="truncate">Sangam Chats</span>
                   {unreadCount > 0 && (
-                    <span className="ml-auto bg-yellow-400 text-amber-950 text-[9px] font-black px-1.5 py-0.5 rounded-full">
+                    <span className="ml-auto bg-yellow-400 text-amber-950 text-[8.5px] font-black px-1.5 py-0.5 rounded-full">
                       {unreadCount}
                     </span>
                   )}
@@ -1073,39 +1114,39 @@ export default function Navbar({
               <a
                 href={VIEW_URLS['notation_requests'] || '/notations'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('notation_requests'); setShowMobileMenu(false); }}
-                className={`flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl text-xs font-bold border transition text-left cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold border transition text-left cursor-pointer ${
                   currentView === 'notation_requests' || currentView === 'notation_happy_birthday' || currentView === 'notation_jingle_bells' || currentView?.startsWith('notation_')
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-amber-100/70 text-amber-950 border-amber-300/80 hover:bg-amber-200/80'
                 }`}
               >
-                <Music className={`w-4 h-4 shrink-0 ${currentView === 'notation_requests' || currentView?.startsWith('notation_') ? 'text-white' : 'text-amber-700'}`} />
+                <Music className={`w-3.5 h-3.5 shrink-0 ${currentView === 'notation_requests' || currentView?.startsWith('notation_') ? 'text-white' : 'text-amber-700'}`} />
                 <span className="truncate">Song Notation</span>
               </a>
 
               <a
                 href={VIEW_URLS['store_alankars_pdf'] || '/store/100_alankars-pdf'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('store_alankars_pdf'); setShowMobileMenu(false); }}
-                className={`flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl text-xs font-bold border transition text-left cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold border transition text-left cursor-pointer ${
                   currentView === 'store_alankars_pdf'
                     ? 'bg-bamboo-900 text-white border-bamboo-950 shadow-xs'
                     : 'bg-amber-50 text-bamboo-900 border-amber-200 hover:bg-amber-100/80'
                 }`}
               >
-                <BookOpen className={`w-4 h-4 shrink-0 ${currentView === 'store_alankars_pdf' ? 'text-amber-300' : 'text-amber-700'}`} />
+                <BookOpen className={`w-3.5 h-3.5 shrink-0 ${currentView === 'store_alankars_pdf' ? 'text-amber-300' : 'text-amber-700'}`} />
                 <span className="truncate">100 Alankars PDF</span>
               </a>
 
               <a
                 href={VIEW_URLS['flute_faq'] || '/faq'}
                 onClick={(e) => { e.preventDefault(); onViewChange?.('flute_faq'); setShowMobileMenu(false); }}
-                className={`flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl text-xs font-bold border transition text-left cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold border transition text-left cursor-pointer ${
                   currentView === 'flute_faq'
                     ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                     : 'bg-bamboo-50/60 text-gray-700 border-bamboo-100 hover:bg-bamboo-100/60'
                 }`}
               >
-                <HelpCircle className={`w-4 h-4 shrink-0 ${currentView === 'flute_faq' ? 'text-white' : 'text-amber-600'}`} />
+                <HelpCircle className={`w-3.5 h-3.5 shrink-0 ${currentView === 'flute_faq' ? 'text-white' : 'text-amber-600'}`} />
                 <span className="truncate">Flute FAQ</span>
               </a>
 
@@ -1113,13 +1154,13 @@ export default function Navbar({
                 <a
                   href={VIEW_URLS['community_members'] || '/members'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('community_members'); setShowMobileMenu(false); }}
-                  className={`flex items-center gap-2 sm:gap-2.5 p-2 sm:p-2.5 rounded-xl text-xs font-bold border transition text-left cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-bold border transition text-left cursor-pointer ${
                     currentView === 'community_members'
                       ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
                       : 'bg-bamboo-50/60 text-gray-700 border-bamboo-100 hover:bg-bamboo-100/60'
                   }`}
                 >
-                  <Users className={`w-4 h-4 shrink-0 ${currentView === 'community_members' ? 'text-white' : 'text-amber-600'}`} />
+                  <Users className={`w-3.5 h-3.5 shrink-0 ${currentView === 'community_members' ? 'text-white' : 'text-amber-600'}`} />
                   <span className="truncate">Flutists</span>
                 </a>
               )}
@@ -1130,81 +1171,81 @@ export default function Navbar({
           <div>
             <button
               onClick={() => setShowMobileLearnMenu(!showMobileLearnMenu)}
-              className="w-full flex items-center justify-between p-2.5 bg-bamboo-50/80 border border-bamboo-100 rounded-xl text-xs font-bold text-bamboo-950 hover:bg-bamboo-100/80 transition cursor-pointer"
+              className="w-full flex items-center justify-between px-2.5 py-2 bg-bamboo-50/80 border border-bamboo-100 rounded-lg text-[11px] font-bold text-bamboo-950 hover:bg-bamboo-100/80 transition cursor-pointer"
             >
-              <span className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-amber-600" />
+              <span className="flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5 text-amber-600" />
                 <span>Learn Bansuri Lessons</span>
               </span>
-              <ChevronDown className={`w-4 h-4 text-bamboo-700 transition-transform ${showMobileLearnMenu ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-bamboo-700 transition-transform ${showMobileLearnMenu ? 'rotate-180' : ''}`} />
             </button>
 
             {showMobileLearnMenu && (
-              <div className="mt-2 pl-3 pr-2 py-1 space-y-1 bg-white border border-bamboo-100 rounded-xl text-left">
+              <div className="mt-1.5 pl-2.5 pr-2 py-1 space-y-0.5 bg-white border border-bamboo-100 rounded-lg text-left">
                 <a
                   href={VIEW_URLS['learn_dashboard'] || '/learn'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_dashboard'); setShowMobileMenu(false); }}
-                  className="block w-full text-left text-xs font-bold text-bamboo-900 hover:text-amber-700 py-2 border-b border-bamboo-50 cursor-pointer"
+                  className="block w-full text-left text-[11px] font-bold text-bamboo-900 hover:text-amber-700 py-1.5 border-b border-bamboo-50 cursor-pointer"
                 >
                   📚 All Lessons Dashboard
                 </a>
                 <a
                   href={VIEW_URLS['learn_intro'] || '/learn/introduction'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_intro'); setShowMobileMenu(false); }}
-                  className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 border-b border-bamboo-50 cursor-pointer"
+                  className="block w-full text-left text-[11px] text-gray-700 hover:text-bamboo-800 py-1.5 border-b border-bamboo-50 cursor-pointer"
                 >
                   1. Introduction to Bansuri
                 </a>
                 <a
                   href={VIEW_URLS['learn_choose_flute'] || '/learn/choose-flute'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_choose_flute'); setShowMobileMenu(false); }}
-                  className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 border-b border-bamboo-50 cursor-pointer"
+                  className="block w-full text-left text-[11px] text-gray-700 hover:text-bamboo-800 py-1.5 border-b border-bamboo-50 cursor-pointer"
                 >
                   2. Choose the Right Flute
                 </a>
                 <a
                   href={VIEW_URLS['learn_basics'] || '/learn/basics'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_basics'); setShowMobileMenu(false); }}
-                  className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 border-b border-bamboo-50 cursor-pointer"
+                  className="block w-full text-left text-[11px] text-gray-700 hover:text-bamboo-800 py-1.5 border-b border-bamboo-50 cursor-pointer"
                 >
                   3. The Basics &amp; Blowing
                 </a>
                 <a
                   href={VIEW_URLS['learn_fingering_chart'] || '/learn/fingering-chart'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_fingering_chart'); setShowMobileMenu(false); }}
-                  className="flex items-center justify-between w-full text-left text-xs font-bold text-amber-800 hover:text-bamboo-900 py-2 border-b border-bamboo-50 cursor-pointer"
+                  className="flex items-center justify-between w-full text-left text-[11px] font-bold text-amber-800 hover:text-bamboo-900 py-1.5 border-b border-bamboo-50 cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
-                    <CircleDot className="w-3.5 h-3.5 text-amber-600" />
+                  <span className="flex items-center gap-1.5">
+                    <CircleDot className="w-3 h-3 text-amber-600" />
                     <span>Interactive Fingering Chart</span>
                   </span>
-                  <span className="text-[9px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded-full uppercase">Chart</span>
+                  <span className="text-[8.5px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded-full uppercase">Chart</span>
                 </a>
                 <a
                   href={VIEW_URLS['learn_alankaras'] || '/learn/alankaras'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_alankaras'); setShowMobileMenu(false); }}
-                  className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 border-b border-bamboo-50 cursor-pointer"
+                  className="block w-full text-left text-[11px] text-gray-700 hover:text-bamboo-800 py-1.5 border-b border-bamboo-50 cursor-pointer"
                 >
                   4. Alankaras Practice
                 </a>
                 <a
                   href={VIEW_URLS['learn_daily_practice'] || '/learn/daily-practice-guide'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_daily_practice'); setShowMobileMenu(false); }}
-                  className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 border-b border-bamboo-50 cursor-pointer"
+                  className="block w-full text-left text-[11px] text-gray-700 hover:text-bamboo-800 py-1.5 border-b border-bamboo-50 cursor-pointer"
                 >
                   5. Daily Flute Practice Guide
                 </a>
                 <a
                   href={VIEW_URLS['learn_ma_to_pa'] || '/learn/ma-to-pa-transition-on-flute'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_ma_to_pa'); setShowMobileMenu(false); }}
-                  className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 border-b border-bamboo-50 cursor-pointer"
+                  className="block w-full text-left text-[11px] text-gray-700 hover:text-bamboo-800 py-1.5 border-b border-bamboo-50 cursor-pointer"
                 >
                   6. Ma to Pa Transition Guide
                 </a>
                 <a
                   href={VIEW_URLS['learn_raagas'] || '/learn/raagas'}
                   onClick={(e) => { e.preventDefault(); onViewChange?.('learn_raagas'); setShowMobileMenu(false); }}
-                  className="block w-full text-left text-xs text-gray-700 hover:text-bamboo-800 py-2 cursor-pointer"
+                  className="block w-full text-left text-[11px] text-gray-700 hover:text-bamboo-800 py-1.5 cursor-pointer"
                 >
                   7. Indian Classical Raagas
                 </a>
@@ -1213,14 +1254,14 @@ export default function Navbar({
           </div>
 
           {/* About Section */}
-          <div className="pt-2 border-t border-bamboo-100">
+          <div className="pt-1.5 border-t border-bamboo-100">
             <a
               href={VIEW_URLS['about_us'] || '/about'}
               onClick={(e) => { e.preventDefault(); onViewChange?.('about_us'); setShowMobileMenu(false); }}
-              className="w-full flex items-center justify-between p-2 text-xs font-semibold text-gray-600 hover:text-bamboo-900 transition cursor-pointer"
+              className="w-full flex items-center justify-between px-2 py-1 text-[11px] font-semibold text-gray-600 hover:text-bamboo-900 transition cursor-pointer"
             >
-              <span className="flex items-center gap-2">
-                <Info className="w-4 h-4 text-amber-600" />
+              <span className="flex items-center gap-1.5">
+                <Info className="w-3.5 h-3.5 text-amber-600" />
                 <span>About FluteSangam</span>
               </span>
             </a>

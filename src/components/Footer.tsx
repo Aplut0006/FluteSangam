@@ -164,6 +164,11 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
                 </Link>
               </li>
               <li>
+                <Link to="/tools/3d-bansuri-player" onClick={(e) => handleLinkClick('flute_3d', e)} className="hover:text-amber-300 transition font-bold text-amber-300">
+                  3D Bansuri Sargam Player
+                </Link>
+              </li>
+              <li>
                 <Link to="/tuner" onClick={(e) => handleLinkClick('learn_tuner', e)} className="hover:text-amber-300 transition">
                   Online Flute Tuner (440Hz)
                 </Link>

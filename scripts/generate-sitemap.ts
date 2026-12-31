@@ -102,6 +102,7 @@ const ROUTE_MOD_DATES: Record<string, string> = {
   '/tools/tabla': '2026-12-26',
   '/tools/metronome': '2026-11-15',
   '/tools/flute-note-detector': '2026-12-23',
+  '/tools/3d-bansuri-player': '2026-12-31',
   '/tools/flute-note-key-converter': '2026-10-18',
   '/learn/how-to-find-scale-of-a-song-on-flute': '2026-11-13',
   '/learn/how-to-read-bansuri-notation': '2026-10-18',
@@ -135,6 +136,7 @@ const getRouteSeoConfig = (route: string): { changefreq: string; priority: strin
     route === '/tools/tabla' ||
     route === '/tools/metronome' ||
     route === '/tools/flute-note-detector' ||
+    route === '/tools/3d-bansuri-player' ||
     route === '/tools/flute-note-key-converter' ||
     route === '/alankar-generator' ||
     route === '/faq'

@@ -33,6 +33,8 @@ export const ALANKARS_PDF_PRODUCT = {
     label: 'Christmas & New Year Sale',
     shortLabel: '20% Off',
     discountPercent: 20,
+    urgencyLabel: 'Hurry! 1 Day Left — Ends Jan 1',
+    urgencyShort: '1 Day Left · Ends Jan 1',
   },
   pricing: {
     INR: {

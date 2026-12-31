@@ -9,6 +9,8 @@ export interface StorePricingState {
   discountPercent: number;
   saleLabel: string;
   saleShortLabel: string;
+  saleUrgencyLabel: string;
+  saleUrgencyShort: string;
   receiptLabel: string;
   perAlankarShort: string;
   perAlankarLong: string;
@@ -30,6 +32,8 @@ const PRICING_BY_CURRENCY: Record<StoreCurrency, Omit<StorePricingState, 'countr
     discountPercent: ALANKARS_PDF_PRODUCT.sale.discountPercent,
     saleLabel: ALANKARS_PDF_PRODUCT.sale.label,
     saleShortLabel: ALANKARS_PDF_PRODUCT.sale.shortLabel,
+    saleUrgencyLabel: ALANKARS_PDF_PRODUCT.sale.urgencyLabel,
+    saleUrgencyShort: ALANKARS_PDF_PRODUCT.sale.urgencyShort,
     receiptLabel: ALANKARS_PDF_PRODUCT.pricing.INR.receiptLabel,
     perAlankarShort: '₹0.79 / Alankar',
     perAlankarLong: 'Less than ₹1 per Alankar',
@@ -46,6 +50,8 @@ const PRICING_BY_CURRENCY: Record<StoreCurrency, Omit<StorePricingState, 'countr
     discountPercent: ALANKARS_PDF_PRODUCT.sale.discountPercent,
     saleLabel: ALANKARS_PDF_PRODUCT.sale.label,
     saleShortLabel: ALANKARS_PDF_PRODUCT.sale.shortLabel,
+    saleUrgencyLabel: ALANKARS_PDF_PRODUCT.sale.urgencyLabel,
+    saleUrgencyShort: ALANKARS_PDF_PRODUCT.sale.urgencyShort,
     receiptLabel: ALANKARS_PDF_PRODUCT.pricing.USD.receiptLabel,
     perAlankarShort: '$0.04 / Alankar',
     perAlankarLong: 'Just $0.04 per Alankar',

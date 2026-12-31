@@ -88,6 +88,7 @@ export const VIEW_URLS: Record<string, string> = {
   'metronome': '/tools/metronome',
   'riyaz_studio': '/tools/tabla',
   'flute_note_detector': '/tools/flute-note-detector',
+  'flute_3d': '/tools/3d-bansuri-player',
   'note_key_converter': '/tools/flute-note-key-converter',
   'find_song_scale': '/learn/how-to-find-scale-of-a-song-on-flute',
   'how_to_read_bansuri_notation': '/learn/how-to-read-bansuri-notation',

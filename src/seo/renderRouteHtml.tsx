@@ -43,6 +43,7 @@ import RagaShivranjaniView from '../components/RagaShivranjaniView';
 import RagaJaunpuriView from '../components/RagaJaunpuriView';
 import FluteNoteKeyConverterView from '../components/FluteNoteKeyConverterView';
 import FluteNoteDetectorView from '../components/FluteNoteDetectorView';
+import Bansuri3DPlayerView from '../components/Bansuri3DPlayerView';
 import TanpuraDroneView from '../components/TanpuraDroneView';
 import RiyazStudio from '../riyaz/RiyazStudio';
 import MetronomeView from '../components/MetronomeView';
@@ -1059,6 +1060,69 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
                 '@type': 'ListItem',
                 'position': 3,
                 'name': 'Online Tabla & Taal Loop Player',
+                'item': canonicalUrl
+              }
+            ]
+          }
+        ]
+      }
+    };
+  }
+
+  if (cleanPath === '/tools/3d-bansuri-player' || cleanPath === '/tools/3d-flute') {
+    const title = '3D Bansuri Player Online | Sargam Notes';
+    const description = 'Play Sargam notes with an interactive 3D Bansuri Player. Enter Sa Re Ga Ma sequences and watch the corresponding flute finger positions to practise alankars, ragas and songs.';
+    const canonicalUrl = `${DOMAIN}/tools/3d-bansuri-player`;
+    return {
+      title,
+      description,
+      canonicalUrl,
+      component: Bansuri3DPlayerView,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          createWebPageSchema(canonicalUrl, title, description),
+          {
+            '@type': 'WebApplication',
+            '@id': `${canonicalUrl}#app`,
+            'name': '3D Bansuri Player – Interactive Sargam Notes & Fingering Visualizer',
+            'applicationCategory': 'MusicApplication',
+            'operatingSystem': 'All',
+            'browserRequirements': 'Requires Web Audio API (WebGL recommended, 2D SVG fallback available)',
+            'offers': {
+              '@type': 'Offer',
+              'price': '0',
+              'priceCurrency': 'USD'
+            },
+            'description': description,
+            'featureList': [
+              'Procedural 3D bamboo bansuri with animated open, half-closed, and closed finger positions',
+              'Hindustani Sargam parser supporting ASCII, Devanagari, Mandra/Taar octaves, sustains, rests, and fast grouped notes',
+              '13 standard bansuri scales defaulting to G Bass (Sa = G4, 392.0 Hz)',
+              'Real G Bass bansuri sample engine with seamless sustain looping and warm synth preview fallback',
+              'Camera presets (Player POV, Front View, Top-Down), Left/Right-handed grip flip, and 2D/3D toggle'
+            ]
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': [
+              {
+                '@type': 'ListItem',
+                'position': 1,
+                'name': 'Home',
+                'item': DOMAIN
+              },
+              {
+                '@type': 'ListItem',
+                'position': 2,
+                'name': 'Practice Tools',
+                'item': `${DOMAIN}/learn`
+              },
+              {
+                '@type': 'ListItem',
+                'position': 3,
+                'name': '3D Bansuri Player',
                 'item': canonicalUrl
               }
             ]

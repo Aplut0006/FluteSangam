@@ -67,6 +67,7 @@ const RagaShivranjaniView = lazyWithRetry(() => import('./components/RagaShivran
 const RagaJaunpuriView = lazyWithRetry(() => import('./components/RagaJaunpuriView'));
 const FluteNoteKeyConverterView = lazyWithRetry(() => import('./components/FluteNoteKeyConverterView'));
 const FluteNoteDetectorView = lazyWithRetry(() => import('./components/FluteNoteDetectorView'));
+const Bansuri3DPlayerView = lazyWithRetry(() => import('./components/Bansuri3DPlayerView'));
 const TanpuraDroneView = lazyWithRetry(() => import('./components/TanpuraDroneView'));
 const MetronomeView = lazyWithRetry(() => import('./components/MetronomeView'));
 const RiyazStudio = lazyWithRetry(() => import('./riyaz/RiyazStudio'));
@@ -303,6 +304,10 @@ export default function App() {
       }
     }
 
+    if (cleanPath === '/tools/3d-flute') {
+      return 'flute_3d';
+    }
+
     const matchingView = Object.keys(VIEW_URLS).find(v => VIEW_URLS[v as AppView] === cleanPath) as AppView;
     return matchingView || (cleanPath === '/' ? 'home' : 'not_found');
   };
@@ -415,6 +420,10 @@ export default function App() {
       case 'flute_note_detector':
         title = 'Flute Note Detector – Live Notes & Pitch | FluteSangam';
         description = 'Play your flute or bansuri and see every note live in order—Sargam, Western notes, octave, and frequency (Hz). Free online tool using your mic.';
+        break;
+      case 'flute_3d':
+        title = '3D Bansuri Player Online | Sargam Notes';
+        description = 'Play Sargam notes with an interactive 3D Bansuri Player. Enter Sa Re Ga Ma sequences and watch the corresponding flute finger positions to practise alankars, ragas and songs.';
         break;
       case 'tanpura':
         title = 'Online Tanpura for Riyaz & Flute | FluteSangam';
@@ -760,6 +769,8 @@ export default function App() {
       modDate = '2026-11-07T00:00:00Z';
     } else if (currentView === 'flute_note_detector') {
       modDate = '2026-12-23T00:00:00Z';
+    } else if (currentView === 'flute_3d') {
+      modDate = '2026-12-29T00:00:00Z';
     } else if (currentView.startsWith('raga_')) {
       modDate = '2026-11-13T00:00:00Z';
     } else if (currentView === 'learn_raagas' || currentView === 'learn_scales_octaves') {
@@ -921,6 +932,8 @@ export default function App() {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Flute Note & Key Converter', 'item': 'https://flutesangam.com/tools/flute-note-key-converter' });
     } else if (currentView === 'flute_note_detector') {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Flute Note Detector', 'item': 'https://flutesangam.com/tools/flute-note-detector' });
+    } else if (currentView === 'flute_3d') {
+      breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': '3D Bansuri Player', 'item': 'https://flutesangam.com/tools/3d-bansuri-player' });
     } else if (currentView === 'flute_faq') {
       breadcrumbItems.push({ '@type': 'ListItem', 'position': 2, 'name': 'Flute FAQ', 'item': 'https://flutesangam.com/faq' });
       if (location.pathname.startsWith('/faq/')) {
@@ -1650,6 +1663,8 @@ export default function App() {
           <LearnTunerView onViewChange={handleViewChange} />
         ) : currentView === 'flute_note_detector' ? (
           <FluteNoteDetectorView onViewChange={handleViewChange} />
+        ) : currentView === 'flute_3d' ? (
+          <Bansuri3DPlayerView onNavigate={handleViewChange} />
         ) : currentView === 'tanpura' ? (
           <TanpuraDroneView onViewChange={handleViewChange} onBackToHomepage={() => handleViewChange('home')} />
         ) : currentView === 'metronome' ? (
@@ -2040,12 +2055,12 @@ export default function App() {
 
           <FluteSangamChatbot 
             onViewChange={handleViewChange}
-            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView === 'flute_note_detector' || currentView === 'note_key_converter'}
+            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView === 'flute_note_detector' || currentView === 'flute_3d' || currentView === 'note_key_converter'}
             onOpenChange={setIsChatbotOpen}
           />
 
           <ScrollToTopButton 
-            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || isChatbotOpen}
+            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView === 'flute_3d' || isChatbotOpen}
           />
         </React.Suspense>
       </ErrorBoundary>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock } from 'lucide-react';
 import { AppView } from '../types';
 import { ALANKARS_PDF_PRODUCT } from '../data/storeProducts';
 import { useStorePricing } from '../hooks/useStorePricing';
@@ -59,6 +59,10 @@ export const AlankarsPdfPromoCard: React.FC<AlankarsPdfPromoCardProps> = ({
                   {pricing.originalDisplayPrice}
                 </span>
               </span>
+              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">
+                <Clock className="w-2.5 h-2.5 shrink-0" />
+                <span>{pricing.saleUrgencyShort}</span>
+              </span>
             </div>
 
             <h3 className="text-sm sm:text-base font-display font-bold text-bamboo-950 leading-snug group-hover:text-amber-900 transition-colors">
@@ -73,8 +77,8 @@ export const AlankarsPdfPromoCard: React.FC<AlankarsPdfPromoCardProps> = ({
 
         {/* Low-friction sample-first CTA */}
         <div className="shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-1 sm:pt-0 border-t sm:border-t-0 border-amber-200/60">
-          <span className="text-[11px] font-medium text-slate-500 sm:text-right">
-            6 free pages inside
+          <span className="text-[11px] font-semibold text-rose-700 sm:text-right">
+            Hurry — ends tomorrow (Jan 1)
           </span>
           <span className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-bamboo-900 group-hover:bg-amber-800 text-white font-display font-bold text-xs shadow-2xs transition-colors whitespace-nowrap">
             <span>See Free Samples</span>
