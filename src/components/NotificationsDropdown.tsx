@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { AppNotification, UserProfile } from '../types';
-import { subscribeToNotifications, markNotificationAsRead, markAllNotificationsAsRead } from '../lib/db';
 import { Bell, Heart, MessageSquare, CheckCheck, X } from 'lucide-react';
 
 interface NotificationsDropdownProps {
@@ -30,10 +29,16 @@ export default function NotificationsDropdown({ currentUser, onSelectPost }: Not
   useEffect(() => {
     const uid = currentUser?.uid;
     if (!uid) return;
-    const unsubscribe = subscribeToNotifications(uid, (data) => {
-      setNotifications(data);
-    }, 25);
+    let isActive = true;
+    let unsubscribe: (() => void) | undefined;
+    import('../lib/db').then(({ subscribeToNotifications }) => {
+      if (!isActive) return;
+      unsubscribe = subscribeToNotifications(uid, (data) => {
+        setNotifications(data);
+      }, 25);
+    }).catch(() => {});
     return () => {
+      isActive = false;
       if (unsubscribe) unsubscribe();
     };
   }, [currentUser?.uid]);
@@ -58,6 +63,7 @@ export default function NotificationsDropdown({ currentUser, onSelectPost }: Not
 
   const handleNotificationClick = async (notification: AppNotification) => {
     if (!notification.read) {
+      const { markNotificationAsRead } = await import('../lib/db');
       await markNotificationAsRead(notification.id);
     }
     setIsOpen(false);
@@ -65,6 +71,7 @@ export default function NotificationsDropdown({ currentUser, onSelectPost }: Not
   };
 
   const handleMarkAllRead = async () => {
+    const { markAllNotificationsAsRead } = await import('../lib/db');
     await markAllNotificationsAsRead(currentUser.uid);
   };
 

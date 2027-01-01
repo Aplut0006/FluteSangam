@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { Home, BookOpen, Music, FileMusic } from 'lucide-react';
 import { AppView, UserProfile } from '../types';
 import { VIEW_URLS } from '../routes';
@@ -94,24 +93,17 @@ export default function MobileBottomNav({
             >
               {/* Active Animated Pill */}
               {active && (
-                <motion.div
-                  layoutId="mobileNavActivePill"
-                  className="absolute inset-x-1.5 inset-y-0.5 bg-gradient-to-b from-bamboo-100/90 to-amber-100/70 border border-amber-300/60 rounded-xl shadow-2xs -z-0"
-                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                />
+                <div className="absolute inset-x-1.5 inset-y-0.5 bg-gradient-to-b from-bamboo-100/90 to-amber-100/70 border border-amber-300/60 rounded-xl shadow-2xs -z-0 transition-all duration-200" />
               )}
 
-              {/* Icon Container with Springs */}
-              <motion.div 
-                className="relative z-10 flex items-center justify-center"
-                animate={{
-                  scale: active ? 1.12 : 1,
-                  y: active ? -1 : 0
-                }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+              {/* Icon Container with subtle CSS lift */}
+              <div
+                className={`relative z-10 flex items-center justify-center transition-transform duration-200 ${
+                  active ? 'scale-110 -translate-y-0.5' : 'scale-100'
+                }`}
               >
                 <Icon className={`w-5 h-5 transition-colors ${active ? 'text-bamboo-850 stroke-[2.25]' : 'stroke-[1.75]'}`} />
-              </motion.div>
+              </div>
 
               {/* Label */}
               <span className={`text-[10px] mt-1 font-medium tracking-tight relative z-10 transition-colors ${
@@ -122,11 +114,7 @@ export default function MobileBottomNav({
 
               {/* Top active dot indicator */}
               {active && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="absolute top-0.5 w-1 h-1 rounded-full bg-amber-600"
-                />
+                <div className="absolute top-0.5 w-1 h-1 rounded-full bg-amber-600 transition-opacity duration-200" />
               )}
             </a>
           );

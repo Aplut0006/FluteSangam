@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { 
   Wind, Music, BookOpen, Clock, ArrowRight, Play, CheckCircle2, 
   Sliders, Radio, Award, Compass, MessageSquare, Plus, FileText, User, Users,
@@ -525,19 +524,14 @@ export default function HomepageOverview({
             const IconComp = module.icon;
             const targetUrl = VIEW_URLS[module.view] || '/learn';
             return (
-              <motion.a 
+              <a 
                 key={module.id}
                 href={targetUrl}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: idx * 0.08 }}
-                whileHover={{ y: -5 }}
                 onClick={(e) => {
                   e.preventDefault();
                   onViewChange(module.view);
                 }}
-                className="bg-gradient-to-b from-white to-amber-50/30 rounded-2xl p-5 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 transition-all cursor-pointer group flex flex-col justify-between space-y-4 relative overflow-hidden text-left"
+                className="bg-gradient-to-b from-white to-amber-50/30 rounded-2xl p-5 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 hover:-translate-y-1 transition-all cursor-pointer group flex flex-col justify-between space-y-4 relative overflow-hidden text-left"
               >
                 {/* Subtle background glow */}
                 <div className="absolute top-0 right-0 w-24 h-24 bg-amber-400/5 rounded-full blur-xl group-hover:bg-amber-400/15 transition-all pointer-events-none" />
@@ -578,7 +572,7 @@ export default function HomepageOverview({
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
-              </motion.a>
+              </a>
             );
           })}
         </div>
@@ -616,19 +610,14 @@ export default function HomepageOverview({
           {featuredRaagas.map((raga, idx) => {
             const targetUrl = VIEW_URLS[raga.view] || '/learn/raagas';
             return (
-              <motion.a
+              <a
                 key={raga.name}
                 href={targetUrl}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.1 }}
-                whileHover={{ y: -5 }}
                 onClick={(e) => {
                   e.preventDefault();
                   onViewChange(raga.view);
                 }}
-                className="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 transition-all cursor-pointer group space-y-4 flex flex-col justify-between relative overflow-hidden text-left"
+                className="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 hover:-translate-y-1 transition-all cursor-pointer group space-y-4 flex flex-col justify-between relative overflow-hidden text-left"
               >
                 {/* Header Badge Strip */}
                 <div className="space-y-3">
@@ -688,7 +677,7 @@ export default function HomepageOverview({
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
-              </motion.a>
+              </a>
             );
           })}
         </div>
@@ -726,19 +715,14 @@ export default function HomepageOverview({
           {featuredSongNotations.map((song, idx) => {
             const targetUrl = VIEW_URLS[song.view] || '/notations';
             return (
-              <motion.a
+              <a
                 key={song.title}
                 href={targetUrl}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.1 }}
-                whileHover={{ y: -5 }}
                 onClick={(e) => {
                   e.preventDefault();
                   onViewChange(song.view);
                 }}
-                className="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 transition-all cursor-pointer group space-y-4 flex flex-col justify-between relative overflow-hidden text-left"
+                className="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 hover:-translate-y-1 transition-all cursor-pointer group space-y-4 flex flex-col justify-between relative overflow-hidden text-left"
               >
                 {/* Header Badges */}
                 <div className="space-y-3">
@@ -797,7 +781,7 @@ export default function HomepageOverview({
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
-              </motion.a>
+              </a>
             );
           })}
         </div>
@@ -825,19 +809,14 @@ export default function HomepageOverview({
             const IconComp = tool.icon;
             const targetUrl = VIEW_URLS[tool.view] || '/tuner';
             return (
-              <motion.a 
+              <a 
                 key={tool.title}
                 href={targetUrl}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: idx * 0.08 }}
-                whileHover={{ y: -5 }}
                 onClick={(e) => {
                   e.preventDefault();
                   onViewChange(tool.view);
                 }}
-                className="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 transition-all cursor-pointer group space-y-4 flex flex-col justify-between relative overflow-hidden text-left"
+                className="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 hover:-translate-y-1 transition-all cursor-pointer group space-y-4 flex flex-col justify-between relative overflow-hidden text-left"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -875,7 +854,7 @@ export default function HomepageOverview({
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
-              </motion.a>
+              </a>
             );
           })}
         </div>
@@ -902,15 +881,10 @@ export default function HomepageOverview({
           {latestArticles.map((article, idx) => {
             const targetUrl = VIEW_URLS[article.targetView] || '/learn';
             return (
-              <motion.article
+              <article
                 key={idx}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.1 }}
-                whileHover={{ y: -5 }}
                 onClick={() => onViewChange(article.targetView)}
-                className="bg-white rounded-2xl p-6 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 transition-all cursor-pointer group space-y-4 flex flex-col justify-between relative overflow-hidden"
+                className="bg-white rounded-2xl p-6 border border-amber-200/80 shadow-2xs hover:shadow-md hover:border-amber-400 hover:-translate-y-1 transition-all cursor-pointer group space-y-4 flex flex-col justify-between relative overflow-hidden"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-[11px]">
@@ -961,7 +935,7 @@ export default function HomepageOverview({
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </a>
-              </motion.article>
+              </article>
             );
           })}
         </div>

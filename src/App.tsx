@@ -1,12 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { auth, isAuthTransitionInProgress } from './lib/firebase';
-import { seedDatabaseIfEmpty, getPostsPage, getUserProfile, getUserProfileByEmail, subscribeToUnreadMessages, getPost, createUserProfile, generateUniqueUsername, markUserAsDeletedInFirestore, deletePost } from './lib/db';
 import type { QueryDocumentSnapshot, DocumentData } from 'firebase/firestore';
 import { STATIC_INITIAL_POSTS } from './data/mockPosts';
 import { VIEW_URLS } from './routes';
 import { UserProfile, Post, AppView } from './types';
-import { motion, AnimatePresence } from 'motion/react';
 
 import { lazyWithRetry } from './lib/lazyWithRetry';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -1104,25 +1101,52 @@ export default function App() {
       // Remove Auto Ad insertions if dynamically injected
       const autoAds = document.querySelectorAll('.google-auto-placed, ins.adsbygoogle');
       autoAds.forEach(el => el.remove());
-    } else {
-      // On regular educational pages, ensure AdSense script & meta tag exist
-      let adMeta = document.querySelector('meta[name="google-adsense-account"]');
-      if (!adMeta) {
-        adMeta = document.createElement('meta');
-        adMeta.setAttribute('name', 'google-adsense-account');
-        adMeta.setAttribute('content', 'ca-pub-1813736970267098');
-        document.head.appendChild(adMeta);
-      }
-
-      let adScript = document.querySelector('script[src*="adsbygoogle.js"]');
-      if (!adScript) {
-        adScript = document.createElement('script');
-        adScript.setAttribute('async', '');
-        adScript.setAttribute('src', 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1813736970267098');
-        adScript.setAttribute('crossorigin', 'anonymous');
-        document.head.appendChild(adScript);
-      }
+      return;
     }
+
+    // On regular educational pages, ensure AdSense verification meta tag exists immediately
+    let adMeta = document.querySelector('meta[name="google-adsense-account"]');
+    if (!adMeta) {
+      adMeta = document.createElement('meta');
+      adMeta.setAttribute('name', 'google-adsense-account');
+      adMeta.setAttribute('content', 'ca-pub-1813736970267098');
+      document.head.appendChild(adMeta);
+    }
+
+    // If script is already present, nothing else to do
+    if (document.querySelector('script[src*="adsbygoogle.js"]')) {
+      return;
+    }
+
+    // Defer AdSense script loading until first user interaction or idle timeout to protect LCP/CLS
+    let loaded = false;
+    let fallbackTimer: number | null = null;
+    const interactionEvents = ['touchstart', 'scroll', 'mousemove', 'click', 'keydown'];
+
+    const loadAdSense = () => {
+      if (loaded) return;
+      loaded = true;
+      cleanup();
+      if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
+      const adScript = document.createElement('script');
+      adScript.setAttribute('async', '');
+      adScript.setAttribute('src', 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1813736970267098');
+      adScript.setAttribute('crossorigin', 'anonymous');
+      document.head.appendChild(adScript);
+    };
+
+    const cleanup = () => {
+      interactionEvents.forEach(ev => window.removeEventListener(ev, loadAdSense));
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+    };
+
+    interactionEvents.forEach(ev => window.addEventListener(ev, loadAdSense, { once: true, passive: true }));
+    fallbackTimer = window.setTimeout(loadAdSense, 3000);
+
+    return cleanup;
   }, [currentView]);
 
 
@@ -1137,7 +1161,7 @@ export default function App() {
         if (foundPost) {
           handleViewChange('post-detail', { postId, post: foundPost }, false);
         } else {
-          getPost(postId).then((fetchedPost) => {
+          import('./lib/db').then(({ getPost }) => getPost(postId)).then((fetchedPost) => {
             if (fetchedPost) {
               handleViewChange('post-detail', { postId, post: fetchedPost }, false);
             } else {
@@ -1291,16 +1315,26 @@ export default function App() {
     handleViewChange('chats');
   };
 
-  // 1. Initial Auth check (runs once on mount)
+  // 1. Initial Auth check (loads immediately for returning logged-in users or community/auth routes;
+  //    defers until interaction/idle for logged-out visitors on educational pages to keep LCP fast)
+  const authInitStartedRef = useRef(false);
+  const authUnsubscribeRef = useRef<(() => void) | null>(null);
+
   useEffect(() => {
-    let unsubscribeAuth: (() => void) | null = null;
+    if (typeof window === 'undefined') return;
 
-    const initAuth = async () => {
-      // Dynamically import firebase/auth so it is not in the critical bundle
+    const startAuthListener = async () => {
+      if (authInitStartedRef.current) return;
+      authInitStartedRef.current = true;
+
       try {
-        const { onAuthStateChanged, signOut } = await import('firebase/auth');
+        const [{ onAuthStateChanged, signOut }, { auth, isAuthTransitionInProgress }, { getUserProfile, getUserProfileByEmail }] = await Promise.all([
+          import('firebase/auth'),
+          import('./lib/firebase'),
+          import('./lib/db'),
+        ]);
 
-        unsubscribeAuth = onAuthStateChanged(auth, async (firebaseUser) => {
+        authUnsubscribeRef.current = onAuthStateChanged(auth, async (firebaseUser) => {
           if (firebaseUser) {
             // Wait until active email signup/sign-in finishes saving the Firestore profile & sending verification
             if (isAuthTransitionInProgress()) {
@@ -1310,6 +1344,7 @@ export default function App() {
             const isPasswordProvider = firebaseUser.providerData.some(p => p.providerId === 'password') || (!firebaseUser.providerData.length && !firebaseUser.emailVerified);
             if (isPasswordProvider && !firebaseUser.emailVerified) {
               await signOut(auth);
+              try { localStorage.removeItem('fs_auth_hint'); } catch {}
               setCurrentUser(null);
               return;
             }
@@ -1333,31 +1368,89 @@ export default function App() {
 
             if (profile && (profile.isDeleted || profile.status === 'deleted')) {
               await signOut(auth);
+              try { localStorage.removeItem('fs_auth_hint'); } catch {}
               setCurrentUser(null);
               return;
             }
             if (profile) {
+              try { localStorage.setItem('fs_auth_hint', '1'); } catch {}
               setCurrentUser({
                 ...profile,
                 email: profile.email || firebaseUser.email || ''
               });
             } else {
               await signOut(auth);
+              try { localStorage.removeItem('fs_auth_hint'); } catch {}
               setCurrentUser(null);
             }
           } else {
+            try { localStorage.removeItem('fs_auth_hint'); } catch {}
             setCurrentUser(null);
           }
         });
       } catch (err) {
+        authInitStartedRef.current = false;
         console.warn("Auth initialization warning:", err);
       }
     };
 
-    initAuth();
+    const hasStoredSession = () => {
+      try {
+        if (localStorage.getItem('fs_auth_hint') === '1') return true;
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith('firebase:authUser:')) return true;
+        }
+      } catch {}
+      return false;
+    };
 
+    const pathname = window.location.pathname.toLowerCase();
+    const isCommunityOrAuthRoute =
+      currentView === 'community' ||
+      currentView === 'post-detail' ||
+      currentView === 'community_members' ||
+      currentView === 'user-profile' ||
+      currentView === 'chats' ||
+      pathname === '/community' ||
+      pathname.startsWith('/post/') ||
+      pathname.startsWith('/profile/') ||
+      pathname === '/members' ||
+      pathname === '/chats' ||
+      pathname === '/login' ||
+      pathname === '/signup';
+
+    if (authModalOpen || isCommunityOrAuthRoute || hasStoredSession()) {
+      void startAuthListener();
+      return;
+    }
+
+    const interactionEvents = ['touchstart', 'scroll', 'mousemove', 'click', 'keydown'];
+    let timerId: number | null = null;
+    const triggerAuth = () => {
+      cleanup();
+      void startAuthListener();
+    };
+    const cleanup = () => {
+      interactionEvents.forEach(ev => window.removeEventListener(ev, triggerAuth));
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+    };
+
+    interactionEvents.forEach(ev => window.addEventListener(ev, triggerAuth, { once: true, passive: true }));
+    timerId = window.setTimeout(triggerAuth, 3500);
+
+    return cleanup;
+  }, [currentView, authModalOpen]);
+
+  useEffect(() => {
     return () => {
-      if (unsubscribeAuth) unsubscribeAuth();
+      if (authUnsubscribeRef.current) {
+        authUnsubscribeRef.current();
+        authUnsubscribeRef.current = null;
+      }
     };
   }, []);
 
@@ -1372,28 +1465,30 @@ export default function App() {
     let isActive = true;
     setLoading(postsFetchedAtRef.current === 0);
 
-    getPostsPage(10, null)
-      .then(({ posts: loadedPosts, lastDoc, hasMore }) => {
-        if (!isActive) return;
-        postsFetchedAtRef.current = Date.now();
-        postsLastDocRef.current = lastDoc;
-        setHasMorePosts(hasMore);
-        if (loadedPosts && loadedPosts.length > 0) {
-          const mergedMap = new Map<string, Post>();
-          for (const p of loadedPosts) {
-            mergedMap.set(p.id, p);
-          }
-          for (const sp of STATIC_INITIAL_POSTS) {
-            if (!mergedMap.has(sp.id)) {
-              mergedMap.set(sp.id, sp);
+    import('./lib/db')
+      .then(({ getPostsPage, seedDatabaseIfEmpty }) =>
+        getPostsPage(10, null).then(({ posts: loadedPosts, lastDoc, hasMore }) => {
+          if (!isActive) return;
+          postsFetchedAtRef.current = Date.now();
+          postsLastDocRef.current = lastDoc;
+          setHasMorePosts(hasMore);
+          if (loadedPosts && loadedPosts.length > 0) {
+            const mergedMap = new Map<string, Post>();
+            for (const p of loadedPosts) {
+              mergedMap.set(p.id, p);
             }
+            for (const sp of STATIC_INITIAL_POSTS) {
+              if (!mergedMap.has(sp.id)) {
+                mergedMap.set(sp.id, sp);
+              }
+            }
+            setPosts(Array.from(mergedMap.values()));
+          } else {
+            // Keep STATIC_INITIAL_POSTS visible and seed in background
+            seedDatabaseIfEmpty().catch(() => {});
           }
-          setPosts(Array.from(mergedMap.values()));
-        } else {
-          // Keep STATIC_INITIAL_POSTS visible and seed in background
-          seedDatabaseIfEmpty().catch(() => {});
-        }
-      })
+        })
+      )
       .catch((err) => {
         console.warn("Posts fetch warning:", err);
       })
@@ -1410,6 +1505,7 @@ export default function App() {
     if (loadingMorePosts || !hasMorePosts || !postsLastDocRef.current) return;
     setLoadingMorePosts(true);
     try {
+      const { getPostsPage } = await import('./lib/db');
       const { posts: nextPosts, lastDoc, hasMore } = await getPostsPage(10, postsLastDocRef.current);
       postsLastDocRef.current = lastDoc;
       setHasMorePosts(hasMore);
@@ -1438,67 +1534,72 @@ export default function App() {
     }
 
     let isActive = true;
+    let unsubscribeUnread: (() => void) | undefined;
 
-    // Subscribe to unread messages destined for the current user
-    const unsubscribeUnread = subscribeToUnreadMessages(uid, (unreadMsgs) => {
-      setUnreadCount(unreadMsgs.length);
+    import('./lib/db').then(({ subscribeToUnreadMessages, getUserProfile }) => {
+      if (!isActive) return;
 
-      // If we are currently in chats view, we don't want to show notifications/toasts
-      if (currentViewRef.current === 'chats') {
-        unreadMsgs.forEach(m => notifiedMessageIdsRef.current.add(m.id));
-        return;
-      }
+      // Subscribe to unread messages destined for the current user
+      unsubscribeUnread = subscribeToUnreadMessages(uid, (unreadMsgs) => {
+        setUnreadCount(unreadMsgs.length);
 
-      // Check if there is any new unread message that hasn't been notified yet
-      const newUnread = unreadMsgs.find(m => !notifiedMessageIdsRef.current.has(m.id));
-      if (!newUnread) return;
-
-      // Mark it as notified immediately so duplicate snapshots never re-trigger
-      notifiedMessageIdsRef.current.add(newUnread.id);
-
-      const showToast = (sender?: UserProfile | null) => {
-        if (!isActive || currentViewRef.current === 'chats') return;
-        const senderName = sender?.displayName || "Fellow Flutist";
-        const senderPhoto = sender?.photoURL || "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix";
-
-        setActiveNotification({
-          id: newUnread.id,
-          senderName,
-          senderPhoto,
-          text: newUnread.imageUrl ? "📷 Sent an image attachment" : newUnread.text,
-          chatId: newUnread.chatId,
-          targetUser: sender || { uid: newUnread.senderId, displayName: senderName, photoURL: senderPhoto }
-        });
-
-        if (notificationTimerRef.current) {
-          clearTimeout(notificationTimerRef.current);
+        // If we are currently in chats view, we don't want to show notifications/toasts
+        if (currentViewRef.current === 'chats') {
+          unreadMsgs.forEach(m => notifiedMessageIdsRef.current.add(m.id));
+          return;
         }
-        notificationTimerRef.current = setTimeout(() => {
-          setActiveNotification(prev => prev?.id === newUnread.id ? null : prev);
-        }, 5000);
-      };
 
-      // Look up sender profile from cache first, or fetch just that single document once
-      const cachedSender = senderProfileCacheRef.current.get(newUnread.senderId);
-      if (cachedSender) {
-        showToast(cachedSender);
-      } else {
-        getUserProfile(newUnread.senderId)
-          .then((profile) => {
-            if (profile) {
-              senderProfileCacheRef.current.set(newUnread.senderId, profile);
-            }
-            showToast(profile);
-          })
-          .catch(() => {
-            showToast(null);
+        // Check if there is any new unread message that hasn't been notified yet
+        const newUnread = unreadMsgs.find(m => !notifiedMessageIdsRef.current.has(m.id));
+        if (!newUnread) return;
+
+        // Mark it as notified immediately so duplicate snapshots never re-trigger
+        notifiedMessageIdsRef.current.add(newUnread.id);
+
+        const showToast = (sender?: UserProfile | null) => {
+          if (!isActive || currentViewRef.current === 'chats') return;
+          const senderName = sender?.displayName || "Fellow Flutist";
+          const senderPhoto = sender?.photoURL || "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix";
+
+          setActiveNotification({
+            id: newUnread.id,
+            senderName,
+            senderPhoto,
+            text: newUnread.imageUrl ? "📷 Sent an image attachment" : newUnread.text,
+            chatId: newUnread.chatId,
+            targetUser: sender || { uid: newUnread.senderId, displayName: senderName, photoURL: senderPhoto }
           });
-      }
-    });
+
+          if (notificationTimerRef.current) {
+            clearTimeout(notificationTimerRef.current);
+          }
+          notificationTimerRef.current = setTimeout(() => {
+            setActiveNotification(prev => prev?.id === newUnread.id ? null : prev);
+          }, 5000);
+        };
+
+        // Look up sender profile from cache first, or fetch just that single document once
+        const cachedSender = senderProfileCacheRef.current.get(newUnread.senderId);
+        if (cachedSender) {
+          showToast(cachedSender);
+        } else {
+          getUserProfile(newUnread.senderId)
+            .then((profile) => {
+              if (profile) {
+                senderProfileCacheRef.current.set(newUnread.senderId, profile);
+              }
+              showToast(profile);
+            })
+            .catch(() => {
+              showToast(null);
+            });
+        }
+      });
+    }).catch(() => {});
 
     return () => {
       isActive = false;
-      unsubscribeUnread();
+      if (unsubscribeUnread) unsubscribeUnread();
       if (notificationTimerRef.current) {
         clearTimeout(notificationTimerRef.current);
         notificationTimerRef.current = null;
@@ -1560,6 +1661,7 @@ export default function App() {
 
   const handleDeletePost = async (postId: string) => {
     try {
+      const { deletePost } = await import('./lib/db');
       await deletePost(postId);
       setPosts(prev => prev.filter(p => p.id !== postId));
     } catch (err) {
@@ -1568,12 +1670,14 @@ export default function App() {
   };
 
   const handleAuthSuccess = (profile: UserProfile) => {
+    try { localStorage.setItem('fs_auth_hint', '1'); } catch {}
     setCurrentUser(profile);
   };
 
   const handleSelectPostById = async (postId: string) => {
     let targetPost = posts.find(p => p.id === postId);
     if (!targetPost) {
+      const { getPost } = await import('./lib/db');
       targetPost = (await getPost(postId)) || undefined;
     }
     if (targetPost) {
@@ -2066,63 +2170,58 @@ export default function App() {
       </ErrorBoundary>
 
       {/* Floating Real-Time Notifications Toast */}
-      <AnimatePresence>
-        {activeNotification && (
-          <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="fixed bottom-6 right-6 z-50 max-w-sm w-80 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-200 shadow-xl overflow-hidden flex items-start gap-3 p-4"
-            id="floating-message-notification-toast"
-          >
-            <div className="relative shrink-0 mt-0.5">
-              <img
-                src={activeNotification.senderPhoto}
-                alt={activeNotification.senderName}
-                className="w-10 h-10 rounded-full object-cover border border-amber-300 shadow-3xs"
-                referrerPolicy="no-referrer"
-              />
-              <span className="absolute -bottom-1 -right-1 bg-yellow-500 text-white p-0.5 rounded-full border border-white">
-                <Bell className="w-2.5 h-2.5 animate-bounce" />
-              </span>
-            </div>
+      {activeNotification && (
+        <div
+          className="fixed bottom-6 right-6 z-50 max-w-sm w-80 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl border border-amber-200 shadow-xl overflow-hidden flex items-start gap-3 p-4 transition-all duration-200"
+          id="floating-message-notification-toast"
+        >
+          <div className="relative shrink-0 mt-0.5">
+            <img
+              src={activeNotification.senderPhoto}
+              alt={activeNotification.senderName}
+              className="w-10 h-10 rounded-full object-cover border border-amber-300 shadow-3xs"
+              referrerPolicy="no-referrer"
+            />
+            <span className="absolute -bottom-1 -right-1 bg-yellow-500 text-white p-0.5 rounded-full border border-white">
+              <Bell className="w-2.5 h-2.5 animate-bounce" />
+            </span>
+          </div>
+          
+          <div className="flex-1 min-w-0 space-y-1">
+            <h4 className="font-bold text-[11px] text-gray-800 leading-none">
+              New Message from {activeNotification.senderName}
+            </h4>
+            <p className="text-[11px] text-gray-500 truncate leading-relaxed">
+              {activeNotification.text}
+            </p>
             
-            <div className="flex-1 min-w-0 space-y-1">
-              <h4 className="font-bold text-[11px] text-gray-800 leading-none">
-                New Message from {activeNotification.senderName}
-              </h4>
-              <p className="text-[11px] text-gray-500 truncate leading-relaxed">
-                {activeNotification.text}
-              </p>
-              
-              <div className="flex items-center gap-2 pt-2.5">
-                <button
-                  onClick={() => {
-                    handleStartChat(activeNotification.targetUser);
-                    setActiveNotification(null);
-                  }}
-                  className="px-3.5 py-1 bg-bamboo-700 hover:bg-bamboo-800 text-white font-bold text-[10px] uppercase tracking-wider rounded-lg transition cursor-pointer shadow-3xs"
-                >
-                  Reply
-                </button>
-                <button
-                  onClick={() => setActiveNotification(null)}
-                  className="px-3 py-1 bg-gray-50 hover:bg-gray-100 text-gray-500 font-semibold text-[10px] uppercase rounded-lg transition cursor-pointer"
-                >
-                  Dismiss
-                </button>
-              </div>
+            <div className="flex items-center gap-2 pt-2.5">
+              <button
+                onClick={() => {
+                  handleStartChat(activeNotification.targetUser);
+                  setActiveNotification(null);
+                }}
+                className="px-3.5 py-1 bg-bamboo-700 hover:bg-bamboo-800 text-white font-bold text-[10px] uppercase tracking-wider rounded-lg transition cursor-pointer shadow-3xs"
+              >
+                Reply
+              </button>
+              <button
+                onClick={() => setActiveNotification(null)}
+                className="px-3 py-1 bg-gray-50 hover:bg-gray-100 text-gray-500 font-semibold text-[10px] uppercase rounded-lg transition cursor-pointer"
+              >
+                Dismiss
+              </button>
             </div>
+          </div>
 
-            <button
-              onClick={() => setActiveNotification(null)}
-              className="text-gray-400 hover:text-gray-600 shrink-0 p-0.5 cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <button
+            onClick={() => setActiveNotification(null)}
+            className="text-gray-400 hover:text-gray-600 shrink-0 p-0.5 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
       <MobileBottomNav
         currentView={currentView}
         onViewChange={handleViewChange}

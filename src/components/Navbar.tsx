@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { UserProfile, AppView } from '../types';
 import { VIEW_URLS } from '../routes';
-import { auth } from '../lib/firebase';
-import { updateUserProfile, isEmailTaken, isPhoneTaken, isUsernameTaken, deleteUserAccount } from '../lib/db';
 import { Music, LogOut, User, Globe, Edit3, Check, X, ShieldAlert, MapPin, Feather, Phone, Mail, MessageSquare, Wind, BookOpen, ChevronDown, Users, Zap, Menu, Info, Radio, Trash2, Sliders, CircleDot, HelpCircle, Clock, Mic, Box } from 'lucide-react';
 import { CARTOON_AVATARS, getDeterministicAvatar, getSafeAvatarUrl } from '../constants/avatars';
 import NotificationsDropdown from './NotificationsDropdown';
@@ -68,17 +66,26 @@ export default function Navbar({
     }
     setDeleting(true);
     try {
-      const { signOut } = await import('firebase/auth');
+      const [{ signOut }, { auth }, { deleteUserAccount }] = await Promise.all([
+        import('firebase/auth'),
+        import('../lib/firebase'),
+        import('../lib/db'),
+      ]);
       await deleteUserAccount(currentUser.uid);
       await signOut(auth);
+      try { localStorage.removeItem('fs_auth_hint'); } catch {}
       onLogout();
       setIsEditingProfile(false);
       setShowProfileDropdown(false);
       alert("Your account has been deleted.");
     } catch (err: any) {
       console.error("Error deleting account:", err);
-      const { signOut } = await import('firebase/auth');
+      const [{ signOut }, { auth }] = await Promise.all([
+        import('firebase/auth'),
+        import('../lib/firebase'),
+      ]);
       await signOut(auth);
+      try { localStorage.removeItem('fs_auth_hint'); } catch {}
       onLogout();
       setIsEditingProfile(false);
       setShowProfileDropdown(false);
@@ -168,8 +175,12 @@ export default function Navbar({
 
   const handleLogout = async () => {
     try {
-      const { signOut } = await import('firebase/auth');
+      const [{ signOut }, { auth }] = await Promise.all([
+        import('firebase/auth'),
+        import('../lib/firebase'),
+      ]);
       await signOut(auth);
+      try { localStorage.removeItem('fs_auth_hint'); } catch {}
       onLogout();
       setShowProfileDropdown(false);
     } catch (error) {
@@ -203,6 +214,7 @@ export default function Navbar({
     setErrorMsg('');
     
     try {
+      const { updateUserProfile, isEmailTaken, isPhoneTaken, isUsernameTaken } = await import('../lib/db');
       // 1. Email uniqueness check if email was modified
       const normalizedEmail = editEmail.trim().toLowerCase();
       const currentNormalizedEmail = (currentUser.email || '').trim().toLowerCase();
