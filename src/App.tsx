@@ -1746,7 +1746,12 @@ export default function App() {
               onStartChat={handleStartChat}
               onUserProfileClick={handleOpenUserProfile}
               onEditPost={handleOpenEditPost}
+              onDeletePost={handleDeletePost}
               onOpenImage={(url) => setSelectedImageUrl(url)}
+              onPostUpdated={(updatedPost) => {
+                setPosts((prev) => prev.map((p) => (p.id === updatedPost.id ? updatedPost : p)));
+                setSelectedPost((prev) => (prev && prev.id === updatedPost.id ? updatedPost : prev));
+              }}
             />
           ) : (
             <div className="frosted-panel rounded-2xl p-12 text-center my-8 bg-white border border-bamboo-100 shadow-xs">
@@ -2086,6 +2091,10 @@ export default function App() {
             onEditPost={handleOpenEditPost}
             onDeletePost={handleDeletePost}
             onOpenImage={(url) => setSelectedImageUrl(url)}
+            onPostUpdated={(updatedPost) => {
+              setPosts((prev) => prev.map((p) => (p.id === updatedPost.id ? updatedPost : p)));
+              setSelectedPost((prev) => (prev && prev.id === updatedPost.id ? updatedPost : prev));
+            }}
             onViewChange={handleViewChange}
             onSelectRagaDiscussion={handleSelectRagaDiscussion}
             hasMorePosts={hasMorePosts}
@@ -2159,7 +2168,7 @@ export default function App() {
           {selectedImageUrl && <ImageModal imageUrl={selectedImageUrl} onClose={() => setSelectedImageUrl(null)} />}
 
           {(() => {
-            const isChatbotHidden = isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView === 'flute_note_detector' || currentView === 'flute_3d' || currentView === 'note_key_converter';
+            const isChatbotHidden = isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView.startsWith('notation_') || location.pathname.startsWith('/notations') || currentView === 'flute_note_detector' || currentView === 'flute_3d' || currentView === 'note_key_converter';
             if (chatbotActivated) {
               return (
                 <FluteSangamChatbot 

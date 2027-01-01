@@ -229,7 +229,7 @@ case 'Wind': return <Wind className="w-3.5 h-3.5" />;
   return (
     <>
       {/* Floating Chat Trigger Button - positioned above mobile bottom nav */}
-      {!isOpen && (
+      {!isHidden && !isOpen && (
         <button
           onClick={(e) => {
             // Reject synthetic ghost clicks if button was recently unhidden/mounted within 500ms

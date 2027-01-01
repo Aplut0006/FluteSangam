@@ -36,7 +36,9 @@ interface PostDetailViewProps {
   onStartChat?: (targetUser: { uid: string; displayName: string; username?: string; photoURL?: string }) => void;
   onUserProfileClick?: (userId: string) => void;
   onEditPost?: (post: Post) => void;
+  onDeletePost?: (postId: string) => void;
   onOpenImage?: (imageUrl: string) => void;
+  onPostUpdated?: (updatedPost: Post) => void;
   autoFocusComment?: boolean;
 }
 
@@ -49,13 +51,16 @@ export default function PostDetailView({
   onStartChat,
   onUserProfileClick,
   onEditPost,
+  onDeletePost,
   onOpenImage,
+  onPostUpdated,
   autoFocusComment = false
 }: PostDetailViewProps) {
   const [post, setPost] = useState<Post>(initialPost);
   const [comments, setComments] = useState<Comment[]>([]);
   const [commentText, setCommentText] = useState('');
   const [loadingComment, setLoadingComment] = useState(false);
+  const [isLiking, setIsLiking] = useState(false);
   const [commentImageUrl, setCommentImageUrl] = useState('');
   const [commentError, setCommentError] = useState('');
   
@@ -85,10 +90,29 @@ export default function PostDetailView({
     setPost(initialPost);
   }, [initialPost]);
 
+  const postRef = React.useRef<Post>(post);
+  useEffect(() => {
+    postRef.current = post;
+  }, [post]);
+
+  const onPostUpdatedRef = React.useRef(onPostUpdated);
+  useEffect(() => {
+    onPostUpdatedRef.current = onPostUpdated;
+  }, [onPostUpdated]);
+
   // Subscribe to comments
   useEffect(() => {
     const unsubscribe = subscribeToComments(post.id, (loadedComments) => {
       setComments(loadedComments);
+      if (loadedComments.length < 50) {
+        const currentPost = postRef.current;
+        if (currentPost.id === post.id && (currentPost.commentsCount || 0) !== loadedComments.length) {
+          const updated = { ...currentPost, commentsCount: loadedComments.length };
+          postRef.current = updated;
+          setPost(updated);
+          onPostUpdatedRef.current?.(updated);
+        }
+      }
     });
     return () => {
       if (unsubscribe) unsubscribe();
@@ -148,6 +172,11 @@ export default function PostDetailView({
       setCommentImageUrl('');
       setCommentError('');
       setReplyingTo(null);
+      const currentPost = postRef.current;
+      const updated = { ...currentPost, commentsCount: (currentPost.commentsCount || 0) + 1 };
+      postRef.current = updated;
+      setPost(updated);
+      onPostUpdatedRef.current?.(updated);
     } catch (error) {
       console.error("Error posting comment:", error);
     } finally {
@@ -160,17 +189,33 @@ export default function PostDetailView({
       onOpenAuth();
       return;
     }
+    if (isLiking) return;
+    setIsLiking(true);
+    const previousPost = post;
+    const prevLikes = post.likes || [];
+    const isLikedAlready = prevLikes.includes(currentUser.uid);
+    const nextLikes = isLikedAlready
+      ? prevLikes.filter((id) => id !== currentUser.uid)
+      : [...prevLikes, currentUser.uid];
+    const nextLikeCount = Math.max(0, (post.likeCount || 0) + (isLikedAlready ? -1 : 1));
+    const updatedPost: Post = { ...post, likes: nextLikes, likeCount: nextLikeCount };
+    setPost(updatedPost);
+    onPostUpdated?.(updatedPost);
     try {
-      const isLikedAlready = post.likes.includes(currentUser.uid);
       await toggleLikePost(post.id, currentUser.uid, isLikedAlready, post.authorId, post.title, { displayName: currentUser.displayName, photoURL: currentUser.photoURL });
     } catch (error) {
+      setPost(previousPost);
+      onPostUpdated?.(previousPost);
       console.error("Error liking post:", error);
+    } finally {
+      setIsLiking(false);
     }
   };
 
   const handleDeletePost = async () => {
     try {
       await deletePost(post.id);
+      onDeletePost?.(post.id);
       onBack();
     } catch (error) {
       console.error("Error deleting post:", error);
@@ -231,7 +276,7 @@ export default function PostDetailView({
 
   const userEmail = (currentUser?.email || '').toLowerCase().trim();
   const isAdmin = userEmail === 'aplut0006@gmail.com';
-  const hasLiked = currentUser ? post.likes.includes(currentUser.uid) : false;
+  const hasLiked = currentUser ? (post.likes || []).includes(currentUser.uid) : false;
   const isPostAuthor = currentUser?.uid === post.authorId;
   const canDeletePost = isPostAuthor || isAdmin;
 
@@ -820,6 +865,11 @@ export default function PostDetailView({
                   try {
                     await deleteComment(post.id, commentToDelete);
                     setCommentToDelete(null);
+                    const currentPost = postRef.current;
+                    const updated = { ...currentPost, commentsCount: Math.max(0, (currentPost.commentsCount || 0) - 1) };
+                    postRef.current = updated;
+                    setPost(updated);
+                    onPostUpdatedRef.current?.(updated);
                   } catch (err: any) {
                     console.error("Failed to delete comment:", err);
                   }

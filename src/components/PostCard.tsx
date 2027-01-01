@@ -23,6 +23,7 @@ interface PostCardProps {
   onEditPost?: (post: Post) => void;
   onDeletePost?: (postId: string) => void;
   onOpenImage?: (imageUrl: string) => void;
+  onPostUpdated?: (updatedPost: Post) => void;
 }
 
 export default function PostCard({ 
@@ -35,10 +36,12 @@ export default function PostCard({
   onUserProfileClick,
   onEditPost,
   onDeletePost,
-  onOpenImage
+  onOpenImage,
+  onPostUpdated
 }: PostCardProps) {
   const [post, setPost] = useState<Post>(initialPost);
   const [commentsCount, setCommentsCount] = useState(post.commentsCount || 0);
+  const [isLiking, setIsLiking] = useState(false);
 
   const userEmail = (currentUser?.email || '').toLowerCase().trim();
   const isAdmin = userEmail === 'aplut0006@gmail.com';
@@ -50,7 +53,8 @@ export default function PostCard({
     setCommentsCount(initialPost.commentsCount || 0);
   }, [initialPost]);
 
-  const hasLiked = currentUser ? post.likes.includes(currentUser.uid) : false;
+  const currentLikes = post.likes || [];
+  const hasLiked = currentUser ? currentLikes.includes(currentUser.uid) : false;
 
   const handleLike = async (e: React.MouseEvent) => {
     e.stopPropagation(); // Prevent opening the post detail view when liking
@@ -58,17 +62,25 @@ export default function PostCard({
       onOpenAuth();
       return;
     }
+    if (isLiking) return;
+    setIsLiking(true);
     const previousPost = post;
+    const prevLikes = post.likes || [];
     const nextLikes = hasLiked
-      ? post.likes.filter((id) => id !== currentUser.uid)
-      : [...post.likes, currentUser.uid];
+      ? prevLikes.filter((id) => id !== currentUser.uid)
+      : [...prevLikes, currentUser.uid];
     const nextLikeCount = Math.max(0, (post.likeCount || 0) + (hasLiked ? -1 : 1));
-    setPost({ ...post, likes: nextLikes, likeCount: nextLikeCount });
+    const updatedPost: Post = { ...post, likes: nextLikes, likeCount: nextLikeCount };
+    setPost(updatedPost);
+    onPostUpdated?.(updatedPost);
     try {
       await toggleLikePost(post.id, currentUser.uid, hasLiked, post.authorId, post.title, { displayName: currentUser.displayName, photoURL: currentUser.photoURL });
     } catch (error) {
       setPost(previousPost);
+      onPostUpdated?.(previousPost);
       console.error("Error liking post:", error);
+    } finally {
+      setIsLiking(false);
     }
   };
 

@@ -42,6 +42,7 @@ interface CommunityFeedViewProps {
   onEditPost: (post: Post) => void;
   onDeletePost?: (postId: string) => void;
   onOpenImage: (imageUrl: string) => void;
+  onPostUpdated?: (updatedPost: Post) => void;
   onViewChange: (view: AppView) => void;
   onSelectRagaDiscussion?: (ragaName: string) => void;
   hasMorePosts?: boolean;
@@ -70,6 +71,7 @@ export const CommunityFeedView: React.FC<CommunityFeedViewProps> = ({
   onEditPost,
   onDeletePost,
   onOpenImage,
+  onPostUpdated,
   onViewChange,
   onSelectRagaDiscussion,
   hasMorePosts = false,
@@ -291,6 +293,7 @@ export const CommunityFeedView: React.FC<CommunityFeedViewProps> = ({
                     onEditPost={onEditPost}
                     onDeletePost={onDeletePost}
                     onOpenImage={onOpenImage}
+                    onPostUpdated={onPostUpdated}
                   />
                 ))}
 
