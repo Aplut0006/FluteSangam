@@ -7,7 +7,6 @@ import {
 } from 'lucide-react';
 import { AppView, UserProfile } from '../types';
 import { VIEW_URLS } from '../routes';
-import { AlankarsPdfPromoCard } from './AlankarsPdfPromoCard';
 
 interface HomepageOverviewProps {
   onViewChange: (view: AppView) => void;
@@ -1009,8 +1008,6 @@ export default function HomepageOverview({
           </div>
         </div>
       </section>
-
-      <AlankarsPdfPromoCard onViewChange={onViewChange} contextLabel="Printable Workbook" />
 
       {/* Native Banner Ad */}
     </div>

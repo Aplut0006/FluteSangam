@@ -19,13 +19,10 @@ import {
   Music,
   Printer,
   HelpCircle,
-  Clock,
-  Zap,
 } from 'lucide-react';
 import { AppView, UserProfile } from '../types';
 import { ALANKARS_PDF_PRODUCT, PreviewPageItem } from '../data/storeProducts';
 import { useStorePricing } from '../hooks/useStorePricing';
-import { useIstCountdown } from '../hooks/useIstCountdown';
 import AboutAuthorSection from './AboutAuthorSection';
 
 interface AlankarsStoreViewProps {
@@ -86,7 +83,6 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
   onViewChange,
 }) => {
   const pricing = useStorePricing();
-  const countdown = useIstCountdown();
   const [buyerName, setBuyerName] = useState(currentUser?.displayName || '');
   const [buyerEmail, setBuyerEmail] = useState(currentUser?.email || '');
   const [activePreviewIdx, setActivePreviewIdx] = useState(0);
@@ -454,22 +450,12 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
 
       {/* Hero Product & Offer Checkout Section */}
       <section className="rounded-3xl border-2 border-amber-300/90 shadow-xl overflow-hidden bg-white">
-        {/* Top Offer Ribbon */}
+        {/* Top Workbook Highlights Ribbon */}
         <div className="bg-gradient-to-r from-[#2b1407] via-[#4d240c] to-[#2b1407] text-amber-100 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] sm:text-xs font-bold tracking-wide text-center">
-          <span className="inline-flex items-center gap-1 bg-rose-600 text-white px-2.5 py-0.5 rounded uppercase tracking-wider text-[10px] sm:text-[11px]">
-            <Zap className="w-3 h-3 fill-amber-300 text-amber-300 shrink-0" />
-            {pricing.saleLabel} &bull; {pricing.discountPercent}% Off
+          <span className="inline-flex items-center gap-1 bg-amber-500/20 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded uppercase tracking-wider text-[10px] sm:text-[11px]">
+            30-Page Printable Workbook
           </span>
-          <span className="inline-flex items-center gap-1.5 bg-black/35 border border-amber-400/40 px-2.5 py-0.5 rounded text-white">
-            <Clock className="w-3 h-3 text-rose-400 shrink-0" />
-            <span className="text-amber-200">Ends Jan 1 (12 AM IST):</span>
-            <span className="font-mono tabular-nums font-black text-amber-300">
-              {countdown.expired ? 'Offer Ended' : `${countdown.hours}:${countdown.minutes}:${countdown.seconds}`}
-            </span>
-          </span>
-          <span className="hidden md:inline text-amber-500/70">&bull;</span>
           <span>
-            <span className="line-through text-amber-200/70 mr-1">{pricing.originalDisplayPrice}</span>
             <strong className="text-white">{pricing.displayPrice}</strong> ({pricing.perExercise})
           </span>
           <span className="hidden lg:inline text-amber-500/70">&bull;</span>
@@ -546,10 +532,9 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
               </div>
               <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-xl p-3 text-center shadow-sm">
                 <div className="flex items-baseline justify-center gap-1 leading-none">
-                  <span className="text-xs font-bold text-amber-100/85 line-through">{pricing.originalDisplayPrice}</span>
                   <span className="text-xl font-display font-black">{pricing.displayPrice}</span>
                 </div>
-                <span className="text-[11px] text-amber-50 font-bold mt-1 block">{pricing.discountPercent}% Off &bull; Flash Sale</span>
+                <span className="text-[11px] text-amber-50 font-bold mt-1 block">One-Time Purchase</span>
               </div>
             </div>
 
@@ -573,17 +558,10 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
                 <div>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded">
-                      <Zap className="w-2.5 h-2.5 fill-amber-700 text-amber-700 shrink-0" />
-                      {pricing.saleLabel} &bull; {pricing.discountPercent}% Off
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wide text-white bg-rose-600 px-2 py-0.5 rounded font-mono tabular-nums">
-                      <Clock className="w-2.5 h-2.5 shrink-0" />
-                      <span className="font-sans normal-case font-bold">Ends Jan 1 (12 AM IST):</span>
-                      <span>{countdown.expired ? 'Offer Ended' : `${countdown.hours}:${countdown.minutes}:${countdown.seconds}`}</span>
+                      Complete 30-Page Workbook
                     </span>
                   </div>
                   <div className="flex items-baseline gap-2 mt-1 flex-wrap">
-                    <span className="text-lg sm:text-xl font-display font-bold text-gray-500 line-through leading-none">{pricing.originalDisplayPrice}</span>
                     <span className="text-3xl sm:text-4xl font-display font-black text-bamboo-950 leading-none">{pricing.displayPrice}</span>
                     <span className="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
                       {pricing.currency} &bull; One-Time Payment
@@ -984,7 +962,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
             <Printer className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
             <div>
               <p className="font-display font-extrabold text-white text-base">Ready to transform your daily riyaz?</p>
-              <p className="text-xs sm:text-sm text-amber-100/90 mt-0.5">All {ALANKARS_PDF_PRODUCT.totalPages} printable pages, 100 alankars &amp; the 30-Day Practice Log — <span className="line-through text-amber-200/70">{pricing.originalDisplayPrice}</span> <strong className="text-amber-300">{pricing.displayPrice} one-time</strong> ({pricing.discountPercent}% off {pricing.saleLabel}). <strong className="text-rose-200 font-mono tabular-nums">Ends Jan 1, 12 AM IST ({countdown.expired ? 'Offer Ended' : `${countdown.hours}:${countdown.minutes}:${countdown.seconds}`})</strong></p>
+              <p className="text-xs sm:text-sm text-amber-100/90 mt-0.5">All {ALANKARS_PDF_PRODUCT.totalPages} printable pages, 100 alankars &amp; the 30-Day Practice Log — <strong className="text-amber-300">{pricing.displayPrice} one-time</strong>.</p>
             </div>
           </div>
           <button
@@ -1149,9 +1127,7 @@ export const AlankarsStoreView: React.FC<AlankarsStoreViewProps> = ({
                         Want the remaining {ALANKARS_PDF_PRODUCT.totalPages - UNLOCKED_PAGES.length} pages &amp; all 100 Alankars?
                       </h3>
                       <p className="text-xs sm:text-sm text-amber-100/90 max-w-lg mx-auto">
-                        Get the complete print-ready PDF emailed instantly — <span className="line-through text-amber-200/70">{pricing.originalDisplayPrice}</span>{' '}
-                        <strong className="text-amber-300">{pricing.displayPrice} one-time</strong>.{' '}
-                        <strong className="text-rose-200">New Year Flash Sale ends Jan 1 night 12:00 AM IST ({countdown.expired ? 'Offer Ended' : `${countdown.hours}:${countdown.minutes}:${countdown.seconds}`})!</strong>
+                        Get the complete print-ready PDF emailed instantly — <strong className="text-amber-300">{pricing.displayPrice} one-time</strong>.
                       </p>
                       <button
                         type="button"

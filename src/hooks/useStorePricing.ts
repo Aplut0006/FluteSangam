@@ -5,12 +5,6 @@ export interface StorePricingState {
   currency: StoreCurrency;
   amount: number;
   displayPrice: string;
-  originalDisplayPrice: string;
-  discountPercent: number;
-  saleLabel: string;
-  saleShortLabel: string;
-  saleUrgencyLabel: string;
-  saleUrgencyShort: string;
   receiptLabel: string;
   perAlankarShort: string;
   perAlankarLong: string;
@@ -28,16 +22,10 @@ const PRICING_BY_CURRENCY: Record<StoreCurrency, Omit<StorePricingState, 'countr
     currency: 'INR',
     amount: ALANKARS_PDF_PRODUCT.pricing.INR.amount,
     displayPrice: ALANKARS_PDF_PRODUCT.pricing.INR.displayPrice,
-    originalDisplayPrice: ALANKARS_PDF_PRODUCT.pricing.INR.originalDisplayPrice,
-    discountPercent: ALANKARS_PDF_PRODUCT.sale.discountPercent,
-    saleLabel: ALANKARS_PDF_PRODUCT.sale.label,
-    saleShortLabel: ALANKARS_PDF_PRODUCT.sale.shortLabel,
-    saleUrgencyLabel: ALANKARS_PDF_PRODUCT.sale.urgencyLabel,
-    saleUrgencyShort: ALANKARS_PDF_PRODUCT.sale.urgencyShort,
     receiptLabel: ALANKARS_PDF_PRODUCT.pricing.INR.receiptLabel,
-    perAlankarShort: '₹0.49 / Alankar',
-    perAlankarLong: 'Less than ₹0.50 per Alankar',
-    perExercise: 'Just ₹0.49 per exercise',
+    perAlankarShort: '₹0.99 / Alankar',
+    perAlankarLong: 'Less than ₹1 per Alankar',
+    perExercise: 'Just ₹0.99 per exercise',
     paymentMethodsNote:
       'Pay with UPI, GPay, PhonePe, Paytm, Cards or NetBanking. Your PDF is emailed automatically right after payment.',
     isUsd: false,
@@ -46,16 +34,10 @@ const PRICING_BY_CURRENCY: Record<StoreCurrency, Omit<StorePricingState, 'countr
     currency: 'USD',
     amount: ALANKARS_PDF_PRODUCT.pricing.USD.amount,
     displayPrice: ALANKARS_PDF_PRODUCT.pricing.USD.displayPrice,
-    originalDisplayPrice: ALANKARS_PDF_PRODUCT.pricing.USD.originalDisplayPrice,
-    discountPercent: ALANKARS_PDF_PRODUCT.sale.discountPercent,
-    saleLabel: ALANKARS_PDF_PRODUCT.sale.label,
-    saleShortLabel: ALANKARS_PDF_PRODUCT.sale.shortLabel,
-    saleUrgencyLabel: ALANKARS_PDF_PRODUCT.sale.urgencyLabel,
-    saleUrgencyShort: ALANKARS_PDF_PRODUCT.sale.urgencyShort,
     receiptLabel: ALANKARS_PDF_PRODUCT.pricing.USD.receiptLabel,
-    perAlankarShort: '$0.025 / Alankar',
-    perAlankarLong: 'Just 2.5¢ per Alankar',
-    perExercise: 'Just 2.5¢ per exercise',
+    perAlankarShort: '$0.05 / Alankar',
+    perAlankarLong: 'Just 5¢ per Alankar',
+    perExercise: 'Just 5¢ per exercise',
     paymentMethodsNote:
       'Pay securely with International Credit or Debit Cards (Visa, Mastercard, Amex). Your PDF is emailed automatically right after payment.',
     isUsd: true,

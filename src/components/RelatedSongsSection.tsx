@@ -5,7 +5,6 @@ import { AppView } from '../types';
 import { VIEW_URLS } from '../routes';
 import { PUBLISHED_SONG_NOTATIONS, SongNotationItem } from '../data/songNotationsData';
 import { Coffee } from 'lucide-react';
-import { AlankarsPdfPromoCard } from './AlankarsPdfPromoCard';
 import { useTipModal } from './TipModalContext';
 
 export interface RelatedSongsSectionProps {
@@ -67,7 +66,6 @@ export const RelatedSongsSection: React.FC<RelatedSongsSectionProps> = ({
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="space-y-2">
-        <AlankarsPdfPromoCard onViewChange={onViewChange} contextLabel="Printable Workbook" />
         <p className="text-[11px] sm:text-xs text-center text-slate-500">
           Online notations are free to read.{' '}
           <button

@@ -4,7 +4,6 @@ import { Volume2, RotateCcw, Info, Music, ChevronRight, BookOpen, CheckCircle2, 
 import { AppView } from '../types';
 import { fluteEngine } from '../audio/fluteEngine';
 import AboutAuthorSection from './AboutAuthorSection';
-import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 
 interface LearnFingeringChartViewProps {
   onViewChange?: (view: AppView) => void;
@@ -826,13 +825,6 @@ export default function LearnFingeringChartView({ onViewChange }: LearnFingering
           </table>
         </div>
       </div>
-
-      {/* Promo Card relocated below the interactive chart & table so smartphone users see the tool first */}
-      <AlankarsPdfPromoCard
-        onViewChange={onViewChange}
-        contextLabel="100 Alankars PDF"
-        compact
-      />
 
       {/* COMPREHENSIVE GUIDE TO BANSURI FINGERINGS & SWARA MECHANICS */}
       <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-bamboo-200/80 shadow-xs space-y-5 sm:space-y-8 text-gray-700">

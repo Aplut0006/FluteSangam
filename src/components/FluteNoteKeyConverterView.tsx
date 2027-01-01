@@ -31,7 +31,6 @@ import {
   ConversionItem
 } from '../utils/fluteConverterEngine';
 import { playBambooFluteTone } from '../utils/fluteSynth';
-import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 
 type ConversionMode = 'swara_to_western' | 'western_to_swara' | 'change_flute_key';
 
@@ -1001,13 +1000,6 @@ export const FluteNoteKeyConverterView: React.FC<Props> = ({ onNavigate }) => {
           </div>
 
         </div>
-
-        {/* Promo Card relocated below the interactive tool so mobile users access the converter immediately */}
-        <AlankarsPdfPromoCard
-          onViewChange={onNavigate}
-          contextLabel="100 Alankars PDF"
-          compact
-        />
 
       </div>
 

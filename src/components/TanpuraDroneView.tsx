@@ -36,7 +36,6 @@ import {
   calculateSaFrequency 
 } from '../utils/tanpuraSynth';
 import { AppView } from '../types';
-import { AlankarsPdfPromoCard } from './AlankarsPdfPromoCard';
 
 interface TanpuraDroneViewProps {
   onViewChange?: (view: AppView) => void;
@@ -959,8 +958,6 @@ export const TanpuraDroneView: React.FC<TanpuraDroneViewProps> = ({ onViewChange
             </Link>
           </div>
         </section>
-
-        <AlankarsPdfPromoCard onViewChange={onViewChange} contextLabel="Riyaz Workbook" />
 
       </div>
 

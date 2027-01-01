@@ -3916,7 +3916,7 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
                 '@type': 'Offer',
                 'url': canonicalUrl,
                 'priceCurrency': 'INR',
-                'price': '49',
+                'price': '99',
                 'eligibleRegion': { '@type': 'Country', 'name': 'IN' },
                 'availability': 'https://schema.org/InStock'
               },
@@ -3924,7 +3924,7 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
                 '@type': 'Offer',
                 'url': canonicalUrl,
                 'priceCurrency': 'USD',
-                'price': '2.49',
+                'price': '4.99',
                 'availability': 'https://schema.org/InStock'
               }
             ]

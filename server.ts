@@ -36,7 +36,7 @@ async function startServer() {
       const text = await response.text();
       res.status(response.status).type("application/json").send(text);
     } catch {
-      res.status(500).json({ currency: "INR", amount: 4900, displayPrice: "₹49", receiptLabel: "₹49 INR", country: null });
+      res.status(500).json({ currency: "INR", amount: 9900, displayPrice: "₹99", receiptLabel: "₹99 INR", country: null });
     }
   });
 
