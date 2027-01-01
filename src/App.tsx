@@ -697,7 +697,7 @@ export default function App() {
         break;
       case 'founder':
         title = "Founder's Story - Aplut | FluteSangam";
-        description = 'Meet Aplut, founder of FluteSangam, software engineer (B.Tech CS), and self-taught bansuri practitioner since 2022 building a global learning platform for flute enthusiasts.';
+        description = 'Meet Aplut, founder of FluteSangam, software engineer (B.Tech CS) based in Jharkhand, India, learning the bansuri since 2020 and continuously practicing after starting his career in the IT industry.';
         break;
       case 'contact_us':
         title = 'Contact Us & Editorial Support | FluteSangam';
@@ -872,8 +872,13 @@ export default function App() {
         'name': 'B.Tech in Computer Science'
       },
       'homeLocation': {
-        '@type': 'Country',
-        'name': 'India'
+        '@type': 'Place',
+        'name': 'Jharkhand, India',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressRegion': 'Jharkhand',
+          'addressCountry': 'IN'
+        }
       },
       'worksFor': {
         '@id': 'https://flutesangam.com/#organization'

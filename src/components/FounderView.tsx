@@ -75,7 +75,7 @@ export default function FounderView({ onViewChange }: FounderViewProps) {
             </div>
 
             <p className="text-sm sm:text-base text-bamboo-100 leading-relaxed font-sans max-w-2xl">
-              Hello and welcome! I’m <strong>Aplut</strong>, a self-taught bansuri learner practising since 2022 and the founder of FluteSangam. With a passion for music and software engineering, I created FluteSangam to make flute learning accessible, structured, and enjoyable for fellow flute enthusiasts worldwide.
+              Hello and welcome! I’m <strong>Aplut</strong>, a bansuri practitioner based in Jharkhand, India, and the founder of FluteSangam. I have been learning the bansuri since 2020 and continuously practicing after starting my career as a software engineer. With a passion for music and software engineering, I created FluteSangam to make flute learning accessible, structured, and enjoyable for fellow flute enthusiasts worldwide.
             </p>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function FounderView({ onViewChange }: FounderViewProps) {
             My fascination with music began during my college years around <strong>2017</strong>. Every day while traveling to college by bus, I would listen to melodies featuring the soulful sound of the flute. The calming, tranquil quality of the instrument fascinated me, and I realized how profoundly music could ease stress and bring inner peace.
           </p>
           <p>
-            While I admired the flute for years, I officially began learning and practicing in <strong>2022</strong>, after graduating with a B.Tech in Computer Science and starting my professional career in the IT industry.
+            While I admired the flute for years, I began learning it in <strong>2020</strong> and transitioned into continuous, dedicated practice after starting my career as a software engineer in the IT industry.
           </p>
           <p>
             I started practicing in my free time, largely teaching myself through various resources and gradually building my own learning routine. As I practiced daily, I discovered that learning the flute is far more than mastering blowing techniques or fingering patterns—it is an exercise in mindfulness, patience, breath control, and consistent dedication.

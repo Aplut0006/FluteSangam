@@ -111,7 +111,7 @@ export default function AboutUsView({ onViewChange }: AboutUsViewProps = {}) {
                 Aplut — Founder &amp; Creator of FluteSangam
               </h3>
               <p className="text-bamboo-100 leading-relaxed text-base sm:text-lg max-w-3xl">
-                Written and practice-tested by <strong>Aplut</strong>, a software engineer (B.Tech in Computer Science) and self-taught bansuri learner in India practising since 2022. Driven by a deep appreciation for Hindustani classical music and software craftsmanship, he built FluteSangam to provide structured lessons, interactive tools, and an encouraging space for fellow flute learners worldwide.
+                Written and practice-tested by <strong>Aplut</strong>, a software engineer (B.Tech in Computer Science) and bansuri practitioner based in Jharkhand, India, who has been learning the bansuri since 2020 and continuously practicing after starting his career in the IT industry. Driven by a deep appreciation for Hindustani classical music and software craftsmanship, he built FluteSangam to provide structured lessons, interactive tools, and an encouraging space for fellow flute learners worldwide.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <a 

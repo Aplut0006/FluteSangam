@@ -266,7 +266,7 @@ export const TipModalProvider: React.FC<{ children: React.ReactNode }> = ({ chil
                     Thank you so much!
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    Your generous support of <strong className="text-bamboo-950">{receipt.displayAmount}</strong> helps keep FluteSangam notations and practice tools 100% free for every learner.
+                    Your generous support of <strong className="text-bamboo-950">{receipt.displayAmount}</strong> helps keep FluteSangam notations and practice tools free for every learner.
                   </p>
                 </div>
                 {receipt.paymentId && (

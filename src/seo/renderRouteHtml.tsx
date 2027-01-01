@@ -141,8 +141,13 @@ const FOUNDER_PERSON_SCHEMA = {
     'name': 'B.Tech in Computer Science'
   },
   'homeLocation': {
-    '@type': 'Country',
-    'name': 'India'
+    '@type': 'Place',
+    'name': 'Jharkhand, India',
+    'address': {
+      '@type': 'PostalAddress',
+      'addressRegion': 'Jharkhand',
+      'addressCountry': 'IN'
+    }
   },
   'knowsAbout': [
     'Indian Bamboo Flute (Bansuri)',
@@ -157,7 +162,7 @@ const FOUNDER_PERSON_SCHEMA = {
     'name': 'FluteSangam',
     'url': DOMAIN
   },
-  'description': 'Founder of FluteSangam, software engineer (B.Tech in Computer Science), and self-taught bansuri practitioner in India practising since 2022, building structured educational lessons, interactive practice tools, and Sargam notations for flute learners worldwide.'
+  'description': 'Founder of FluteSangam, software engineer (B.Tech in Computer Science) based in Jharkhand, India, learning the bansuri since 2020 and continuously practicing after starting his career in the IT industry—building structured educational lessons, interactive practice tools, and Sargam notations for flute learners worldwide.'
 };
 
 const ORGANIZATION_SCHEMA = {
@@ -175,8 +180,13 @@ const ORGANIZATION_SCHEMA = {
     'url': `${DOMAIN}/founder`
   },
   'location': {
-    '@type': 'Country',
-    'name': 'India'
+    '@type': 'Place',
+    'name': 'Jharkhand, India',
+    'address': {
+      '@type': 'PostalAddress',
+      'addressRegion': 'Jharkhand',
+      'addressCountry': 'IN'
+    }
   },
   'contactPoint': {
     '@type': 'ContactPoint',
@@ -590,7 +600,7 @@ export async function getRouteMetadata(path: string): Promise<RouteMetadata> {
   // 4. Founder Story
   if (cleanPath === '/founder') {
     const title = "Founder's Story - Aplut | FluteSangam";
-    const description = 'Meet Aplut, founder of FluteSangam, software engineer (B.Tech CS), and self-taught bansuri practitioner since 2022 building a global learning platform for flute enthusiasts.';
+    const description = 'Meet Aplut, founder of FluteSangam, software engineer (B.Tech CS) based in Jharkhand, India, learning the bansuri since 2020 and continuously practicing after starting his career in the IT industry.';
     const canonicalUrl = `${DOMAIN}/founder`;
     return {
       title,

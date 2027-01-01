@@ -302,7 +302,7 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
             © {new Date().getFullYear()} FluteSangam. All rights reserved.
           </p>
           <p className="text-[11px] text-bamboo-500 font-medium">
-            Designed &amp; Developed by Aplut
+            Designed &amp; Developed by Aplut &bull; Jharkhand, India
           </p>
         </div>
 

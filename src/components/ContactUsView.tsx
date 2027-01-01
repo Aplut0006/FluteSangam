@@ -169,8 +169,12 @@ export default function ContactUsView({
               <Globe className="w-6 h-6" />
             </div>
             <h2 className="text-lg font-display font-bold text-bamboo-900 mb-2">Global Sangam</h2>
-            <p className="text-xs text-gray-600 leading-relaxed mb-4">
+            <p className="text-xs text-gray-600 leading-relaxed mb-3">
               Serving bansuri learners, teachers, and experienced flutists globally across India, North America, Europe, and Asia.
+            </p>
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-bamboo-900 mb-4">
+              <MapPin className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <span>Based in Jharkhand, India</span>
             </p>
           </div>
           <div className="bg-emerald-50 text-emerald-900 text-[11px] font-semibold px-3 py-2 rounded-xl border border-emerald-200/80 text-center">
@@ -296,7 +300,7 @@ export default function ContactUsView({
             Maintained by Aplut — Founder of FluteSangam
           </h3>
           <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-            FluteSangam is founded and maintained by <strong>Aplut</strong>, a software engineer (B.Tech in Computer Science) and self-taught bansuri practitioner in India practising since 2022. Every lesson, Raga guide, and Sargam notation is practice-tested for clarity. For editorial corrections, notation requests, or partnership inquiries, email <a href="mailto:contact@flutesangam.com" className="text-amber-800 font-bold underline">contact@flutesangam.com</a>.
+            FluteSangam is founded and maintained by <strong>Aplut</strong>, a software engineer (B.Tech in Computer Science) based in Jharkhand, India, who has been learning the bansuri since 2020 and continuously practicing after starting his career in the IT industry. Every lesson, Raga guide, and Sargam notation is practice-tested for clarity. For editorial corrections, notation requests, or partnership inquiries, email <a href="mailto:contact@flutesangam.com" className="text-amber-800 font-bold underline">contact@flutesangam.com</a>.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -364,7 +368,7 @@ export default function ContactUsView({
           <div className="bg-white p-5 rounded-2xl border border-bamboo-100 shadow-2xs">
             <h4 className="text-sm font-bold text-bamboo-900 mb-2">Is FluteSangam free for everyone?</h4>
             <p className="text-xs text-gray-600 leading-relaxed">
-              Yes! FluteSangam is 100% free for all flute learners, teachers, and enthusiasts around the world.
+              FluteSangam&apos;s core lessons, song notations, raga guides, and interactive practice tools are free for all flute learners, teachers, and enthusiasts around the world. We also offer optional paid downloadable PDF workbooks for learners who want structured printable practice material.
             </p>
           </div>
 

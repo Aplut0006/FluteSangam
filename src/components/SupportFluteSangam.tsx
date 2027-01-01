@@ -34,7 +34,7 @@ export const SupportNotationCard: React.FC<SupportNotationCardProps> = ({ onView
           Enjoyed playing this song?
         </h3>
         <p className="text-xs sm:text-[13px] text-gray-700 leading-relaxed">
-          Every notation and practice tool on FluteSangam is transcribed by hand and kept 100% free for learners everywhere. If this page helped your practice today, the best way to support my work is grabbing the 100-Alankar Riyaz Workbook—or leaving a small tip to help keep new songs coming.
+          Every notation and practice tool on FluteSangam is transcribed by hand and kept free for learners everywhere. If this page helped your practice today, the best way to support my work is grabbing the 100-Alankar Riyaz Workbook—or leaving a small tip to help keep new songs coming.
         </p>
       </div>
 

@@ -69,7 +69,7 @@ export const RelatedSongsSection: React.FC<RelatedSongsSectionProps> = ({
       <div className="space-y-2">
         <AlankarsPdfPromoCard onViewChange={onViewChange} contextLabel="Printable Workbook" />
         <p className="text-[11px] sm:text-xs text-center text-slate-500">
-          All notations are free forever.{' '}
+          Online notations are free to read.{' '}
           <button
             type="button"
             onClick={() => openTipModal()}
