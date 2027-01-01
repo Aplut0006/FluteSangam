@@ -30,12 +30,13 @@ interface FluteSangamChatbotProps {
   onViewChange?: (view: any) => void;
   isHidden?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
+  initialOpen?: boolean;
 }
 
-export const FluteSangamChatbot: React.FC<FluteSangamChatbotProps> = ({ onViewChange, isHidden, onOpenChange }) => {
+export const FluteSangamChatbot: React.FC<FluteSangamChatbotProps> = ({ onViewChange, isHidden, onOpenChange, initialOpen = false }) => {
   const mountTimeRef = useRef<number>(Date.now());
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(Boolean(initialOpen && !isHidden));
   const [selectedCategory, setSelectedCategory] = useState<string>('Beginner');
   const [inputValue, setInputValue] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);

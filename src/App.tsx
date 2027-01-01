@@ -160,7 +160,7 @@ const SidebarFallbackLoader = () => (
 
 // Icons
 import { 
-  Search, Plus, HelpCircle, Compass, ChevronDown,
+  Search, Plus, HelpCircle, Compass, ChevronDown, Bot,
   BookOpen, Video, Info, ArrowUpRight, Music, Filter, CheckCircle2, MessageSquare, Bell, X, Wind, ShieldCheck, User, Users, Globe, ArrowLeft, Home
 } from 'lucide-react';
 
@@ -226,6 +226,7 @@ export default function App() {
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [activeSharePost, setActiveSharePost] = useState<Post | null>(null);
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+  const [chatbotActivated, setChatbotActivated] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isChatbotSuppressedForMobileNav, setIsChatbotSuppressedForMobileNav] = useState(false);
 
@@ -2157,11 +2158,37 @@ export default function App() {
 
           {selectedImageUrl && <ImageModal imageUrl={selectedImageUrl} onClose={() => setSelectedImageUrl(null)} />}
 
-          <FluteSangamChatbot 
-            onViewChange={handleViewChange}
-            isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView === 'flute_note_detector' || currentView === 'flute_3d' || currentView === 'note_key_converter'}
-            onOpenChange={setIsChatbotOpen}
-          />
+          {(() => {
+            const isChatbotHidden = isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView === 'flute_note_detector' || currentView === 'flute_3d' || currentView === 'note_key_converter';
+            if (chatbotActivated) {
+              return (
+                <FluteSangamChatbot 
+                  initialOpen={true}
+                  onViewChange={handleViewChange}
+                  isHidden={isChatbotHidden}
+                  onOpenChange={setIsChatbotOpen}
+                />
+              );
+            }
+            if (isChatbotHidden) return null;
+            return (
+              <button
+                type="button"
+                onClick={() => setChatbotActivated(true)}
+                id="flute-chatbot-trigger-btn"
+                className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:bottom-6 right-4 md:right-6 z-[1001] bg-white hover:bg-amber-50 text-bamboo-950 px-4 py-3 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 flex items-center gap-2.5 border border-amber-300 group cursor-pointer"
+                title="Ask FluteSangam Assistant"
+              >
+                <div className="relative flex items-center justify-center shrink-0">
+                  <Bot className="w-5 h-5 text-amber-700 transition-transform group-hover:scale-110 shrink-0" />
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white animate-pulse" />
+                </div>
+                <span className="font-extrabold text-xs sm:text-sm tracking-wide text-bamboo-950 pr-0.5">
+                  Flute Assistant
+                </span>
+              </button>
+            );
+          })()}
 
           <ScrollToTopButton 
             isHidden={isMobileMenuOpen || isChatbotSuppressedForMobileNav || authModalOpen || createPostModalOpen || shareModalOpen || isNavbarEditingProfile || !!editingPost || currentView === 'learn_tuner' || currentView === 'tanpura' || currentView === 'metronome' || currentView === 'riyaz_studio' || currentView === 'notation_requests' || currentView === 'flute_3d' || isChatbotOpen}

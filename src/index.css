@@ -64,7 +64,6 @@ html {
 
 body {
   background: linear-gradient(135deg, #fdfbf7 0%, #fff4e6 50%, #fdebd0 100%);
-  background-attachment: fixed;
   color: #1a0f0a;
   font-family: var(--font-sans);
   touch-action: manipulation;
