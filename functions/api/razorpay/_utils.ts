@@ -26,24 +26,24 @@ export interface StorePriceSpec {
 export const STORE_PRICING: Record<StoreCurrency, StorePriceSpec> = {
   INR: {
     currency: 'INR',
-    amount: 7900,
-    displayPrice: '₹79',
-    receiptLabel: '₹79 INR',
-    receiptHtml: '&#8377;79 INR',
+    amount: 4900,
+    displayPrice: '₹49',
+    receiptLabel: '₹49 INR',
+    receiptHtml: '&#8377;49 INR',
   },
   USD: {
     currency: 'USD',
-    amount: 399,
-    displayPrice: '$3.99',
-    receiptLabel: '$3.99 USD',
-    receiptHtml: '$3.99 USD',
+    amount: 249,
+    displayPrice: '$2.49',
+    receiptLabel: '$2.49 USD',
+    receiptHtml: '$2.49 USD',
   },
 };
 
 export const ALANKARS_PRODUCT = {
   id: '100_alankars_pdf',
   name: '100 Bansuri Alankars PDF',
-  amountPaise: 7900,
+  amountPaise: 4900,
   currency: 'INR',
   defaultBucket: 'pdfs',
   defaultPdfPath: '100-Bansuri-Alankars-FluteSangam.pdf',
