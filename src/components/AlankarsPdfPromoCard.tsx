@@ -70,7 +70,7 @@ export const AlankarsPdfPromoCard: React.FC<AlankarsPdfPromoCardProps> = ({
                 <span>30-Page PDF</span>
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200/90 px-2 py-0.5 rounded-md">
-                <span className="font-normal text-slate-400 line-through">
+                <span className="font-normal text-slate-600 line-through">
                   {pricing.originalDisplayPrice}
                 </span>
                 <span className="text-emerald-700 font-black">{pricing.displayPrice}</span>
