@@ -50,10 +50,62 @@ function applyGoogleConsent(prefs: CookiePreferences): void {
   }
 }
 
-export function openCookieSettings(): void {
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent(OPEN_COOKIE_SETTINGS_EVENT));
+const EEA_UK_CH_TIMEZONES = new Set([
+  'Europe/Amsterdam', 'Europe/Andorra', 'Europe/Athens', 'Europe/Berlin',
+  'Europe/Bratislava', 'Europe/Brussels', 'Europe/Bucharest', 'Europe/Budapest',
+  'Europe/Busingen', 'Europe/Copenhagen', 'Europe/Dublin', 'Europe/Gibraltar',
+  'Europe/Guernsey', 'Europe/Helsinki', 'Europe/Isle_of_Man', 'Europe/Jersey',
+  'Europe/Lisbon', 'Europe/Ljubljana', 'Europe/London', 'Europe/Luxembourg',
+  'Europe/Madrid', 'Europe/Malta', 'Europe/Monaco', 'Europe/Nicosia',
+  'Europe/Oslo', 'Europe/Paris', 'Europe/Prague', 'Europe/Riga', 'Europe/Rome',
+  'Europe/San_Marino', 'Europe/Sofia', 'Europe/Stockholm', 'Europe/Tallinn',
+  'Europe/Vaduz', 'Europe/Vatican', 'Europe/Vienna', 'Europe/Vilnius',
+  'Europe/Warsaw', 'Europe/Zagreb', 'Europe/Zurich',
+  'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe',
+  'Atlantic/Madeira', 'Atlantic/Reykjavik',
+]);
+
+interface GoogleCmpWindow {
+  __tcfapi?: (
+    command: string,
+    version: number,
+    callback: (tcData: { gdprApplies?: boolean } | null, success: boolean) => void
+  ) => void;
+  googlefc?: {
+    showRevocationMessage?: () => void;
+  };
+}
+
+function isLikelyEeaUkChVisitor(): boolean {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return Boolean(tz && EEA_UK_CH_TIMEZONES.has(tz));
+  } catch {
+    return false;
   }
+}
+
+function isGoogleCmpPresentInDom(): boolean {
+  try {
+    return Boolean(
+      document.querySelector('.fc-consent-root, .fc-dialog-container, iframe[name="googlefcPresent"]')
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function openCookieSettings(): void {
+  if (typeof window === 'undefined') return;
+  const win = window as unknown as GoogleCmpWindow;
+  if (
+    (isLikelyEeaUkChVisitor() || isGoogleCmpPresentInDom()) &&
+    typeof win.googlefc?.showRevocationMessage === 'function'
+  ) {
+    win.googlefc.showRevocationMessage();
+    return;
+  }
+  window.dispatchEvent(new CustomEvent(OPEN_COOKIE_SETTINGS_EVENT));
 }
 
 export function hasAdvertisingConsent(): boolean {
@@ -93,11 +145,42 @@ export default function CookieConsentBanner() {
       applyGoogleConsent(saved);
       setAnalyticsEnabled(saved.analytics);
       setAdvertisingEnabled(saved.advertising);
-    } else {
-      // Slight delay after initial paint so banner never competes with LCP/FCP
-      const timer = window.setTimeout(() => setIsVisible(true), 1200);
-      return () => window.clearTimeout(timer);
+      return;
     }
+
+    // Avoid showing a duplicate banner where Google's certified European regulations CMP runs
+    if (isLikelyEeaUkChVisitor()) {
+      return;
+    }
+
+    // Slight delay after initial paint so banner never competes with LCP/FCP
+    const timer = window.setTimeout(() => {
+      if (isGoogleCmpPresentInDom()) return;
+
+      const win = window as unknown as GoogleCmpWindow;
+      if (typeof win.__tcfapi === 'function') {
+        let settled = false;
+        const fallback = window.setTimeout(() => {
+          if (!settled && !isGoogleCmpPresentInDom()) {
+            settled = true;
+            setIsVisible(true);
+          }
+        }, 400);
+
+        win.__tcfapi('getTCData', 2, (tcData, success) => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(fallback);
+          if (success && tcData?.gdprApplies) return;
+          if (!isGoogleCmpPresentInDom()) setIsVisible(true);
+        });
+        return;
+      }
+
+      setIsVisible(true);
+    }, 1500);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
