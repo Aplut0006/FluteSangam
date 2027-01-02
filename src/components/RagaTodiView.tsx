@@ -9,7 +9,7 @@ import {
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq, playFluteSequence } from '../audio/ragaFlutePlayback';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 
 interface RagaTodiViewProps {
@@ -91,18 +91,15 @@ export const RagaTodiView: React.FC<RagaTodiViewProps> = ({ onViewChange }) => {
 
   // Play Single Note
   const playSwara = (swaraName: string, duration = 1.2) => {
-    try {
-      const ctx = getAudioContext();
-      const cleanName = swaraName.trim();
-      const freq = SWARA_FREQS[cleanName] || 261.63;
+    const cleanName = swaraName.trim();
+    const freq = SWARA_FREQS[cleanName] || 261.63;
 
-      playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.28);
-
-      setActiveSwara(cleanName);
-      setTimeout(() => setActiveSwara(null), duration * 1000);
-    } catch (e) {
-      console.warn('Audio play failed', e);
-    }
+    void playFluteFreq(
+      freq,
+      duration,
+      () => setActiveSwara(cleanName),
+      () => setActiveSwara(null)
+    );
   };
 
   // Play Sequence helper
@@ -111,30 +108,33 @@ export const RagaTodiView: React.FC<RagaTodiViewProps> = ({ onViewChange }) => {
     tempoMs = 650, 
     onComplete?: () => void
   ) => {
-    const ctx = getAudioContext();
-    let delay = 0;
+    const stepSec = tempoMs / 1000;
+    const noteDuration = stepSec * 0.92;
 
-    phrase.forEach((token) => {
-      const startTime = ctx.currentTime + (delay / 1000);
-      const noteDuration = (tempoMs / 1000) * 0.92;
-
-      const cleanToken = token.trim();
-      if (cleanToken && cleanToken !== '|' && cleanToken !== '—' && cleanToken !== '||' && cleanToken !== '~') {
-        const freq = SWARA_FREQS[cleanToken] || 261.63;
-        playBambooFluteTone(ctx, freq, startTime, noteDuration, 0.28);
-
-        setTimeout(() => {
-          setActiveSwara(cleanToken);
-        }, delay);
+    void playFluteSequence(
+      phrase.map((token) => {
+        const cleanToken = token.trim();
+        const isPlayable = Boolean(
+          cleanToken && cleanToken !== '|' && cleanToken !== '—' && cleanToken !== '||' && cleanToken !== '~'
+        );
+        return {
+          freqHz: isPlayable ? (SWARA_FREQS[cleanToken] || 261.63) : null,
+          durationSec: noteDuration,
+          stepSec,
+          onStart: () => {
+            if (isPlayable) setActiveSwara(cleanToken);
+          },
+        };
+      }),
+      {
+        leadInMs: 40,
+        tailMs: 200,
+        onComplete: () => {
+          setActiveSwara(null);
+          if (onComplete) onComplete();
+        },
       }
-
-      delay += tempoMs;
-    });
-
-    setTimeout(() => {
-      setActiveSwara(null);
-      if (onComplete) onComplete();
-    }, delay + 200);
+    );
   };
 
   // Aaroh: S r g M^ P d N S'

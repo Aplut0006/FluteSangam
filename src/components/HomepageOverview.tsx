@@ -108,30 +108,30 @@ export default function HomepageOverview({
       tips: 'Crisp repeated Ga (E) notes and smooth jump to Pa (G)'
     },
     {
-      title: 'Titanic Theme (My Heart Will Go On)',
-      subtitle: 'Celine Dion / James Horner',
-      category: 'Global',
-      difficulty: 'Intermediate',
-      badge: 'Global Melody',
-      suggestedFlute: 'C / G / A Bass',
-      startingSwar: 'Sa (S)',
-      view: 'notation_titanic' as AppView,
-      openingSargam: 'S S S S | .N S — | S .N S R',
-      openingWestern: 'C C C C | B C — | C B C D',
-      tips: 'Airy cinematic tone with sustained notes and gentle vibrato'
+      title: 'Twinkle Twinkle Little Star',
+      subtitle: 'Traditional Lullaby & Nursery Rhyme',
+      category: 'Beginner',
+      difficulty: 'Beginner',
+      badge: 'First Song Classic',
+      suggestedFlute: 'C Medium / Any Key',
+      startingSwar: 'Madhya Sa (S)',
+      view: 'notation_twinkle_twinkle_little_star' as AppView,
+      openingSargam: 'SS PP DD P | MM GG RR S',
+      openingWestern: 'CC GG AA G | FF EE DD C',
+      tips: 'Six natural notes in one octave — great for clean tonguing and Sa-to-Pa jumps'
     },
     {
-      title: 'Radha Krishna Flute Tune',
-      subtitle: 'Star Bharat Serial Melody',
-      category: 'Devotional',
+      title: 'Vande Mataram',
+      subtitle: 'National Song of India (Raga Desh)',
+      category: 'Patriotic',
       difficulty: 'Intermediate',
-      badge: 'Iconic Bansuri',
-      suggestedFlute: 'E / F / C Medium',
-      startingSwar: 'Pa (P)',
-      view: 'notation_radha_krishna' as AppView,
-      openingSargam: 'P D S\' — | N D P — | M P G —',
-      openingWestern: 'G A C\' — | B A G — | F G E —',
-      tips: 'Indian classical ornamentation with smooth meend and kan-swaras'
+      badge: 'Raga Desh Classic',
+      suggestedFlute: 'C Medium / G Bass',
+      startingSwar: 'Madhya Sa (S)',
+      view: 'notation_vande_mataram' as AppView,
+      openingSargam: "SR MP MP— | MP NS'NS'—",
+      openingWestern: "CD FG FG— | FG BC'BC'—",
+      tips: 'Dignified phrasing highlighting Shuddha Ni ascending and Komal Ni descending'
     }
   ];
 
@@ -334,6 +334,7 @@ export default function HomepageOverview({
                 </a>
                 <a
                   href={VIEW_URLS['community'] || '/community'}
+                  rel="nofollow"
                   onClick={(e) => {
                     e.preventDefault();
                     onViewChange('community');
@@ -476,6 +477,7 @@ export default function HomepageOverview({
           </div>
           <a
             href={VIEW_URLS['community'] || '/community'}
+            rel="nofollow"
             onClick={(e) => {
               e.preventDefault();
               onViewChange('community');

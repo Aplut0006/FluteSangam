@@ -30,7 +30,7 @@ import {
   getFluteKeyConfig,
   ConversionItem
 } from '../utils/fluteConverterEngine';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteExactSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 
 type ConversionMode = 'swara_to_western' | 'western_to_swara' | 'change_flute_key';
 
@@ -58,28 +58,25 @@ export const FluteNoteKeyConverterView: React.FC<Props> = ({ onNavigate }) => {
   const [changeKeyPadType, setChangeKeyPadType] = useState<'swaras' | 'western'>('swaras');
   const [changeKeyOutputNotation, setChangeKeyOutputNotation] = useState<'swaras' | 'western' | 'auto'>('auto');
   
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const stopAudioRef = useRef<boolean>(false);
+  const timeoutsRef = useRef<number[]>([]);
+
+  const clearScheduledTimeouts = () => {
+    timeoutsRef.current.forEach(id => clearTimeout(id));
+    timeoutsRef.current = [];
+  };
+
+  useEffect(() => {
+    return () => {
+      clearScheduledTimeouts();
+      stopFlutePlayback();
+    };
+  }, []);
 
   // Effective output notation
   const effectiveOutputNotation = useMemo(() => {
     if (changeKeyOutputNotation !== 'auto') return changeKeyOutputNotation;
     return changeKeyPadType === 'western' ? 'western' : 'swaras';
   }, [changeKeyOutputNotation, changeKeyPadType]);
-
-  // Initialize audio context lazily
-  const getAudioContext = () => {
-    if (!audioCtxRef.current) {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-      if (AudioCtx) {
-        audioCtxRef.current = new AudioCtx();
-      }
-    }
-    if (audioCtxRef.current && audioCtxRef.current.state === 'suspended') {
-      audioCtxRef.current.resume();
-    }
-    return audioCtxRef.current;
-  };
 
   // Conversions computation
   const swaraToWesternResult = useMemo(() => {
@@ -175,20 +172,15 @@ export const FluteNoteKeyConverterView: React.FC<Props> = ({ onNavigate }) => {
     }
   };
 
-  // Play audio preview
-  const handlePlaySequence = async () => {
+  // Play audio preview at exact concert pitch using recorded G Bass bansuri samples
+  const handlePlaySequence = () => {
     if (isPlayingAudio) {
-      stopAudioRef.current = true;
+      clearScheduledTimeouts();
+      stopFlutePlayback();
       setIsPlayingAudio(false);
       setActiveNoteIndex(null);
       return;
     }
-
-    const ctx = getAudioContext();
-    if (!ctx) return;
-
-    stopAudioRef.current = false;
-    setIsPlayingAudio(true);
 
     const items = currentResultItems;
     if (items.length === 0) {
@@ -196,24 +188,25 @@ export const FluteNoteKeyConverterView: React.FC<Props> = ({ onNavigate }) => {
       return;
     }
 
+    clearScheduledTimeouts();
+    setIsPlayingAudio(true);
+
     const noteDuration = 0.55; // seconds per note
-    const now = ctx.currentTime;
+    const steps = items.map((item, idx) => ({
+      freqHz: item.frequency ? item.frequency : null,
+      durationSec: noteDuration * 0.92,
+      stepSec: noteDuration * 0.85,
+      onStart: () => setActiveNoteIndex(idx),
+    }));
 
-    for (let i = 0; i < items.length; i++) {
-      if (stopAudioRef.current) break;
-      
-      const item = items[i];
-      setActiveNoteIndex(i);
-
-      if (item.frequency) {
-        playBambooFluteTone(ctx, item.frequency, ctx.currentTime, noteDuration, 0.32);
-      }
-
-      await new Promise(resolve => setTimeout(resolve, noteDuration * 850));
-    }
-
-    setIsPlayingAudio(false);
-    setActiveNoteIndex(null);
+    void playFluteExactSequence(steps, {
+      tailMs: 120,
+      registerTimeout: (id) => timeoutsRef.current.push(id),
+      onComplete: () => {
+        setIsPlayingAudio(false);
+        setActiveNoteIndex(null);
+      },
+    });
   };
 
   // Presets

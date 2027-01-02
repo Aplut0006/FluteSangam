@@ -1,14 +1,15 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   BookOpen, Filter, Music, Sun, Moon, Calendar, Clock, CheckCircle2, 
-  ArrowRight, Search, Volume2, Play, Compass, Feather, 
+  ArrowRight, Search, Volume2, Play, Square, Compass, Feather, 
   Layers, Heart, Award, Check, RotateCcw
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LEARN_RAAGAS, RaagaDetails } from '../data/learnRaagasData';
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
+import { playFluteFreq, playFluteSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 
 type Difficulty = 'All' | 'Beginner' | 'Intermediate' | 'Advanced';
 type ConceptTab = 'grammar' | 'microtones' | 'time' | 'rasa';
@@ -22,8 +23,14 @@ export default function LearnRaagasView({ onViewChange }: LearnRaagasViewProps) 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<ConceptTab>('grammar');
   const [playingRaagaName, setPlayingRaagaName] = useState<string | null>(null);
+  const [playingMode, setPlayingMode] = useState<'scale' | 'aaroh' | 'avroh' | null>(null);
+  const [activeSwaraKey, setActiveSwaraKey] = useState<string | null>(null);
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
+  useEffect(() => {
+    return () => {
+      stopFlutePlayback();
+    };
+  }, []);
 
   const raagas = LEARN_RAAGAS;
 
@@ -109,8 +116,91 @@ export default function LearnRaagasView({ onViewChange }: LearnRaagasViewProps) 
     return <Compass className="w-3.5 h-3.5 text-teal-500" />;
   };
 
-  // Helper to parse swara tokens into visual chips
-  const renderSwaraChips = (swaraStr: string, isAaroh = true) => {
+  // Swara token to C4-relative frequency (converted to G Bass bansuri recordings by ragaFlutePlayback)
+  const BASE_SA_FREQ = 261.63;
+  const SWARA_FREQ_MAP: Record<string, number> = {
+    // Lower octave (Mandra)
+    '.P': BASE_SA_FREQ * 1.49831 * 0.5,
+    '.d': BASE_SA_FREQ * 1.58740 * 0.5,
+    '.D': BASE_SA_FREQ * 1.68179 * 0.5,
+    '.n': BASE_SA_FREQ * 1.78180 * 0.5,
+    '.N': BASE_SA_FREQ * 1.88775 * 0.5,
+    '.M^': BASE_SA_FREQ * 1.41421 * 0.5,
+    '.M': BASE_SA_FREQ * 1.33484 * 0.5,
+    '.m': BASE_SA_FREQ * 1.33484 * 0.5,
+    // Middle octave (Madhya)
+    'S': BASE_SA_FREQ,
+    'r': BASE_SA_FREQ * 1.05946,
+    'R': BASE_SA_FREQ * 1.12246,
+    'g': BASE_SA_FREQ * 1.18921,
+    'G': BASE_SA_FREQ * 1.25992,
+    'M': BASE_SA_FREQ * 1.33484,
+    'm': BASE_SA_FREQ * 1.33484,
+    'M^': BASE_SA_FREQ * 1.41421,
+    'm^': BASE_SA_FREQ * 1.41421,
+    'P': BASE_SA_FREQ * 1.49831,
+    'd': BASE_SA_FREQ * 1.58740,
+    'D': BASE_SA_FREQ * 1.68179,
+    'n': BASE_SA_FREQ * 1.78180,
+    'N': BASE_SA_FREQ * 1.88775,
+    // Higher octave (Taar)
+    "S'": BASE_SA_FREQ * 2.0,
+    "r'": BASE_SA_FREQ * 1.05946 * 2.0,
+    "R'": BASE_SA_FREQ * 1.12246 * 2.0,
+    "g'": BASE_SA_FREQ * 1.18921 * 2.0,
+    "G'": BASE_SA_FREQ * 1.25992 * 2.0,
+    "M'": BASE_SA_FREQ * 1.33484 * 2.0,
+    "M^'": BASE_SA_FREQ * 1.41421 * 2.0,
+    "P'": BASE_SA_FREQ * 1.49831 * 2.0,
+    "d'": BASE_SA_FREQ * 1.58740 * 2.0,
+    "D'": BASE_SA_FREQ * 1.68179 * 2.0,
+    "n'": BASE_SA_FREQ * 1.78180 * 2.0,
+    "N'": BASE_SA_FREQ * 1.88775 * 2.0,
+    // Verbose aliases
+    'sa': BASE_SA_FREQ,
+    're': BASE_SA_FREQ * 1.12246,
+    'ga': BASE_SA_FREQ * 1.25992,
+    'ma': BASE_SA_FREQ * 1.33484,
+    'pa': BASE_SA_FREQ * 1.49831,
+    'Pa': BASE_SA_FREQ * 1.49831,
+    'dha': BASE_SA_FREQ * 1.68179,
+    'ni': BASE_SA_FREQ * 1.88775,
+    're(komal)': BASE_SA_FREQ * 1.05946,
+    'ga(komal)': BASE_SA_FREQ * 1.18921,
+    'ma(tivra)': BASE_SA_FREQ * 1.41421,
+    'dha(komal)': BASE_SA_FREQ * 1.58740,
+    'ni(komal)': BASE_SA_FREQ * 1.78180,
+    "sa'": BASE_SA_FREQ * 2.0,
+  };
+
+  const getTokenFreq = (token: string): number | null => {
+    const cleanKey = token.trim();
+    return SWARA_FREQ_MAP[cleanKey] ?? SWARA_FREQ_MAP[cleanKey.toLowerCase()] ?? null;
+  };
+
+  const stopPlayback = () => {
+    stopFlutePlayback();
+    setPlayingRaagaName(null);
+    setPlayingMode(null);
+    setActiveSwaraKey(null);
+  };
+
+  const playSingleSwara = (raagaName: string, phraseKey: 'aaroh' | 'avroh', token: string, index: number) => {
+    const freq = getTokenFreq(token);
+    if (freq === null) return;
+    const chipKey = `${raagaName}:${phraseKey}:${index}`;
+    setPlayingRaagaName(null);
+    setPlayingMode(null);
+    void playFluteFreq(
+      freq,
+      0.72,
+      () => setActiveSwaraKey(chipKey),
+      () => setActiveSwaraKey((prev) => (prev === chipKey ? null : prev))
+    );
+  };
+
+  // Helper to parse swara tokens into interactive clickable chips
+  const renderSwaraChips = (raagaName: string, swaraStr: string, phraseKey: 'aaroh' | 'avroh') => {
     const tokens = swaraStr.split(/[\s,]+/).filter(Boolean);
     return (
       <div className="flex flex-wrap gap-1.5 items-center">
@@ -118,139 +208,98 @@ export default function LearnRaagasView({ onViewChange }: LearnRaagasViewProps) 
           const isKomal = /(^|\.)[rgdn]('?)$/.test(token) || token.toLowerCase().includes('komal');
           const isTivra = token.includes('^') || token.toLowerCase().includes('tivra') || token.toLowerCase().includes('m(tivra)');
 
-          let cleanName = token
+          const cleanName = token
             .replace(/\(komal\)/gi, '♭')
             .replace(/\(tivra\)/gi, '♯')
             .replace(/\(lower\)/gi, '↓');
 
+          const chipKey = `${raagaName}:${phraseKey}:${i}`;
+          const isActive = activeSwaraKey === chipKey;
+
           return (
-            <span
+            <button
               key={i}
-              className={`inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-bold border transition-all ${
-                isKomal
-                  ? 'bg-rose-50 text-rose-800 border-rose-200 shadow-2xs'
+              type="button"
+              onClick={() => playSingleSwara(raagaName, phraseKey, token, i)}
+              title={`Play ${cleanName} on G Bass bansuri`}
+              className={`inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-bold border transition-all cursor-pointer ${
+                isActive
+                  ? 'bg-amber-600 text-white border-amber-700 scale-105 shadow-xs'
+                  : isKomal
+                  ? 'bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-200 shadow-2xs'
                   : isTivra
-                  ? 'bg-amber-50 text-amber-800 border-amber-200 shadow-2xs'
-                  : 'bg-emerald-50/80 text-emerald-900 border-emerald-200/80 shadow-2xs'
+                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200 shadow-2xs'
+                  : 'bg-emerald-50/80 hover:bg-emerald-100 text-emerald-900 border-emerald-200/80 shadow-2xs'
               }`}
             >
               {cleanName}
-            </span>
+            </button>
           );
         })}
       </div>
     );
   };
 
-  // Swara Audio Player Synthesis
-  const playRaagaAudio = (raagaName: string, aarohStr: string) => {
-    if (playingRaagaName === raagaName) {
-      setPlayingRaagaName(null);
+  // Real recorded G Bass bansuri playback for Aaroh, Avroh, or full Scale (Aaroh + Avroh)
+  const playRaagaAudio = (
+    raagaName: string,
+    aarohStr: string,
+    avrohStr: string,
+    mode: 'scale' | 'aaroh' | 'avroh' = 'scale'
+  ) => {
+    if (playingRaagaName === raagaName && playingMode === mode) {
+      stopPlayback();
       return;
     }
 
+    stopPlayback();
     setPlayingRaagaName(raagaName);
+    setPlayingMode(mode);
 
-    try {
-      if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
-        audioCtxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === 'suspended') {
-        ctx.resume();
-      }
+    const aarohTokens = aarohStr.split(/[\s,]+/).filter(Boolean);
+    const avrohTokens = avrohStr.split(/[\s,]+/).filter(Boolean);
 
-      // Map swara tokens to base frequency ratios relative to Sa = C4 (261.63 Hz)
-      const baseSa = 261.63;
-      const freqMap: Record<string, number> = {
-        // Lower octave (Mandra)
-        '.P': baseSa * 1.49831 * 0.5,
-        '.d': baseSa * 1.58740 * 0.5,
-        '.D': baseSa * 1.68179 * 0.5,
-        '.n': baseSa * 1.78180 * 0.5,
-        '.N': baseSa * 1.88775 * 0.5,
-        '.M^': baseSa * 1.41421 * 0.5,
-        '.M': baseSa * 1.33484 * 0.5,
-        '.m': baseSa * 1.33484 * 0.5,
-        // Middle octave (Madhya)
-        'S': baseSa,
-        'r': baseSa * 1.05946,
-        'R': baseSa * 1.12246,
-        'g': baseSa * 1.18921,
-        'G': baseSa * 1.25992,
-        'M': baseSa * 1.33484,
-        'm': baseSa * 1.33484,
-        'M^': baseSa * 1.41421,
-        'm^': baseSa * 1.41421,
-        'P': baseSa * 1.49831,
-        'd': baseSa * 1.58740,
-        'D': baseSa * 1.68179,
-        'n': baseSa * 1.78180,
-        'N': baseSa * 1.88775,
-        // Higher octave (Taar)
-        "S'": baseSa * 2.0,
-        "r'": baseSa * 1.05946 * 2.0,
-        "R'": baseSa * 1.12246 * 2.0,
-        "g'": baseSa * 1.18921 * 2.0,
-        "G'": baseSa * 1.25992 * 2.0,
-        "M'": baseSa * 1.33484 * 2.0,
-        "M^'": baseSa * 1.41421 * 2.0,
-        "P'": baseSa * 1.49831 * 2.0,
-        "d'": baseSa * 1.58740 * 2.0,
-        "D'": baseSa * 1.68179 * 2.0,
-        "n'": baseSa * 1.78180 * 2.0,
-        "N'": baseSa * 1.88775 * 2.0,
-        // Legacy verbose aliases
-        'sa': baseSa,
-        're': baseSa * 1.12246,
-        'ga': baseSa * 1.25992,
-        'ma': baseSa * 1.33484,
-        'pa': baseSa * 1.49831,
-        'dha': baseSa * 1.68179,
-        'ni': baseSa * 1.88775,
-        're(komal)': baseSa * 1.05946,
-        'ga(komal)': baseSa * 1.18921,
-        'ma(tivra)': baseSa * 1.41421,
-        'dha(komal)': baseSa * 1.58740,
-        'ni(komal)': baseSa * 1.78180,
-        "sa'": baseSa * 2.0,
-      };
-
-      const tokens = aarohStr.split(/[\s,]+/).filter(Boolean);
-      let startTime = ctx.currentTime + 0.1;
-
-      tokens.forEach((token, idx) => {
-        const cleanKey = token.trim();
-        const freq = freqMap[cleanKey] || freqMap[cleanKey.toLowerCase()] || baseSa * (1 + idx * 0.12);
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = 'sine'; // Pure bamboo flute-like tone
-        osc.frequency.setValueAtTime(freq, startTime);
-
-        // Envelope for soft breath attack & gentle decay
-        gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.exponentialRampToValueAtTime(0.25, startTime + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.45);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(startTime);
-        osc.stop(startTime + 0.5);
-
-        startTime += 0.42;
+    const steps = [];
+    if (mode === 'aaroh' || mode === 'scale') {
+      aarohTokens.forEach((token, idx) => {
+        steps.push({
+          freqHz: getTokenFreq(token),
+          durationSec: 0.48,
+          stepSec: 0.52,
+          onStart: () => setActiveSwaraKey(`${raagaName}:aaroh:${idx}`),
+        });
       });
-
-      setTimeout(() => {
-        setPlayingRaagaName(null);
-      }, (tokens.length * 420) + 300);
-
-    } catch (err) {
-      console.error('Audio playback error:', err);
-      setPlayingRaagaName(null);
     }
+
+    if (mode === 'scale' && avrohTokens.length > 0) {
+      steps.push({
+        freqHz: null,
+        durationSec: 0.25,
+        stepSec: 0.35,
+        onStart: () => setActiveSwaraKey(null),
+      });
+    }
+
+    if (mode === 'avroh' || mode === 'scale') {
+      avrohTokens.forEach((token, idx) => {
+        steps.push({
+          freqHz: getTokenFreq(token),
+          durationSec: 0.48,
+          stepSec: 0.52,
+          onStart: () => setActiveSwaraKey(`${raagaName}:avroh:${idx}`),
+        });
+      });
+    }
+
+    void playFluteSequence(steps, {
+      leadInMs: 40,
+      tailMs: 140,
+      onComplete: () => {
+        setPlayingRaagaName(null);
+        setPlayingMode(null);
+        setActiveSwaraKey(null);
+      },
+    });
   };
 
   return (
@@ -639,16 +688,21 @@ export default function LearnRaagasView({ onViewChange }: LearnRaagasViewProps) 
                   <div className="flex items-center gap-2 self-start sm:self-auto">
                     {/* Audio Play Scale Button */}
                     <button
-                      onClick={() => playRaagaAudio(raaga.name, raaga.aaroh)}
+                      type="button"
+                      onClick={() => playRaagaAudio(raaga.name, raaga.aaroh, raaga.avroh, 'scale')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer border ${
-                        isPlaying
-                          ? 'bg-amber-500 text-white border-amber-600 shadow-xs animate-pulse'
+                        isPlaying && playingMode === 'scale'
+                          ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
                           : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800 hover:bg-amber-100'
                       }`}
-                      title="Play C# Flute Scale Audio Preview"
+                      title="Play G Bass Bansuri Aaroh & Avroh Preview"
                     >
-                      <Volume2 className="w-3.5 h-3.5" />
-                      <span>{isPlaying ? 'Playing Swaras...' : 'Listen Scale'}</span>
+                      {isPlaying && playingMode === 'scale' ? (
+                        <Square className="w-3 h-3 fill-current" />
+                      ) : (
+                        <Volume2 className="w-3.5 h-3.5" />
+                      )}
+                      <span>{isPlaying && playingMode === 'scale' ? 'Stop Scale' : 'Listen Scale'}</span>
                     </button>
 
                     <span className={`px-3 py-1 rounded-full text-xs font-bold border ${getLevelBadgeStyle(raaga.level)}`}>
@@ -660,17 +714,51 @@ export default function LearnRaagasView({ onViewChange }: LearnRaagasViewProps) 
                 {/* Swara Details Breakdown Grid */}
                 <div className="grid md:grid-cols-2 gap-4 py-4 border-b border-slate-100 dark:border-slate-800 text-xs md:text-sm">
                   <div className="space-y-2 bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider">Aaroh (Ascent)</span>
+                      <button
+                        type="button"
+                        onClick={() => playRaagaAudio(raaga.name, raaga.aaroh, raaga.avroh, 'aaroh')}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                          isPlaying && playingMode === 'aaroh'
+                            ? 'bg-amber-600 text-white border-amber-700'
+                            : 'bg-white text-amber-800 border-amber-200 hover:bg-amber-50'
+                        }`}
+                        aria-label={`Play ${raaga.name} Aaroh on G Bass bansuri`}
+                      >
+                        {isPlaying && playingMode === 'aaroh' ? (
+                          <Square className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                        ) : (
+                          <Play className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                        )}
+                        <span>{isPlaying && playingMode === 'aaroh' ? 'Stop' : 'Play'}</span>
+                      </button>
                     </div>
-                    {renderSwaraChips(raaga.aaroh, true)}
+                    {renderSwaraChips(raaga.name, raaga.aaroh, 'aaroh')}
                   </div>
 
                   <div className="space-y-2 bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-700">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider">Avroh (Descent)</span>
+                      <button
+                        type="button"
+                        onClick={() => playRaagaAudio(raaga.name, raaga.aaroh, raaga.avroh, 'avroh')}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                          isPlaying && playingMode === 'avroh'
+                            ? 'bg-amber-600 text-white border-amber-700'
+                            : 'bg-white text-amber-800 border-amber-200 hover:bg-amber-50'
+                        }`}
+                        aria-label={`Play ${raaga.name} Avroh on G Bass bansuri`}
+                      >
+                        {isPlaying && playingMode === 'avroh' ? (
+                          <Square className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                        ) : (
+                          <Play className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                        )}
+                        <span>{isPlaying && playingMode === 'avroh' ? 'Stop' : 'Play'}</span>
+                      </button>
                     </div>
-                    {renderSwaraChips(raaga.avroh, false)}
+                    {renderSwaraChips(raaga.name, raaga.avroh, 'avroh')}
                   </div>
                 </div>
 

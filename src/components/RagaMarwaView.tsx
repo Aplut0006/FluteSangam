@@ -10,7 +10,7 @@ import {
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq, playFluteSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 
 interface RagaMarwaViewProps {
   onViewChange?: (view: AppView) => void;
@@ -67,22 +67,20 @@ export default function RagaMarwaView({ onViewChange }: RagaMarwaViewProps) {
   };
 
   const playSwaraTone = (swaraName: string, duration = 0.9, scale: 'aaroh' | 'avaroh' | 'general' | 'piece' = 'general') => {
-    try {
-      const ctx = getAudioContext();
-      const cleanName = swaraName.trim();
-      const freq = SWARA_FREQS[cleanName] || 261.63;
-      
-      playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.28);
-
-      setActiveSwara(cleanName);
-      setActiveScale(scale);
-      setTimeout(() => {
+    const cleanName = swaraName.trim();
+    const freq = SWARA_FREQS[cleanName] || 261.63;
+    void playFluteFreq(
+      freq,
+      duration,
+      () => {
+        setActiveSwara(cleanName);
+        setActiveScale(scale);
+      },
+      () => {
         setActiveSwara(null);
         setActiveScale(null);
-      }, duration * 1000);
-    } catch (e) {
-      console.warn("Audio playback not supported or blocked", e);
-    }
+      }
+    );
   };
 
   // Play sequence of swaras for Aaroh / Avaroh / Pakad
@@ -90,38 +88,41 @@ export default function RagaMarwaView({ onViewChange }: RagaMarwaViewProps) {
     if (isPlayingSequence) return;
     setIsPlayingSequence(true);
 
-    const ctx = getAudioContext();
-    let startTime = ctx.currentTime + 0.1;
     const noteDuration = 0.7;
-
-    swaraTokens.forEach((token) => {
-      const cleanToken = token.trim();
-      if (!cleanToken || cleanToken === '|' || cleanToken === '—') {
-        startTime += 0.3;
-        return;
+    void playFluteSequence(
+      swaraTokens.map((token) => {
+        const cleanToken = token.trim();
+        const isPlayable = Boolean(cleanToken && cleanToken !== '|' && cleanToken !== '—');
+        return {
+          freqHz: isPlayable ? (SWARA_FREQS[cleanToken] || 261.63) : null,
+          durationSec: noteDuration * 0.92,
+          stepSec: isPlayable ? noteDuration : 0.3,
+          onStart: () => {
+            if (isPlayable) {
+              setActiveSwara(cleanToken);
+              setActiveScale(scale);
+            }
+          },
+        };
+      }),
+      {
+        leadInMs: 80,
+        tailMs: 100,
+        onComplete: () => {
+          setActiveSwara(null);
+          setActiveScale(null);
+          setIsPlayingSequence(false);
+        },
       }
-      const freq = SWARA_FREQS[cleanToken] || 261.63;
-
-      playBambooFluteTone(ctx, freq, startTime, noteDuration, 0.28);
-
-      setTimeout(() => {
-        setActiveSwara(cleanToken);
-        setActiveScale(scale);
-      }, (startTime - ctx.currentTime) * 1000);
-
-      startTime += noteDuration;
-    });
-
-    setTimeout(() => {
-      setActiveSwara(null);
-      setActiveScale(null);
-      setIsPlayingSequence(false);
-    }, (startTime - ctx.currentTime) * 1000 + 100);
+    );
   };
 
   // Play Original Composition
   const playComposition = () => {
     if (isPlayingComposition) {
+      stopFlutePlayback();
+      setActiveSwara(null);
+      setActiveScale(null);
       setIsPlayingComposition(false);
       return;
     }
@@ -142,34 +143,32 @@ export default function RagaMarwaView({ onViewChange }: RagaMarwaViewProps) {
       'r', 'G', 'M^', 'G', 'r', 'S'
     ];
 
-    const ctx = getAudioContext();
-    let startTime = ctx.currentTime + 0.1;
     const noteDuration = 0.65;
-
-    pieceNotes.forEach((token, index) => {
-      const cleanToken = token.trim();
-      const freq = SWARA_FREQS[cleanToken] || 261.63;
-
-      playBambooFluteTone(ctx, freq, startTime, noteDuration, 0.26);
-
-      setTimeout(() => {
-        setActiveSwara(cleanToken);
-        setActiveScale('piece');
-      }, (startTime - ctx.currentTime) * 1000);
-
-      // Add a small breather after phrase sections
-      if (index === 4 || index === 10 || index === 18 || index === 26 || index === 34 || index === 42) {
-        startTime += noteDuration + 0.3;
-      } else {
-        startTime += noteDuration;
+    void playFluteSequence(
+      pieceNotes.map((token, index) => {
+        const cleanToken = token.trim();
+        const hasBreather =
+          index === 4 || index === 10 || index === 18 || index === 26 || index === 34 || index === 42;
+        return {
+          freqHz: SWARA_FREQS[cleanToken] || 261.63,
+          durationSec: noteDuration * 0.92,
+          stepSec: hasBreather ? noteDuration + 0.3 : noteDuration,
+          onStart: () => {
+            setActiveSwara(cleanToken);
+            setActiveScale('piece');
+          },
+        };
+      }),
+      {
+        leadInMs: 80,
+        tailMs: 100,
+        onComplete: () => {
+          setActiveSwara(null);
+          setActiveScale(null);
+          setIsPlayingComposition(false);
+        },
       }
-    });
-
-    setTimeout(() => {
-      setActiveSwara(null);
-      setActiveScale(null);
-      setIsPlayingComposition(false);
-    }, (startTime - ctx.currentTime) * 1000 + 100);
+    );
   };
 
   // Practice Timer hook

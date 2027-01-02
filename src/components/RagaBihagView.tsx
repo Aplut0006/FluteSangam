@@ -10,7 +10,7 @@ import { AppView } from '../types';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq, playFluteSequence } from '../audio/ragaFlutePlayback';
 
 interface RagaBihagViewProps {
   onViewChange?: (view: AppView) => void;
@@ -61,17 +61,13 @@ export default function RagaBihagView({ onViewChange }: RagaBihagViewProps) {
   };
 
   const playSwaraTone = (swaraName: string, duration = 0.8) => {
-    try {
-      const ctx = getAudioContext();
-      const freq = SWARA_FREQS[swaraName] || 261.63;
-      
-      playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.28);
-
-      setActiveSwara(swaraName);
-      setTimeout(() => setActiveSwara(null), duration * 1000);
-    } catch (e) {
-      console.warn("Audio playback not supported or blocked", e);
-    }
+    const freq = SWARA_FREQS[swaraName] || 261.63;
+    void playFluteFreq(
+      freq,
+      duration,
+      () => setActiveSwara(swaraName),
+      () => setActiveSwara(null)
+    );
   };
 
   // Play sequence of swaras
@@ -79,41 +75,25 @@ export default function RagaBihagView({ onViewChange }: RagaBihagViewProps) {
     if (isPlayingSequence) return;
     setIsPlayingSequence(true);
 
-    const ctx = getAudioContext();
-    let startTime = ctx.currentTime + 0.1;
-    const noteDuration = 0.55;
-
-    swaraTokens.forEach((token, idx) => {
-      const cleanToken = token.trim();
-      const freq = SWARA_FREQS[cleanToken] || 261.63;
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, startTime);
-
-      gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.25, startTime + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + noteDuration - 0.05);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(startTime);
-      osc.stop(startTime + noteDuration);
-
-      setTimeout(() => {
-        setActiveSwara(cleanToken);
-      }, (startTime - ctx.currentTime) * 1000);
-
-      startTime += noteDuration;
-    });
-
-    setTimeout(() => {
-      setActiveSwara(null);
-      setIsPlayingSequence(false);
-    }, (startTime - ctx.currentTime) * 1000 + 200);
+    void playFluteSequence(
+      swaraTokens.map((token) => {
+        const cleanToken = token.trim();
+        return {
+          freqHz: SWARA_FREQS[cleanToken] || 261.63,
+          durationSec: 0.5,
+          stepSec: 0.55,
+          onStart: () => setActiveSwara(cleanToken),
+        };
+      }),
+      {
+        leadInMs: 80,
+        tailMs: 200,
+        onComplete: () => {
+          setActiveSwara(null);
+          setIsPlayingSequence(false);
+        },
+      }
+    );
   };
 
   // Metronome handler for Teentaal (16 beats)

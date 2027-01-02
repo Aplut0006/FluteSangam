@@ -7,6 +7,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
+import { playFluteFreq, playFluteSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 
 interface LearnScalesOctavesViewProps {
   onViewChange?: (view: AppView) => void;
@@ -49,9 +50,9 @@ const SWARA_FREQS: Record<string, { freq: number; octave: 'Mandra' | 'Madhya' | 
 };
 
 export default function LearnScalesOctavesView({ onViewChange }: LearnScalesOctavesViewProps) {
-  // Web Audio Synth state
+  // Audio Context for metronome click
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const activeOscsRef = useRef<{ stop: () => void } | null>(null);
+  const timeoutsRef = useRef<number[]>([]);
   const [activeSwara, setActiveSwara] = useState<string | null>(null);
   const [isPlayingSweep, setIsPlayingSweep] = useState<string | null>(null);
 
@@ -63,7 +64,7 @@ export default function LearnScalesOctavesView({ onViewChange }: LearnScalesOcta
   // FAQ open toggles
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  // Initialize Audio Context on demand
+  // Initialize Audio Context on demand (used for metronome beep)
   const getAudioContext = () => {
     if (!audioCtxRef.current) {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
@@ -75,140 +76,38 @@ export default function LearnScalesOctavesView({ onViewChange }: LearnScalesOcta
     return audioCtxRef.current;
   };
 
-  // Stop current active note
-  const stopTone = () => {
-    if (activeOscsRef.current) {
-      activeOscsRef.current.stop();
-      activeOscsRef.current = null;
-    }
-    setActiveSwara(null);
+  const clearScheduledTimeouts = () => {
+    timeoutsRef.current.forEach(id => clearTimeout(id));
+    timeoutsRef.current = [];
   };
 
-  // Play realistic Bansuri flute tone for a single Swara
+  // Stop current active note or sweep
+  const stopTone = () => {
+    clearScheduledTimeouts();
+    stopFlutePlayback();
+    setActiveSwara(null);
+    setIsPlayingSweep(null);
+  };
+
+  // Play recorded G Bass Bansuri tone for a single Swara
   const playSwaraTone = (swaraKey: string, durationMs = 1300) => {
     const swaraData = SWARA_FREQS[swaraKey];
     if (!swaraData) return;
 
     stopTone();
-    const ctx = getAudioContext();
-    const now = ctx.currentTime;
-    const durSec = durationMs / 1000;
-
-    // Master Gain for smooth envelope
-    const masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime(0, now);
-    masterGain.gain.linearRampToValueAtTime(0.32, now + 0.07); // Natural soft breath attack
-    masterGain.gain.setValueAtTime(0.30, now + durSec - 0.2);
-    masterGain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
-
-    // Fundamental Pure Sine Wave
-    const fundOsc = ctx.createOscillator();
-    fundOsc.type = 'sine';
-    fundOsc.frequency.setValueAtTime(swaraData.freq, now);
-
-    // 2nd Harmonic (Triangle) for rich bamboo wood body resonance
-    const harmOsc2 = ctx.createOscillator();
-    harmOsc2.type = 'triangle';
-    harmOsc2.frequency.setValueAtTime(swaraData.freq * 2, now);
-    const harmGain2 = ctx.createGain();
-    harmGain2.gain.setValueAtTime(swaraData.octave === 'Taar' ? 0.05 : 0.09, now);
-
-    // 3rd Harmonic (Sine) subtle overtone
-    const harmOsc3 = ctx.createOscillator();
-    harmOsc3.type = 'sine';
-    harmOsc3.frequency.setValueAtTime(swaraData.freq * 3, now);
-    const harmGain3 = ctx.createGain();
-    harmGain3.gain.setValueAtTime(0.025, now);
-
-    // Sub-harmonic body resonance for Mandra notes
-    const subOsc = ctx.createOscillator();
-    subOsc.type = 'sine';
-    subOsc.frequency.setValueAtTime(swaraData.freq * 0.5, now);
-    const subGain = ctx.createGain();
-    subGain.gain.setValueAtTime(swaraData.octave === 'Mandra' ? 0.14 : 0.015, now);
-
-    // Organic Air Chiff Noise (embouchure breath puff at note onset)
-    const bufferSize = Math.floor(ctx.sampleRate * 0.12);
-    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
-    }
-    const noiseSource = ctx.createBufferSource();
-    noiseSource.buffer = noiseBuffer;
-
-    const noiseFilter = ctx.createBiquadFilter();
-    noiseFilter.type = 'bandpass';
-    noiseFilter.frequency.setValueAtTime(swaraData.freq * 1.3, now);
-    noiseFilter.Q.setValueAtTime(2.5, now);
-
-    const noiseGain = ctx.createGain();
-    noiseGain.gain.setValueAtTime(0.045, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
-
-    // Natural Vibrato LFO (5.2 Hz gentle pitch oscillation with 80ms delay)
-    const lfo = ctx.createOscillator();
-    lfo.type = 'sine';
-    lfo.frequency.setValueAtTime(5.2, now);
-
-    const lfoGain = ctx.createGain();
-    lfoGain.gain.setValueAtTime(0, now);
-    lfoGain.gain.linearRampToValueAtTime(1.4, now + 0.2); // Vibrato blooms smoothly after onset
-    lfo.connect(lfoGain);
-    lfoGain.connect(fundOsc.frequency);
-
-    // Connect node graph
-    fundOsc.connect(masterGain);
-    harmOsc2.connect(harmGain2);
-    harmGain2.connect(masterGain);
-    harmOsc3.connect(harmGain3);
-    harmGain3.connect(masterGain);
-    subOsc.connect(subGain);
-    subGain.connect(masterGain);
-
-    noiseSource.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(masterGain);
-
-    masterGain.connect(ctx.destination);
-
-    // Start all audio sources
-    fundOsc.start(now);
-    harmOsc2.start(now);
-    harmOsc3.start(now);
-    subOsc.start(now);
-    lfo.start(now);
-    noiseSource.start(now);
-
-    const stopHandler = () => {
-      try {
-        fundOsc.stop();
-        harmOsc2.stop();
-        harmOsc3.stop();
-        subOsc.stop();
-        lfo.stop();
-        noiseSource.stop();
-        masterGain.disconnect();
-      } catch (e) {
-        // Already stopped
-      }
-    };
-
-    activeOscsRef.current = { stop: stopHandler };
-    setActiveSwara(swaraKey);
-
-    setTimeout(() => {
-      if (activeSwara === swaraKey) {
-        setActiveSwara(null);
-      }
-    }, durationMs);
+    void playFluteFreq(
+      swaraData.freq,
+      durationMs / 1000,
+      () => setActiveSwara(swaraKey),
+      () => setActiveSwara(null),
+      (id) => timeoutsRef.current.push(id)
+    );
   };
 
   // Play continuous scale sweep for a register
   const playScaleSweep = (register: 'Mandra' | 'Madhya' | 'Taar') => {
     if (isPlayingSweep) {
       stopTone();
-      setIsPlayingSweep(null);
       return;
     }
 
@@ -217,17 +116,25 @@ export default function LearnScalesOctavesView({ onViewChange }: LearnScalesOcta
     if (register === 'Madhya') sequence = ['Sa', 'Re', 'Ga', 'Ma', 'Pa', 'Dha', 'Ni'];
     if (register === 'Taar') sequence = ["Sa'", "Re'", "Ga'", "Ma'", "Pa'"];
 
+    stopTone();
     setIsPlayingSweep(register);
 
-    sequence.forEach((swara, idx) => {
-      setTimeout(() => {
-        playSwaraTone(swara, 750);
-        if (idx === sequence.length - 1) {
-          setTimeout(() => {
-            setIsPlayingSweep(null);
-          }, 850);
-        }
-      }, idx * 800);
+    const steps = sequence
+      .filter((swara) => Boolean(SWARA_FREQS[swara]))
+      .map((swara) => ({
+        freqHz: SWARA_FREQS[swara].freq,
+        durationSec: 0.72,
+        stepSec: 0.8,
+        onStart: () => setActiveSwara(swara),
+      }));
+
+    void playFluteSequence(steps, {
+      tailMs: 120,
+      registerTimeout: (id) => timeoutsRef.current.push(id),
+      onComplete: () => {
+        setActiveSwara(null);
+        setIsPlayingSweep(null);
+      },
     });
   };
 

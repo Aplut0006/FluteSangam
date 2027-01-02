@@ -15,6 +15,7 @@ import FlutePracticeFaqSection from './components/FlutePracticeFaqSection';
 import AboutAuthorSection from './components/AboutAuthorSection';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import Footer from './components/Footer';
+import CookieConsentBanner, { hasAdvertisingConsent } from './components/CookieConsentBanner';
 import { TipModalProvider } from './components/TipModalContext';
 
 // Lazy-Loaded Route & Secondary View Components with Retry & Error Protection
@@ -1133,6 +1134,7 @@ export default function App() {
       if (loaded) return;
       loaded = true;
       cleanup();
+      if (!hasAdvertisingConsent()) return;
       if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
       const adScript = document.createElement('script');
       adScript.setAttribute('async', '');
@@ -2125,6 +2127,9 @@ export default function App() {
 
       {/* Global Crawlable Footer */}
       <Footer onViewChange={handleViewChange} onSadhanaFeedClick={handleSadhanaFeedClick} />
+
+      {/* Interactive Cookie Consent Banner (Zero CLS, mounted post-hydration) */}
+      <CookieConsentBanner />
 
       {/* MODALS RENDER SECTION */}
       <React.Suspense fallback={null}>

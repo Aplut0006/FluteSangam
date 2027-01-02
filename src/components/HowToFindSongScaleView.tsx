@@ -8,7 +8,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteExactFreq, playFluteExactSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 
 interface HowToFindSongScaleViewProps {
   onViewChange?: (view: AppView) => void;
@@ -58,9 +58,7 @@ const SWARA_MAPPING_DATA = [
 ];
 
 export const HowToFindSongScaleView: React.FC<HowToFindSongScaleViewProps> = ({ onViewChange }) => {
-  // Web Audio Context & Active Audio Session Node
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const masterGainRef = useRef<GainNode | null>(null);
+  // Active Audio Timer Refs
   const activeTimeoutsRef = useRef<number[]>([]);
   
   // Interactive Tester States
@@ -70,59 +68,10 @@ export const HowToFindSongScaleView: React.FC<HowToFindSongScaleViewProps> = ({ 
   const [copiedFormula, setCopiedFormula] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  // Initialize audio context lazily
-  const getAudioContext = () => {
-    if (!audioCtxRef.current) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      audioCtxRef.current = new AudioCtx();
-    }
-    if (audioCtxRef.current.state === 'suspended') {
-      audioCtxRef.current.resume();
-    }
-    return audioCtxRef.current;
-  };
-
-  const getSessionDestination = (ctx: AudioContext) => {
-    // If a master gain is already active, kill it immediately
-    if (masterGainRef.current) {
-      try {
-        masterGainRef.current.gain.cancelScheduledValues(ctx.currentTime);
-        masterGainRef.current.gain.setValueAtTime(0, ctx.currentTime);
-        masterGainRef.current.disconnect();
-      } catch (e) {
-        // ignore
-      }
-      masterGainRef.current = null;
-    }
-
-    const sessionGain = ctx.createGain();
-    sessionGain.gain.setValueAtTime(1, ctx.currentTime);
-    sessionGain.connect(ctx.destination);
-    masterGainRef.current = sessionGain;
-    return sessionGain;
-  };
-
   const stopAllAudio = () => {
-    // 1. Clear all queued UI state update timers
     activeTimeoutsRef.current.forEach(id => clearTimeout(id));
     activeTimeoutsRef.current = [];
-
-    // 2. Instantly kill all audio routed through the master gain session
-    if (masterGainRef.current) {
-      try {
-        const ctx = audioCtxRef.current;
-        if (ctx) {
-          masterGainRef.current.gain.cancelScheduledValues(ctx.currentTime);
-          masterGainRef.current.gain.setValueAtTime(0, ctx.currentTime);
-        }
-        masterGainRef.current.disconnect();
-      } catch (e) {
-        // ignore
-      }
-      masterGainRef.current = null;
-    }
-
-    // 3. Reset UI states
+    stopFlutePlayback();
     setActiveSwaraTone(null);
     setActiveScaleTone(null);
     setIsPlayingSequence(null);
@@ -134,26 +83,21 @@ export const HowToFindSongScaleView: React.FC<HowToFindSongScaleViewProps> = ({ 
     };
   }, []);
 
-  // Play a single note tone in the Swara pad
+  // Play a single note tone at exact Western pitch in the Swara pad
   const playTone = (note: string, durSec = 1.2) => {
     const freq = NOTE_FREQS[note];
     if (!freq) return;
-    try {
-      const ctx = getAudioContext();
-      stopAllAudio();
-      const sessionDest = getSessionDestination(ctx);
-      setActiveSwaraTone(note);
-      playBambooFluteTone(ctx, freq, ctx.currentTime, durSec, 0.35, sessionDest);
-      const tId = window.setTimeout(() => {
-        setActiveSwaraTone(null);
-      }, durSec * 1000);
-      activeTimeoutsRef.current.push(tId);
-    } catch (e) {
-      console.warn('Audio play error', e);
-    }
+    stopAllAudio();
+    void playFluteExactFreq(
+      freq,
+      durSec,
+      () => setActiveSwaraTone(note),
+      () => setActiveSwaraTone(null),
+      (id) => activeTimeoutsRef.current.push(id)
+    );
   };
 
-  // Play Scale Demo (Major vs Minor comparison)
+  // Play Scale Demo (Major vs Minor comparison) at exact Western pitch
   const playScaleComparison = (root: string, type: 'major' | 'minor') => {
     const seqKey = `${root}_${type}`;
     if (isPlayingSequence === seqKey) {
@@ -162,8 +106,6 @@ export const HowToFindSongScaleView: React.FC<HowToFindSongScaleViewProps> = ({ 
     }
 
     stopAllAudio();
-    const ctx = getAudioContext();
-    const sessionDest = getSessionDestination(ctx);
     setIsPlayingSequence(seqKey);
 
     let notes: string[] = [];
@@ -182,23 +124,21 @@ export const HowToFindSongScaleView: React.FC<HowToFindSongScaleViewProps> = ({ 
     }
 
     const noteDur = 0.55;
-    notes.forEach((nt, idx) => {
-      const startTime = ctx.currentTime + (idx * noteDur);
-      const freq = NOTE_FREQS[nt];
-      if (freq) {
-        playBambooFluteTone(ctx, freq, startTime, noteDur * 0.9, 0.32, sessionDest);
-      }
-      const tId = window.setTimeout(() => {
-        setActiveScaleTone(nt);
-      }, idx * noteDur * 1000);
-      activeTimeoutsRef.current.push(tId);
-    });
+    const steps = notes.map((nt) => ({
+      freqHz: NOTE_FREQS[nt] ?? null,
+      durationSec: noteDur * 0.9,
+      stepSec: noteDur,
+      onStart: () => setActiveScaleTone(nt),
+    }));
 
-    const endTId = window.setTimeout(() => {
-      setActiveScaleTone(null);
-      setIsPlayingSequence(null);
-    }, notes.length * noteDur * 1000 + 100);
-    activeTimeoutsRef.current.push(endTId);
+    void playFluteExactSequence(steps, {
+      tailMs: 100,
+      registerTimeout: (id) => activeTimeoutsRef.current.push(id),
+      onComplete: () => {
+        setActiveScaleTone(null);
+        setIsPlayingSequence(null);
+      },
+    });
   };
 
   const copyFormula = () => {

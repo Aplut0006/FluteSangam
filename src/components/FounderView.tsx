@@ -322,13 +322,13 @@ export default function FounderView({ onViewChange }: FounderViewProps) {
           </a>
 
           <a 
-            href="https://chat.whatsapp.com/HwfFf145b2A7ieIUrytve2"
+            href="https://whatsapp.com/channel/0029VbDHo7cHFxOsAAvybY2E"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm transition shadow-md cursor-pointer"
           >
             <MessageCircle className="w-4 h-4 fill-current" />
-            <span>Join WhatsApp Community</span>
+            <span>Follow WhatsApp Channel</span>
             <ExternalLink className="w-3.5 h-3.5 opacity-80" />
           </a>
         </div>

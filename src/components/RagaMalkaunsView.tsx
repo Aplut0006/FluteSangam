@@ -10,7 +10,7 @@ import { AppView } from '../types';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq, playFluteSequence } from '../audio/ragaFlutePlayback';
 
 interface RagaMalkaunsViewProps {
   onViewChange?: (view: AppView) => void;
@@ -60,21 +60,19 @@ export default function RagaMalkaunsView({ onViewChange }: RagaMalkaunsViewProps
   };
 
   const playSwaraTone = (swaraName: string, duration = 0.9, scale: 'aaroh' | 'avaroh' | 'general' = 'general') => {
-    try {
-      const ctx = getAudioContext();
-      const freq = SWARA_FREQS[swaraName] || 261.63;
-      
-      playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.28);
-
-      setActiveSwara(swaraName);
-      setActiveScale(scale);
-      setTimeout(() => {
+    const freq = SWARA_FREQS[swaraName] || 261.63;
+    void playFluteFreq(
+      freq,
+      duration,
+      () => {
+        setActiveSwara(swaraName);
+        setActiveScale(scale);
+      },
+      () => {
         setActiveSwara(null);
         setActiveScale(null);
-      }, duration * 1000);
-    } catch (e) {
-      console.warn("Audio playback not supported or blocked", e);
-    }
+      }
+    );
   };
 
   // Play sequence of swaras for Aaroh / Avaroh
@@ -82,48 +80,29 @@ export default function RagaMalkaunsView({ onViewChange }: RagaMalkaunsViewProps
     if (isPlayingSequence) return;
     setIsPlayingSequence(true);
 
-    const ctx = getAudioContext();
-    let startTime = ctx.currentTime + 0.1;
-    const noteDuration = 0.65;
-
-    swaraTokens.forEach((token) => {
-      const cleanToken = token.trim();
-      const freq = SWARA_FREQS[cleanToken] || 261.63;
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, startTime);
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1200, startTime);
-
-      gain.gain.setValueAtTime(0.005, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.26, startTime + 0.1);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + noteDuration - 0.05);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(startTime);
-      osc.stop(startTime + noteDuration);
-
-      setTimeout(() => {
-        setActiveSwara(cleanToken);
-        setActiveScale(scale);
-      }, (startTime - ctx.currentTime) * 1000);
-
-      startTime += noteDuration;
-    });
-
-    setTimeout(() => {
-      setActiveSwara(null);
-      setActiveScale(null);
-      setIsPlayingSequence(false);
-    }, (startTime - ctx.currentTime) * 1000 + 100);
+    void playFluteSequence(
+      swaraTokens.map((token) => {
+        const cleanToken = token.trim();
+        return {
+          freqHz: SWARA_FREQS[cleanToken] || 261.63,
+          durationSec: 0.6,
+          stepSec: 0.65,
+          onStart: () => {
+            setActiveSwara(cleanToken);
+            setActiveScale(scale);
+          },
+        };
+      }),
+      {
+        leadInMs: 80,
+        tailMs: 120,
+        onComplete: () => {
+          setActiveSwara(null);
+          setActiveScale(null);
+          setIsPlayingSequence(false);
+        },
+      }
+    );
   };
 
   // Practice Timer hook

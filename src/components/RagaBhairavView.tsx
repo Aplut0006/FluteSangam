@@ -10,7 +10,7 @@ import { AppView } from '../types';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq } from '../audio/ragaFlutePlayback';
 
 interface RagaBhairavViewProps {
   onViewChange?: (view: AppView) => void;
@@ -59,17 +59,13 @@ export default function RagaBhairavView({ onViewChange }: RagaBhairavViewProps) 
   };
 
   const playSwaraTone = (swaraName: string, duration = 0.8) => {
-    try {
-      const ctx = getAudioContext();
-      const freq = SWARA_FREQS[swaraName] || 261.63;
-      
-      playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.28);
-
-      setActiveSwara(swaraName);
-      setTimeout(() => setActiveSwara(null), duration * 1000);
-    } catch (e) {
-      console.warn("Audio playback not supported or blocked", e);
-    }
+    const freq = SWARA_FREQS[swaraName] || 261.63;
+    void playFluteFreq(
+      freq,
+      duration,
+      () => setActiveSwara(swaraName),
+      () => setActiveSwara(null)
+    );
   };
 
   // Practice Timer hook

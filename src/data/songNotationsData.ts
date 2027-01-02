@@ -5852,7 +5852,7 @@ export const PUBLISHED_SONG_NOTATIONS: SongNotationItem[] = [
       { name: 'Online Flute Metronome', url: '/tools/metronome', viewKey: 'metronome' },
       { name: 'Online Tanpura Drone', url: '/tools/tanpura', viewKey: 'tanpura' },
       { name: 'Online Bansuri Pitch Tuner', url: '/tuner', viewKey: 'learn_tuner' },
-      { name: 'Raga Desh Bansuri Guide', url: '/learn/raag-desh', viewKey: 'raga_desh' },
+      { name: 'Raga Desh Bansuri Guide', url: '/learn/raga-desh', viewKey: 'raga_desh' },
       { name: 'Interactive Bansuri Fingering Chart', url: '/learn/fingering-chart', viewKey: 'learn_fingering_chart' },
       { name: 'Flute Note and Key Converter', url: '/tools/flute-note-key-converter', viewKey: 'note_key_converter' }
     ]

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { AppView } from '../types';
 import { SupportQuietLine } from './SupportFluteSangam';
+import { openCookieSettings } from './CookieConsentBanner';
 
 interface FooterProps {
   onViewChange?: (view: AppView) => void;
@@ -190,6 +191,7 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
               <li>
                 <Link 
                   to="/community" 
+                  rel="nofollow"
                   onClick={(e) => handleLinkClick('community', e)} 
                   className="hover:text-amber-300 transition cursor-pointer"
                 >
@@ -297,6 +299,14 @@ export default function Footer({ onViewChange, onSadhanaFeedClick }: FooterProps
             <Link to="/copyright-policy" className="hover:text-amber-300 transition underline underline-offset-2">
               Copyright Policy &amp; DMCA
             </Link>
+            <span>•</span>
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              className="hover:text-amber-300 transition underline underline-offset-2 cursor-pointer"
+            >
+              Cookie Settings
+            </button>
           </div>
           <p className="text-[11px] text-bamboo-400">
             © {new Date().getFullYear()} FluteSangam. All rights reserved.

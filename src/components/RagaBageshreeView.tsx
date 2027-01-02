@@ -10,6 +10,7 @@ import { AppView } from '../types';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
+import { playFluteFreq, playFluteSequence } from '../audio/ragaFlutePlayback';
 
 interface RagaBageshreeViewProps {
   onViewChange?: (view: AppView) => void;
@@ -49,13 +50,22 @@ export default function RagaBageshreeView({ onViewChange }: RagaBageshreeViewPro
     'n.': 233.08,  // Lower Komal Ni
   };
 
-  const playSequence = async (sequence: string[]) => {
+  const playSequence = (sequence: string[]) => {
     setIsPlayingSequence(true);
-    for (const swara of sequence) {
-      playSwaraTone(swara, 0.5);
-      await new Promise(resolve => setTimeout(resolve, 600));
-    }
-    setIsPlayingSequence(false);
+    void playFluteSequence(
+      sequence.map((swara) => ({
+        freqHz: SWARA_FREQS[swara] || 261.63,
+        durationSec: 0.52,
+        stepSec: 0.6,
+        onStart: () => setActiveSwara(swara),
+      })),
+      {
+        onComplete: () => {
+          setActiveSwara(null);
+          setIsPlayingSequence(false);
+        },
+      }
+    );
   };
 
   const getAudioContext = () => {
@@ -70,37 +80,13 @@ export default function RagaBageshreeView({ onViewChange }: RagaBageshreeViewPro
   };
 
   const playSwaraTone = (swaraName: string, duration = 0.8) => {
-    try {
-      const ctx = getAudioContext();
-      const freq = SWARA_FREQS[swaraName] || 261.63;
-      
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      
-      // Warm flute timbre using triangle wave + gentle lowpass filter
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1300, ctx.currentTime);
-
-      gain.gain.setValueAtTime(0.01, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.1);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + duration);
-
-      setActiveSwara(swaraName);
-      setTimeout(() => setActiveSwara(null), duration * 1000);
-    } catch (e) {
-      console.warn("Audio playback not supported or blocked", e);
-    }
+    const freq = SWARA_FREQS[swaraName] || 261.63;
+    void playFluteFreq(
+      freq,
+      duration,
+      () => setActiveSwara(swaraName),
+      () => setActiveSwara(null)
+    );
   };
 
   // Practice Timer hook

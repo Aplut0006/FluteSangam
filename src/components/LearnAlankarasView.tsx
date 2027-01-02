@@ -8,6 +8,7 @@ import Metronome from './Metronome';
 import AboutAuthorSection from './AboutAuthorSection';
 import AlankarsPdfPromoCard from './AlankarsPdfPromoCard';
 import { AppView } from '../types';
+import { playFluteSequence, stopFlutePlayback, type FluteSequenceStep } from '../audio/ragaFlutePlayback';
 
 interface LearnAlankarasViewProps {
   initialLevel?: AlankarLevel;
@@ -92,19 +93,12 @@ export default function LearnAlankarasView({ initialLevel, viewMode, onViewChang
     }
   };
 
-  // Audio Context Ref
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const timeoutRef = useRef<any>(null);
+  // Active playback timer tracking
+  const timeoutsRef = useRef<number[]>([]);
 
-  const getAudioContext = () => {
-    if (!audioCtxRef.current) {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-      audioCtxRef.current = new AudioCtx();
-    }
-    if (audioCtxRef.current.state === 'suspended') {
-      audioCtxRef.current.resume();
-    }
-    return audioCtxRef.current;
+  const clearScheduledTimeouts = () => {
+    timeoutsRef.current.forEach(id => clearTimeout(id));
+    timeoutsRef.current = [];
   };
 
   const SWARA_FREQS: Record<string, number> = {
@@ -113,151 +107,22 @@ export default function LearnAlankarasView({ initialLevel, viewMode, onViewChang
     'N.': 246.94, 'n.': 233.08, 'D.': 220.00, 'd.': 207.65, 'P.': 196.00
   };
 
-  // Realistic Bamboo Flute (Bansuri) Synthesizer
-  const playBambooFluteNote = (
-    ctx: AudioContext,
-    startFreq: number,
-    endFreq: number,
-    startTime: number,
-    duration: number,
-    hasMeend: boolean = false
-  ) => {
-    // 1. Primary Fundamental Oscillator (Sine) + Harmonic Overtones (Triangle / Sine)
-    const osc1 = ctx.createOscillator(); // Fundamental
-    const osc2 = ctx.createOscillator(); // 2nd harmonic (warm octave)
-    const osc3 = ctx.createOscillator(); // 3rd harmonic (subtle overtone)
-
-    osc1.type = 'sine';
-    osc2.type = 'triangle';
-    osc3.type = 'sine';
-
-    if (hasMeend) {
-      // Smooth pitch slide for meend (~ portamento)
-      osc1.frequency.setValueAtTime(startFreq, startTime);
-      osc1.frequency.exponentialRampToValueAtTime(endFreq, startTime + duration * 0.85);
-
-      osc2.frequency.setValueAtTime(startFreq * 2, startTime);
-      osc2.frequency.exponentialRampToValueAtTime(endFreq * 2, startTime + duration * 0.85);
-
-      osc3.frequency.setValueAtTime(startFreq * 3, startTime);
-      osc3.frequency.exponentialRampToValueAtTime(endFreq * 3, startTime + duration * 0.85);
-    } else {
-      osc1.frequency.setValueAtTime(startFreq, startTime);
-      osc2.frequency.setValueAtTime(startFreq * 2, startTime);
-      osc3.frequency.setValueAtTime(startFreq * 3, startTime);
-    }
-
-    const gain1 = ctx.createGain();
-    const gain2 = ctx.createGain();
-    const gain3 = ctx.createGain();
-
-    gain1.gain.setValueAtTime(0.24, startTime);
-    gain2.gain.setValueAtTime(0.06, startTime);
-    gain3.gain.setValueAtTime(0.02, startTime);
-
-    // 2. Breath Vibrato / Pitch Tremolo LFO (~5.2 Hz scaled for speed)
-    const lfo = ctx.createOscillator();
-    const lfoGain = ctx.createGain();
-    lfo.type = 'sine';
-    lfo.frequency.setValueAtTime(5.2 * (duration < 0.25 ? 1.2 : 1.0), startTime);
-
-    const vibratoRampTime = Math.min(0.12, duration * 0.4);
-    lfoGain.gain.setValueAtTime(0.001, startTime);
-    lfoGain.gain.linearRampToValueAtTime(startFreq * 0.012, startTime + vibratoRampTime);
-
-    lfo.connect(lfoGain);
-    lfoGain.connect(osc1.frequency);
-
-    // 3. Air Chiff / Breath blowing noise (Emulates blowing air into bansuri embouchure)
-    const noiseDuration = Math.min(0.12, duration * 0.5);
-    const noiseLen = Math.floor(ctx.sampleRate * noiseDuration);
-    const noiseBuffer = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
-    const outputData = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < noiseLen; i++) {
-      outputData[i] = Math.random() * 2 - 1;
-    }
-
-    const noiseSource = ctx.createBufferSource();
-    noiseSource.buffer = noiseBuffer;
-
-    const noiseFilter = ctx.createBiquadFilter();
-    noiseFilter.type = 'bandpass';
-    noiseFilter.frequency.setValueAtTime(2200, startTime);
-    noiseFilter.Q.setValueAtTime(2.2, startTime);
-
-    const noiseGain = ctx.createGain();
-    noiseGain.gain.setValueAtTime(0.001, startTime);
-    noiseGain.gain.exponentialRampToValueAtTime(0.04, startTime + Math.min(0.015, duration * 0.1));
-    noiseGain.gain.exponentialRampToValueAtTime(0.001, startTime + noiseDuration);
-
-    noiseSource.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-
-    // 4. Acoustic Body Resonance Filter (Warm Bamboo Lowpass)
-    const bodyFilter = ctx.createBiquadFilter();
-    bodyFilter.type = 'lowpass';
-    bodyFilter.frequency.setValueAtTime(1900, startTime);
-    bodyFilter.Q.setValueAtTime(1.1, startTime);
-
-    // 5. Master Note Envelope scaled by duration
-    const attackTime = Math.min(0.04, duration * 0.25);
-    const releaseTime = Math.min(0.07, duration * 0.35);
-
-    const masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime(0.001, startTime);
-    // Smooth breath onset
-    masterGain.gain.exponentialRampToValueAtTime(0.28, startTime + attackTime);
-    // Sustain
-    masterGain.gain.setValueAtTime(0.25, Math.max(startTime + attackTime, startTime + duration - releaseTime));
-    // Natural release
-    masterGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-
-    // Connect graph
-    osc1.connect(gain1);
-    osc2.connect(gain2);
-    osc3.connect(gain3);
-
-    gain1.connect(bodyFilter);
-    gain2.connect(bodyFilter);
-    gain3.connect(bodyFilter);
-    noiseGain.connect(bodyFilter);
-
-    bodyFilter.connect(masterGain);
-    masterGain.connect(ctx.destination);
-
-    // Play
-    osc1.start(startTime);
-    osc2.start(startTime);
-    osc3.start(startTime);
-    lfo.start(startTime);
-    noiseSource.start(startTime);
-
-    osc1.stop(startTime + duration);
-    osc2.stop(startTime + duration);
-    osc3.stop(startTime + duration);
-    lfo.stop(startTime + duration);
-    noiseSource.stop(startTime + noiseDuration);
-  };
-
   const stopAudio = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    if (audioCtxRef.current) {
-      try {
-        audioCtxRef.current.close();
-      } catch (e) {
-        // ignore close error
-      }
-      audioCtxRef.current = null;
-    }
+    clearScheduledTimeouts();
+    stopFlutePlayback();
     setPlayingAlankarId(null);
     setPlayingType(null);
   };
 
+  useEffect(() => {
+    return () => {
+      clearScheduledTimeouts();
+      stopFlutePlayback();
+    };
+  }, []);
+
   const playSwaraSequence = (lines: string[], alankarId: number, type: 'aroha' | 'avroha') => {
-    // If audio is already playing or audio context exists, immediately stop it
+    // Stop any currently playing sequence first
     stopAudio();
 
     const fullText = lines.join(' ');
@@ -270,37 +135,33 @@ export default function LearnAlankarasView({ initialLevel, viewMode, onViewChang
     setPlayingAlankarId(alankarId);
     setPlayingType(type);
 
-    const ctx = getAudioContext();
-    let startTime = ctx.currentTime + 0.05;
     const baseDuration = 0.42;
     const speed = alankarSpeeds[alankarId] || 1;
     const noteDuration = baseDuration / speed;
 
+    const steps: FluteSequenceStep[] = [];
     tokens.forEach((token) => {
-      let startSwara = token;
-      let endSwara = token;
-      let hasMeend = false;
-
       if (token.includes('~')) {
-        const parts = token.split('~');
-        startSwara = parts[0];
-        endSwara = parts[1];
-        hasMeend = true;
+        const [startSwara, endSwara] = token.split('~');
+        const startFreq = SWARA_FREQS[startSwara] || 261.63;
+        const endFreq = SWARA_FREQS[endSwara] || startFreq;
+        const halfDur = Math.max(0.08, noteDuration * 0.5);
+        steps.push({ freqHz: startFreq, durationSec: halfDur * 1.05, stepSec: halfDur });
+        steps.push({ freqHz: endFreq, durationSec: halfDur * 1.05, stepSec: halfDur });
+      } else {
+        const freq = SWARA_FREQS[token] || 261.63;
+        steps.push({ freqHz: freq, durationSec: Math.max(0.09, noteDuration * 0.96), stepSec: noteDuration });
       }
-
-      const startFreq = SWARA_FREQS[startSwara] || 261.63;
-      const endFreq = SWARA_FREQS[endSwara] || startFreq;
-
-      playBambooFluteNote(ctx, startFreq, endFreq, startTime, noteDuration, hasMeend);
-
-      startTime += noteDuration;
     });
 
-    const totalTimeMs = Math.max(0, (startTime - ctx.currentTime) * 1000);
-    timeoutRef.current = setTimeout(() => {
-      setPlayingAlankarId(null);
-      setPlayingType(null);
-    }, totalTimeMs);
+    void playFluteSequence(steps, {
+      tailMs: 120,
+      registerTimeout: (id) => timeoutsRef.current.push(id),
+      onComplete: () => {
+        setPlayingAlankarId(null);
+        setPlayingType(null);
+      },
+    });
   };
 
   const allAlankars: AlankarItem[] = [

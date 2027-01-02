@@ -9,7 +9,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq, playFluteSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 
 interface HowToReadBansuriNotationViewProps {
@@ -53,9 +53,8 @@ const SWARA_FREQS: Record<string, number> = {
 };
 
 export default function HowToReadBansuriNotationView({ onViewChange }: HowToReadBansuriNotationViewProps) {
-  // Web Audio Context & Active Session
+  // Web Audio Context for metronome click
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const masterGainRef = useRef<GainNode | null>(null);
   const activeTimeoutsRef = useRef<number[]>([]);
 
   // Interactive Audio States
@@ -69,7 +68,7 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
   const [bpm, setBpm] = useState(60);
   const [currentBeat, setCurrentBeat] = useState(0); // 0, 1, 2, 3 for 4 beats per bar
 
-  // Lazy AudioContext
+  // Lazy AudioContext (for metronome click)
   const getAudioContext = () => {
     if (!audioCtxRef.current) {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -81,40 +80,10 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
     return audioCtxRef.current;
   };
 
-  const getSessionDestination = (ctx: AudioContext) => {
-    if (masterGainRef.current) {
-      try {
-        masterGainRef.current.gain.cancelScheduledValues(ctx.currentTime);
-        masterGainRef.current.gain.setValueAtTime(0, ctx.currentTime);
-        masterGainRef.current.disconnect();
-      } catch (e) {
-        // ignore
-      }
-      masterGainRef.current = null;
-    }
-
-    const sessionGain = ctx.createGain();
-    sessionGain.gain.setValueAtTime(1, ctx.currentTime);
-    sessionGain.connect(ctx.destination);
-    masterGainRef.current = sessionGain;
-    return sessionGain;
-  };
-
   const stopAllAudio = () => {
     activeTimeoutsRef.current.forEach(id => clearTimeout(id));
     activeTimeoutsRef.current = [];
-
-    if (masterGainRef.current && audioCtxRef.current) {
-      try {
-        masterGainRef.current.gain.cancelScheduledValues(audioCtxRef.current.currentTime);
-        masterGainRef.current.gain.setValueAtTime(0, audioCtxRef.current.currentTime);
-        masterGainRef.current.disconnect();
-      } catch (e) {
-        // ignore
-      }
-      masterGainRef.current = null;
-    }
-
+    stopFlutePlayback();
     setActiveNote(null);
     setPlayingSeqId(null);
   };
@@ -151,29 +120,23 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
     };
   }, []);
 
-  // Single Swara playback
+  // Single Swara playback using recorded G Bass bansuri samples
   const playSwaraTone = (note: string, durationSec = 1.2) => {
     const cleanNote = note.trim();
     const freq = SWARA_FREQS[cleanNote];
     if (!freq) return;
 
-    try {
-      const ctx = getAudioContext();
-      stopAllAudio();
-      const sessionDest = getSessionDestination(ctx);
-      setActiveNote(cleanNote);
-      playBambooFluteTone(ctx, freq, ctx.currentTime, durationSec, 0.35, sessionDest);
-
-      const tId = window.setTimeout(() => {
-        setActiveNote(null);
-      }, durationSec * 1000);
-      activeTimeoutsRef.current.push(tId);
-    } catch (e) {
-      console.warn('Audio playback error', e);
-    }
+    stopAllAudio();
+    void playFluteFreq(
+      freq,
+      durationSec,
+      () => setActiveNote(cleanNote),
+      () => setActiveNote(null),
+      (id) => activeTimeoutsRef.current.push(id)
+    );
   };
 
-  // Sequence playback
+  // Sequence playback using recorded G Bass bansuri samples
   const playSequence = (seqId: string, notes: (string | null)[], noteDuration = 0.6) => {
     if (playingSeqId === seqId) {
       stopAllAudio();
@@ -181,43 +144,23 @@ export default function HowToReadBansuriNotationView({ onViewChange }: HowToRead
     }
 
     stopAllAudio();
-    const ctx = getAudioContext();
-    const sessionDest = getSessionDestination(ctx);
     setPlayingSeqId(seqId);
 
-    notes.forEach((note, index) => {
-      const startTimeOffset = index * noteDuration;
-      
-      // Visual indicator timeout
-      const tVis = window.setTimeout(() => {
-        setActiveNote(note);
-      }, startTimeOffset * 1000);
-      activeTimeoutsRef.current.push(tVis);
+    const steps = notes.map((note) => ({
+      freqHz: note && SWARA_FREQS[note] ? SWARA_FREQS[note] : null,
+      durationSec: noteDuration * 0.92,
+      stepSec: noteDuration,
+      onStart: () => setActiveNote(note),
+    }));
 
-      // Sound trigger
-      if (note && SWARA_FREQS[note]) {
-        const tAudio = window.setTimeout(() => {
-          if (masterGainRef.current) {
-            playBambooFluteTone(
-              ctx, 
-              SWARA_FREQS[note], 
-              ctx.currentTime, 
-              noteDuration * 0.92, 
-              0.32, 
-              sessionDest
-            );
-          }
-        }, startTimeOffset * 1000);
-        activeTimeoutsRef.current.push(tAudio);
-      }
+    void playFluteSequence(steps, {
+      tailMs: 120,
+      registerTimeout: (id) => activeTimeoutsRef.current.push(id),
+      onComplete: () => {
+        setActiveNote(null);
+        setPlayingSeqId(null);
+      },
     });
-
-    const totalDuration = notes.length * noteDuration;
-    const tEnd = window.setTimeout(() => {
-      setActiveNote(null);
-      setPlayingSeqId(null);
-    }, totalDuration * 1000);
-    activeTimeoutsRef.current.push(tEnd);
   };
 
   const copyToClipboard = (text: string, id: string) => {

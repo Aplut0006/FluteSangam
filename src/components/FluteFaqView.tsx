@@ -952,6 +952,7 @@ export default function FluteFaqView({ onViewChange }: FluteFaqViewProps) {
 
           <Link
             to="/community"
+            rel="nofollow"
             onClick={() => onViewChange?.('community')}
             className="px-5 py-2.5 bg-bamboo-900 hover:bg-bamboo-950 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition cursor-pointer flex items-center gap-2"
           >

@@ -9,7 +9,7 @@ import {
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq, playFluteSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 
 interface RagaJaunpuriViewProps {
@@ -124,7 +124,8 @@ export const RagaJaunpuriView: React.FC<RagaJaunpuriViewProps> = ({ onViewChange
     activeTimeoutsRef.current.forEach(id => clearTimeout(id));
     activeTimeoutsRef.current = [];
 
-    // 2. Instantly kill all audio routed through the master gain session
+    // 2. Stop active recorded flute playback
+    stopFlutePlayback();
     if (masterGainRef.current) {
       try {
         const ctx = audioCtxRef.current;
@@ -154,21 +155,17 @@ export const RagaJaunpuriView: React.FC<RagaJaunpuriViewProps> = ({ onViewChange
   }, []);
 
   const playSwara = (swaraName: string, duration = 0.85) => {
-    try {
-      stopAllAudio();
-      const ctx = getAudioContext();
-      const sessionDest = getSessionDestination(ctx);
-      const cleanName = swaraName.replace(/[\(\)]/g, '');
-      const freq = SWARA_FREQS[swaraName] || SWARA_FREQS[cleanName] || 261.63;
+    stopAllAudio();
+    const cleanName = swaraName.replace(/[\(\)]/g, '');
+    const freq = SWARA_FREQS[swaraName] || SWARA_FREQS[cleanName] || 261.63;
 
-      playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.32, sessionDest);
-
-      setActiveSwara(cleanName);
-      const tId = window.setTimeout(() => setActiveSwara(null), duration * 1000);
-      activeTimeoutsRef.current.push(tId);
-    } catch (e) {
-      console.error('Audio playback error', e);
-    }
+    void playFluteFreq(
+      freq,
+      duration,
+      () => setActiveSwara(cleanName),
+      () => setActiveSwara(null),
+      (id) => activeTimeoutsRef.current.push(id)
+    );
   };
 
   const playSequence = (
@@ -178,33 +175,32 @@ export const RagaJaunpuriView: React.FC<RagaJaunpuriViewProps> = ({ onViewChange
     tempoFactor = 1.0
   ) => {
     stopAllAudio();
-    const ctx = getAudioContext();
-    const sessionDest = getSessionDestination(ctx);
     const duration = noteDuration / tempoFactor;
-    const interval = duration * 1000 * 0.95;
+    const stepSec = duration * 0.95;
 
-    notes.forEach((note, index) => {
-      const tId = window.setTimeout(() => {
+    void playFluteSequence(
+      notes.map((note) => {
         const cleanNote = note.trim();
-        if (cleanNote && cleanNote !== '—' && cleanNote !== '|' && cleanNote !== '||' && cleanNote !== '~') {
-          const freq = SWARA_FREQS[cleanNote] || 261.63;
-          playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.3, sessionDest);
-          setActiveSwara(cleanNote);
-        } else {
+        const isPlayable = Boolean(
+          cleanNote && cleanNote !== '—' && cleanNote !== '|' && cleanNote !== '||' && cleanNote !== '~'
+        );
+        return {
+          freqHz: isPlayable ? (SWARA_FREQS[cleanNote] || 261.63) : null,
+          durationSec: duration * 0.95,
+          stepSec,
+          onStart: () => setActiveSwara(isPlayable ? cleanNote : null),
+        };
+      }),
+      {
+        leadInMs: 40,
+        tailMs: 80,
+        registerTimeout: (id) => activeTimeoutsRef.current.push(id),
+        onComplete: () => {
           setActiveSwara(null);
-        }
-
-        if (index === notes.length - 1) {
-          const endTId = window.setTimeout(() => {
-            setActiveSwara(null);
-            if (onComplete) onComplete();
-          }, duration * 1000);
-          activeTimeoutsRef.current.push(endTId);
-        }
-      }, index * interval);
-
-      activeTimeoutsRef.current.push(tId);
-    });
+          if (onComplete) onComplete();
+        },
+      }
+    );
   };
 
   // Playback Handlers

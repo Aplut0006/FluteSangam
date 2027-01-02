@@ -9,7 +9,7 @@ import {
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq, playFluteSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 
 interface RagaShivranjaniViewProps {
@@ -111,7 +111,8 @@ export const RagaShivranjaniView: React.FC<RagaShivranjaniViewProps> = ({ onView
     activeTimeoutsRef.current.forEach(id => clearTimeout(id));
     activeTimeoutsRef.current = [];
 
-    // 2. Instantly kill all audio routed through the master gain session
+    // 2. Stop active recorded flute playback
+    stopFlutePlayback();
     if (masterGainRef.current) {
       try {
         const ctx = audioCtxRef.current;
@@ -142,21 +143,17 @@ export const RagaShivranjaniView: React.FC<RagaShivranjaniViewProps> = ({ onView
   }, []);
 
   const playSwara = (swaraName: string, duration = 0.85) => {
-    try {
-      stopAllAudio();
-      const ctx = getAudioContext();
-      const sessionDest = getSessionDestination(ctx);
-      const cleanName = swaraName.replace(/[\(\)]/g, '');
-      const freq = SWARA_FREQS[swaraName] || SWARA_FREQS[cleanName] || 261.63;
+    stopAllAudio();
+    const cleanName = swaraName.replace(/[\(\)]/g, '');
+    const freq = SWARA_FREQS[swaraName] || SWARA_FREQS[cleanName] || 261.63;
 
-      playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.32, sessionDest);
-
-      setActiveSwara(cleanName);
-      const tId = window.setTimeout(() => setActiveSwara(null), duration * 1000);
-      activeTimeoutsRef.current.push(tId);
-    } catch (e) {
-      console.error('Audio playback error', e);
-    }
+    void playFluteFreq(
+      freq,
+      duration,
+      () => setActiveSwara(cleanName),
+      () => setActiveSwara(null),
+      (id) => activeTimeoutsRef.current.push(id)
+    );
   };
 
   const playSequence = (
@@ -165,38 +162,30 @@ export const RagaShivranjaniView: React.FC<RagaShivranjaniViewProps> = ({ onView
     onEnd: () => void,
     noteDuration = 0.9
   ) => {
-    try {
-      stopAllAudio();
-      const ctx = getAudioContext();
-      const sessionDest = getSessionDestination(ctx);
-      onStart();
+    stopAllAudio();
+    onStart();
 
-      let startTime = ctx.currentTime + 0.05;
-
-      notes.forEach((note) => {
+    void playFluteSequence(
+      notes.map((note) => {
         const cleanNote = note.trim();
-        const freq = SWARA_FREQS[cleanNote] || 261.63;
-
-        playBambooFluteTone(ctx, freq, startTime, noteDuration, 0.30, sessionDest);
-
-        const swaraTimeout = window.setTimeout(() => {
-          setActiveSwara(cleanNote);
-        }, Math.max(0, (startTime - ctx.currentTime) * 1000));
-        activeTimeoutsRef.current.push(swaraTimeout);
-
-        startTime += noteDuration + 0.15;
-      });
-
-      const endTimeout = window.setTimeout(() => {
-        setActiveSwara(null);
-        onEnd();
-        activeTimeoutsRef.current = [];
-      }, Math.max(0, (startTime - ctx.currentTime) * 1000 + 100));
-      activeTimeoutsRef.current.push(endTimeout);
-    } catch (e) {
-      console.error('Sequence playback error', e);
-      onEnd();
-    }
+        return {
+          freqHz: SWARA_FREQS[cleanNote] || 261.63,
+          durationSec: noteDuration,
+          stepSec: noteDuration + 0.15,
+          onStart: () => setActiveSwara(cleanNote),
+        };
+      }),
+      {
+        leadInMs: 50,
+        tailMs: 100,
+        registerTimeout: (id) => activeTimeoutsRef.current.push(id),
+        onComplete: () => {
+          setActiveSwara(null);
+          onEnd();
+          activeTimeoutsRef.current = [];
+        },
+      }
+    );
   };
 
   // Preset Playback Sequences

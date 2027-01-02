@@ -198,7 +198,7 @@ const ORGANIZATION_SCHEMA = {
   'sameAs': [
     'https://www.facebook.com/FluteSangam/',
     'https://www.reddit.com/r/FluteSangam/',
-    'https://chat.whatsapp.com/HwfFf145b2A7ieIUrytve2'
+    'https://whatsapp.com/channel/0029VbDHo7cHFxOsAAvybY2E'
   ],
   'description': 'Global community and open educational platform for Indian Bamboo Flute (Bansuri) practitioners, featuring structured lessons, Raga guides, Sargam song notations, and interactive practice tools.'
 };
@@ -4432,8 +4432,11 @@ export async function renderRouteHtml(path: string, templateHtml: string): Promi
     finalHtml = finalHtml.replace(/<script[^>]*adsbygoogle\.js[^>]*><\/script>/gi, '');
     finalHtml = finalHtml.replace(/<meta name="google-adsense-account"[^>]*\/?>/gi, '');
   } else {
-    if (!finalHtml.includes('ca-pub-1813736970267098')) {
-      const adSenseSnippet = `  <meta name="google-adsense-account" content="ca-pub-1813736970267098" />\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1813736970267098" crossorigin="anonymous"></script>\n`;
+    if (!finalHtml.includes('adsbygoogle.js')) {
+      const metaTag = finalHtml.includes('name="google-adsense-account"')
+        ? ''
+        : `  <meta name="google-adsense-account" content="ca-pub-1813736970267098" />\n`;
+      const adSenseSnippet = `${metaTag}  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1813736970267098" crossorigin="anonymous"></script>\n`;
       finalHtml = finalHtml.replace('</head>', `${adSenseSnippet}</head>`);
     }
   }

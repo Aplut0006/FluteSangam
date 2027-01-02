@@ -16,6 +16,7 @@ import {
   Activity
 } from 'lucide-react';
 import { AppView } from '../types';
+import { playFluteSustainedExactFreq, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 
 interface LearnTunerViewProps {
   onViewChange?: (view: AppView) => void;
@@ -92,8 +93,6 @@ export default function LearnTunerView({ onViewChange }: LearnTunerViewProps) {
   const analyserRef = useRef<AnalyserNode | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const animFrameRef = useRef<number | null>(null);
-  const refOscillatorRef = useRef<OscillatorNode | null>(null);
-  const refGainRef = useRef<GainNode | null>(null);
 
   const isListeningRef = useRef<boolean>(false);
   const selectedScaleKeyRef = useRef<string>(selectedScaleKey);
@@ -285,53 +284,25 @@ export default function LearnTunerView({ onViewChange }: LearnTunerViewProps) {
   useEffect(() => {
     return () => {
       stopListening();
-      if (refOscillatorRef.current) {
-        refOscillatorRef.current.stop();
-      }
+      stopFlutePlayback();
     };
   }, []);
 
-  // Toggle Reference Audio Tone
+  // Toggle Reference Audio Tone at exact Hz using recorded G Bass bansuri sample
   const toggleReferenceTone = (targetFreq: number) => {
-    if (isPlayingReference) {
-      if (refOscillatorRef.current) {
-        refGainRef.current?.gain.setTargetAtTime(0, audioCtxRef.current?.currentTime || 0, 0.05);
-        setTimeout(() => {
-          refOscillatorRef.current?.stop();
-          refOscillatorRef.current = null;
-          setIsPlayingReference(false);
-        }, 100);
-      } else {
+    if (isPlayingReference && referenceFreq === targetFreq) {
+      stopFlutePlayback(0.08);
+      setIsPlayingReference(false);
+      return;
+    }
+
+    setReferenceFreq(targetFreq);
+    setIsPlayingReference(true);
+    void playFluteSustainedExactFreq(targetFreq, 120).then((started) => {
+      if (!started) {
         setIsPlayingReference(false);
       }
-    } else {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
-        audioCtxRef.current = new AudioCtx();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === 'suspended') {
-        ctx.resume();
-      }
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sine'; // Smooth pure tone for flute tuning
-      osc.frequency.setValueAtTime(targetFreq, ctx.currentTime);
-
-      gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.1);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      refOscillatorRef.current = osc;
-      refGainRef.current = gain;
-      setReferenceFreq(targetFreq);
-      setIsPlayingReference(true);
-    }
+    });
   };
 
   // Calculate Needle Rotation Angle (-90 deg to +90 deg for -50 to +50 cents)

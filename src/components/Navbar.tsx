@@ -330,6 +330,7 @@ export default function Navbar({
           {/* 1. Community */}
           <a
             href={VIEW_URLS['community'] || '/community'}
+            rel="nofollow"
             onClick={(e) => { 
               e.preventDefault(); 
               onViewChange?.('community'); 
@@ -1083,6 +1084,7 @@ export default function Navbar({
             <div className="grid grid-cols-2 gap-1.5">
               <a
                 href={VIEW_URLS['community'] || '/community'}
+                rel="nofollow"
                 onClick={(e) => { 
                   e.preventDefault(); 
                   onViewChange?.('community'); 

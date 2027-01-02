@@ -16,6 +16,7 @@ import { RagaEditorialEntry, RagaSlug } from '../data/ragaEditorialTypes';
 import { RAGA_EDITORIAL_PART_1 } from '../data/ragaEditorialPart1';
 import { RAGA_EDITORIAL_PART_2 } from '../data/ragaEditorialPart2';
 import { RAGA_EDITORIAL_PART_3 } from '../data/ragaEditorialPart3';
+import { RagaBansuriPlayer } from './RagaBansuriPlayer';
 
 export const RAGA_EDITORIAL_DATA: Record<RagaSlug, RagaEditorialEntry> = {
   ...RAGA_EDITORIAL_PART_1,
@@ -100,10 +101,12 @@ export const RagaEditorialArticleSection: React.FC<RagaEditorialArticleSectionPr
     // Vary the semantic DOM layout based on layoutVariant so pages do not share an identical skeleton
     if (entry.layoutVariant === 'treatise-monograph' || entry.layoutVariant === 'comparative-symposium') {
       return (
-        <article
-          className={`bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm border ${theme.border} space-y-8`}
-          aria-label={`Musicological History and Rasa Analysis of ${entry.ragaName}`}
-        >
+        <div className="space-y-6">
+          <RagaBansuriPlayer ragaSlug={ragaSlug} accentTheme={entry.accentTheme} />
+          <article
+            className={`bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm border ${theme.border} space-y-8`}
+            aria-label={`Musicological History and Rasa Analysis of ${entry.ragaName}`}
+          >
           {/* Historical Origins & Treatise Lineage */}
           <section className="space-y-4">
             <div className="space-y-1.5 border-b border-gray-100 pb-4">
@@ -168,12 +171,14 @@ export const RagaEditorialArticleSection: React.FC<RagaEditorialArticleSectionPr
             </blockquote>
           </section>
         </article>
+        </div>
       );
     }
 
     // Layout Variant: 'concert-chronicle' or 'sadhana-essays'
     return (
       <div className="space-y-6">
+        <RagaBansuriPlayer ragaSlug={ragaSlug} accentTheme={entry.accentTheme} />
         <article className={`bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm border ${theme.border} space-y-5`}>
           <header className="space-y-1.5 border-b border-gray-100 pb-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bamboo-800">

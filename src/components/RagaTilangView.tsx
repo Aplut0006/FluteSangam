@@ -9,7 +9,7 @@ import {
 import { AppView } from '../types';
 import AboutAuthorSection from './AboutAuthorSection';
 import RagaEditorialArticleSection from './RagaEditorialArticleSection';
-import { playBambooFluteTone } from '../utils/fluteSynth';
+import { playFluteFreq, playFluteSequence, stopFlutePlayback } from '../audio/ragaFlutePlayback';
 import { playTakMetronomeClick } from '../lib/audioUtils';
 
 interface RagaTilangViewProps {
@@ -81,10 +81,7 @@ export const RagaTilangView: React.FC<RagaTilangViewProps> = ({ onViewChange }) 
     activeTimeoutsRef.current.forEach(id => clearTimeout(id));
     activeTimeoutsRef.current = [];
 
-    // Suspend audio context to immediately stop any active sound
-    if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
-      audioCtxRef.current.suspend();
-    }
+    stopFlutePlayback();
 
     // Reset playing state flags
     setActiveSwara(null);
@@ -115,19 +112,16 @@ export const RagaTilangView: React.FC<RagaTilangViewProps> = ({ onViewChange }) 
 
   // Play Single Note
   const playSwara = (swaraName: string, duration = 1.0) => {
-    try {
-      const ctx = getAudioContext();
-      const cleanName = swaraName.trim();
-      const freq = SWARA_FREQS[cleanName] || 261.63;
+    const cleanName = swaraName.trim();
+    const freq = SWARA_FREQS[cleanName] || 261.63;
 
-      playBambooFluteTone(ctx, freq, ctx.currentTime, duration, 0.28);
-
-      setActiveSwara(cleanName);
-      const tId = window.setTimeout(() => setActiveSwara(null), duration * 1000);
-      activeTimeoutsRef.current.push(tId);
-    } catch (e) {
-      console.error('Audio playback error', e);
-    }
+    void playFluteFreq(
+      freq,
+      duration,
+      () => setActiveSwara(cleanName),
+      () => setActiveSwara(null),
+      (id) => activeTimeoutsRef.current.push(id)
+    );
   };
 
   // Play Sequence Helper
@@ -137,31 +131,29 @@ export const RagaTilangView: React.FC<RagaTilangViewProps> = ({ onViewChange }) 
     noteDuration = 0.85
   ) => {
     stopAllAudio();
-    const ctx = getAudioContext();
     setPlayingState(true);
 
-    notes.forEach((note, index) => {
-      const tId = window.setTimeout(() => {
+    void playFluteSequence(
+      notes.map((note) => {
         const cleanNote = note.trim();
-        if (cleanNote && SWARA_FREQS[cleanNote]) {
-          const freq = SWARA_FREQS[cleanNote];
-          playBambooFluteTone(ctx, freq, ctx.currentTime, noteDuration, 0.28);
-          setActiveSwara(cleanNote);
-        } else {
+        const freq = cleanNote && SWARA_FREQS[cleanNote] ? SWARA_FREQS[cleanNote] : null;
+        return {
+          freqHz: freq,
+          durationSec: noteDuration,
+          stepSec: noteDuration * 0.88,
+          onStart: () => setActiveSwara(freq !== null ? cleanNote : null),
+        };
+      }),
+      {
+        leadInMs: 40,
+        tailMs: 120,
+        registerTimeout: (id) => activeTimeoutsRef.current.push(id),
+        onComplete: () => {
           setActiveSwara(null);
-        }
-
-        if (index === notes.length - 1) {
-          const endTId = window.setTimeout(() => {
-            setActiveSwara(null);
-            setPlayingState(false);
-          }, noteDuration * 1000);
-          activeTimeoutsRef.current.push(endTId);
-        }
-      }, index * noteDuration * 880);
-
-      activeTimeoutsRef.current.push(tId);
-    });
+          setPlayingState(false);
+        },
+      }
+    );
   };
 
   // Playback Handlers

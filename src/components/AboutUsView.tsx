@@ -13,7 +13,8 @@ import {
   Globe, 
   Heart,
   HelpCircle,
-  ExternalLink
+  ExternalLink,
+  ShieldCheck
 } from 'lucide-react';
 import { AppView } from '../types';
 
@@ -137,6 +138,7 @@ export default function AboutUsView({ onViewChange }: AboutUsViewProps = {}) {
         <section className="bg-white p-6 sm:p-10 rounded-3xl border border-bamboo-200/80 shadow-sm space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-bamboo-100 text-bamboo-800">
+              <ShieldCheck className="w-6 h-6" aria-hidden="true" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-bamboo-950">
               Editorial Methodology &amp; Standards
@@ -265,7 +267,7 @@ export default function AboutUsView({ onViewChange }: AboutUsViewProps = {}) {
               </div>
               <h3 className="text-lg font-bold text-bamboo-950 mb-2">Connect with Other Flutists</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Engage in community feeds, ask technique questions, post practice audio/video clips, exchange feedback, and join our WhatsApp group.
+                Engage in community feeds, ask technique questions, post practice audio/video clips, exchange feedback, and follow our WhatsApp channel.
               </p>
             </div>
           </div>
@@ -324,7 +326,7 @@ export default function AboutUsView({ onViewChange }: AboutUsViewProps = {}) {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 bg-white p-6 rounded-2xl border border-emerald-200 shadow-xs">
             <div className="flex-1">
               <h3 className="font-bold text-bamboo-950 text-lg mb-1">Connect on Social Media &amp; WhatsApp</h3>
-              <p className="text-sm text-gray-600">Follow our official Facebook page and connect in real time with fellow flutists in our WhatsApp group.</p>
+              <p className="text-sm text-gray-600">Follow our official Facebook page and get updates on our WhatsApp channel.</p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <a 
@@ -340,13 +342,13 @@ export default function AboutUsView({ onViewChange }: AboutUsViewProps = {}) {
                 <ExternalLink className="w-3.5 h-3.5 opacity-80" />
               </a>
               <a 
-                href="https://chat.whatsapp.com/HwfFf145b2A7ieIUrytve2"
+                href="https://whatsapp.com/channel/0029VbDHo7cHFxOsAAvybY2E"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-full font-bold transition-all shadow-md text-sm shrink-0 cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
-                <span>Join WhatsApp Group</span>
+                <span>Follow WhatsApp Channel</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-80" />
               </a>
             </div>
@@ -410,6 +412,7 @@ export default function AboutUsView({ onViewChange }: AboutUsViewProps = {}) {
 
             <a 
               href="/community"
+              rel="nofollow"
               onClick={handleNav('community')}
               className="p-3.5 bg-white hover:bg-teal-50 rounded-2xl border border-teal-200/80 font-bold text-teal-900 text-xs sm:text-sm flex flex-col items-center gap-2 transition shadow-xs hover:shadow-md cursor-pointer"
             >
