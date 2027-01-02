@@ -210,58 +210,62 @@ async function startServer() {
 
   // Dynamic / Prerendered HTML Page Fallback for both production and dev
   app.get('*', async (req, res, next) => {
-    // Skip asset or API files
-    if (req.path.includes('.') && !req.path.endsWith('.html')) {
-      return next();
-    }
+    try {
+      // Skip asset or API files
+      if (req.path.includes('.') && !req.path.endsWith('.html')) {
+        return next();
+      }
 
-    const cleanPath = req.path;
-    
-    if (isProduction) {
-      if (cleanPath === '/404' || cleanPath === '/404.html') {
-        const possible404s = [
-          path.join(distPath, '404', 'index.html'),
-          path.join(distPath, '404.html'),
-        ];
-        for (const filePath of possible404s) {
-          if (fs.existsSync(filePath)) {
-            return res.status(404).sendFile(filePath);
+      const cleanPath = req.path;
+      
+      if (isProduction) {
+        if (cleanPath === '/404' || cleanPath === '/404.html') {
+          const possible404s = [
+            path.join(distPath, '404', 'index.html'),
+            path.join(distPath, '404.html'),
+          ];
+          for (const filePath of possible404s) {
+            if (fs.existsSync(filePath)) {
+              return res.status(404).sendFile(filePath);
+            }
           }
         }
-      }
 
-      // Check if pre-rendered HTML file exists in dist
-      const possibleFiles = [
-        path.join(distPath, cleanPath, 'index.html'),
-        path.join(distPath, `${cleanPath.replace(/^\//, '')}.html`),
-      ];
+        // Check if pre-rendered HTML file exists in dist
+        const possibleFiles = [
+          path.join(distPath, cleanPath, 'index.html'),
+          path.join(distPath, `${cleanPath.replace(/^\//, '')}.html`),
+        ];
 
-      for (const filePath of possibleFiles) {
-        if (fs.existsSync(filePath)) {
-          return res.sendFile(filePath);
+        for (const filePath of possibleFiles) {
+          if (fs.existsSync(filePath)) {
+            return res.sendFile(filePath);
+          }
+        }
+
+        const templatePath = path.join(distPath, 'index.html');
+        if (fs.existsSync(templatePath)) {
+          const templateHtml = fs.readFileSync(templatePath, 'utf-8');
+          const { html, is404 } = await renderRouteHtml(cleanPath, templateHtml);
+          return res.status(is404 ? 404 : 200).setHeader('Content-Type', 'text/html').send(html);
+        }
+      } else {
+        // Development mode: use Vite to transform index.html
+        const templatePath = path.join(process.cwd(), 'index.html');
+        if (fs.existsSync(templatePath)) {
+          let templateHtml = fs.readFileSync(templatePath, 'utf-8');
+          if (vite) {
+            templateHtml = await vite.transformIndexHtml(req.originalUrl || cleanPath, templateHtml);
+          }
+          const { html, is404 } = await renderRouteHtml(cleanPath, templateHtml);
+          return res.status(is404 ? 404 : 200).setHeader('Content-Type', 'text/html').send(html);
         }
       }
 
-      const templatePath = path.join(distPath, 'index.html');
-      if (fs.existsSync(templatePath)) {
-        const templateHtml = fs.readFileSync(templatePath, 'utf-8');
-        const { html, is404 } = await renderRouteHtml(cleanPath, templateHtml);
-        return res.status(is404 ? 404 : 200).setHeader('Content-Type', 'text/html').send(html);
-      }
-    } else {
-      // Development mode: use Vite to transform index.html
-      const templatePath = path.join(process.cwd(), 'index.html');
-      if (fs.existsSync(templatePath)) {
-        let templateHtml = fs.readFileSync(templatePath, 'utf-8');
-        if (vite) {
-          templateHtml = await vite.transformIndexHtml(req.originalUrl || cleanPath, templateHtml);
-        }
-        const { html, is404 } = await renderRouteHtml(cleanPath, templateHtml);
-        return res.status(is404 ? 404 : 200).setHeader('Content-Type', 'text/html').send(html);
-      }
+      next();
+    } catch (err) {
+      next(err);
     }
-
-    next();
   });
 
   app.listen(PORT, "0.0.0.0", () => {
@@ -269,4 +273,7 @@ async function startServer() {
   });
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error("Failed to start server:", err);
+  process.exit(1);
+});
